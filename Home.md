@@ -17,9 +17,7 @@ Integrantes:
 ## Entrega 1
 
 - [Backlog de funcionalidades](ReqEpicasFeatures)
-- [Modelos de arquitectura](ArqModelos)
-- [Documentación de la API](DocsAPI)
-- [Videos de presentación entrega 1](DocsVideosEntregas)
+- [Acta de Constitución del Proyecto](ActConsProyecto)
 
 ## Entrega 2
 
