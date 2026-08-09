@@ -4,7 +4,7 @@
 
 **Descripción:** Permitir que asesores y equipos de operaciones gestionen —y que el cliente autogestione en la posventa— la vida completa de una póliza, desde la venta asistida y la oferta hasta la renovación o la cancelación, con una vista centralizada que refleje en tiempo real el estado contractual del asegurado, evitando inconsistencias entre el equipo interno y lo que el cliente ve en sus canales de autoservicio. 
 
-#### F1.1 — Cotización y venta asistida por asesor 
+**F1.1 — Cotización y venta asistida por asesor** 
 
 Propósito: Permitir que un asesor de Solventa genere cotizaciones y gestione la compra de un seguro en nombre de un cliente —por ejemplo, en casos que la suscripción automática enruta a decisión humana— apoyándose en el mismo motor de rating y perfilamiento que usan los canales embebidos. 
 
