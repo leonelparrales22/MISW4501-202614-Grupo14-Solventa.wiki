@@ -22,6 +22,7 @@ Integrantes:
 ## Entrega 2
 
 - [EDT – Estructura de desglose del trabajo](EDT)
+- [Visión arquitectura](VisArquitectura)
 
 
 
