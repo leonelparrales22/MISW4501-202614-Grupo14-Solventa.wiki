@@ -17,7 +17,7 @@ Integrantes:
 ## Entrega 1
 
 - [Backlog de funcionalidades](ReqEpicasFeatures)
-- [Acta de Constitución del Proyecto](ActConsProyecto)
+- [Acta de constitución del proyecto](ActConsProyecto)
 
 ## Entrega 2
 
