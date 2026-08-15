@@ -18,3 +18,10 @@ Integrantes:
 
 - [Backlog de funcionalidades](ReqEpicasFeatures)
 - [Acta de Constitución del Proyecto](ActConsProyecto)
+
+## Entrega 2
+
+- [EDT – Estructura de desglose del trabajo](EDT)
+
+
+
