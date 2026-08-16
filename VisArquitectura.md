@@ -128,13 +128,22 @@ El problema central no es solo construir una aseguradora digital: es justificar 
 | **E2 · S8** | Despliegue final y cierre | Sistema completo en la nube con CI/CD; integración web + móvil verificada; documentación finalizada. | Arquitectura, Infraestructura | 1 semana | Part-time |
 
 ## 6. Modelo de Contexto
-<img width="2071" height="1631" alt="image" src="https://github.com/user-attachments/assets/e25193e8-09c6-42bd-b146-ffa12c0e8dde" />
+
+<img width="966" height="769" alt="image" src="https://github.com/user-attachments/assets/18677c28-2607-40cf-bb51-723f3143f47b" />
+
 
 ## 7. Modelo de Dominio
-<img width="2071" height="1681" alt="image" src="https://github.com/user-attachments/assets/0ad7ab92-392d-44ab-9407-319a9dd3cb1a" />
+
+<img width="1033" height="731" alt="image" src="https://github.com/user-attachments/assets/087ffbb4-c477-4afc-815d-4cfd51e9850a" />
+
 
 ## 8. Modelo de Componentes
-<img width="2701" height="1485" alt="image" src="https://github.com/user-attachments/assets/2fb124a2-727a-4474-b2a7-39be94279f2d" />
+
+<img width="1513" height="791" alt="image" src="https://github.com/user-attachments/assets/15cce51f-a1b3-4572-88fc-881859d7f5f2" />
+
 
 ## 9. Modelo de Despliegue
-<img width="3298" height="1256" alt="image" src="https://github.com/user-attachments/assets/0abac39b-15f3-4c79-89d9-16065fdf5861" />
+
+<img width="2134" height="827" alt="image" src="https://github.com/user-attachments/assets/421e108a-cb56-4894-9b0b-14600633158a" />
+
+
