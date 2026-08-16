@@ -23,7 +23,7 @@ Integrantes:
 
 - [EDT – Estructura de desglose del trabajo](EDT)
 - [Visión arquitectura](VisArquitectura)
-- [Estrategia-de-Pruebas](Estrategia de Pruebas)
+- [[Estrategia de pruebas|Estrategia-de-Pruebas]]
 
 
 
