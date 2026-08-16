@@ -33,12 +33,17 @@ Las funcionalidades base de la aplicación bajo pruebas corresponden a las épic
 - Móvil — Notificaciones y experiencia proactiva: push de pago paramétrico automático, alertas de vencimiento y renovación, y notificación de cambios de estado del siniestro.
 
 ## 1.5. Diagrama de Arquitectura
+El diagrama de arquitectura corresponde al modelo de componentes de la visión de arquitectura, complementado por el modelo de despliegue
+- [Modelo de Componentes — Visión de Arquitectura](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/VisArquitectura#8-modelo-de-componentes)
+- [Modelo de Despliegue — Visión de Arquitectura](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/VisArquitectura#9-modelo-de-despliegue)
 
 ## 1.6. Diagrama de Contexto
+- [Modelo de Contexto — Visión de Arquitectura](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/VisArquitectura#6-modelo-de-contexto)
 
 ## 1.7. Modelo de Datos
-
+- [Modelo de Dominio — Visión de Arquitectura](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/VisArquitectura#7-modelo-de-dominio)
 ## 1.8. Modelo de GUI
+Los diseños de interfaz gráfica de los clientes web y móvil aún no se han elaborado, dado que el proyecto se encuentra en etapa de análisis y diseño. Esta sección se actualizará con el enlace a los mockups cuando estén disponibles
 
 ## 1.9. Componentes a probar
 
