@@ -128,9 +128,13 @@ El problema central no es solo construir una aseguradora digital: es justificar 
 | **E2 · S8** | Despliegue final y cierre | Sistema completo en la nube con CI/CD; integración web + móvil verificada; documentación finalizada. | Arquitectura, Infraestructura | 1 semana | Part-time |
 
 ## 6. Modelo de Contexto
+<img width="2071" height="1631" alt="image" src="https://github.com/user-attachments/assets/e25193e8-09c6-42bd-b146-ffa12c0e8dde" />
 
 ## 7. Modelo de Dominio
+<img width="2071" height="1681" alt="image" src="https://github.com/user-attachments/assets/0ad7ab92-392d-44ab-9407-319a9dd3cb1a" />
 
 ## 8. Modelo de Componentes
+<img width="2701" height="1485" alt="image" src="https://github.com/user-attachments/assets/2fb124a2-727a-4474-b2a7-39be94279f2d" />
 
 ## 9. Modelo de Despliegue
+<img width="3298" height="1256" alt="image" src="https://github.com/user-attachments/assets/0abac39b-15f3-4c79-89d9-16065fdf5861" />
