@@ -144,6 +144,6 @@ El problema central no es solo construir una aseguradora digital: es justificar 
 
 ## 9. Modelo de Despliegue
 
-<img width="1347" height="791" alt="image" src="https://github.com/user-attachments/assets/452bc48b-9534-4abe-9e75-ee53b66c2f1c" />
+<img width="1337" height="833" alt="image" src="https://github.com/user-attachments/assets/0b275231-0551-4212-9a8c-5598ab2da2bb" />
 
 
