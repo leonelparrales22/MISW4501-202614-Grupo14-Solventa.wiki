@@ -21,7 +21,8 @@ Integrantes:
 
 ## Entrega 2
 
-- [EDT – Estructura de desglose del trabajo](EDT)
+- [Documento de alcance](EDT)
+- [[Hoja de trabajo|Objetivos,-Restricciones-y-Requisitos-de-Calidad]]
 - [Visión arquitectura](VisArquitectura)
 - [[Estrategia de pruebas|Estrategia-de-Pruebas]]
 
