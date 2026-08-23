@@ -1,5 +1,109 @@
 **Grupo 14 — Solventa** · 54 historias · **211 SP** (estimación acordada por el equipo; ancla: HU-W1.5-01 = 2 SP, escala Fibonacci).
 
+# Historias de arquitectura — Latencia y Disponibilidad
+
+**Propósito:** Detallar como historias de arquitectura los escenarios de calidad seleccionados en el árbol de utilidad (atributos dominantes: latencia y disponibilidad). Cada historia narra su escenario en el formato del curso, incluye criterios de aceptación verificables, se estima en puntos de historia y se prioriza con criterios de negocio y de tecnología.
+
+## Arquitectura — Latencia
+
+### HA-L01: Cotización embebida rápida bajo tráfico pico
+
+| Campo | Detalle |
+|---|---|
+| ID | HA-L01 |
+| Nombre | Cotización embebida rápida bajo tráfico pico |
+| Atributo de calidad | Latencia |
+| Escenario de calidad | EC-L01 — Cotización embebida en horario pico |
+| HU relacionadas | HU-W1.2-02, HU-W1.2-03 |
+| Habilitador técnico | HA-01 — API Gateway con rate limiting y caché |
+| Estimación | 8 SP |
+| Prioridad | Must · Negocio: Alta · Tecnología: Alta |
+
+**Descripción:** Como cliente que origina un crédito de vivienda con el banco aliado, cuando solicito la cotización de mi seguro dentro del flujo del crédito, dado que el sistema opera con el tráfico de una campaña pico, quiero recibir mi oferta personalizada de inmediato, para continuar el trámite sin abandonar la compra. Esto debe ocurrir con un p95 menor o igual a 400 ms.
+
+**Criterios de aceptación:**
+
+- Cuando el sistema opera bajo carga pico, el percentil 95 del journey de cotización y oferta debe mantenerse en 400 ms o menos, extremo a extremo.
+- Cuando el motor consulta una dependencia externa, cada llamada debe respetar un presupuesto de latencia de 120 ms o menos, con timeout duro a 700 ms.
+- Cuando una respuesta puede servirse desde la caché del gateway, debe servirse sin recalcular, conservando el aislamiento de datos por socio.
+- Cuando la carga crece durante la campaña, el rate limiting del gateway debe proteger el p95 del journey sin afectar a los demás consumidores.
+- El cumplimiento debe validarse con pruebas de carga (k6) contra los mocks de terceros con latencia inyectada.
+
+### HA-L02: Consulta ágil del estado del siniestro en la app móvil
+
+| Campo | Detalle |
+|---|---|
+| ID | HA-L02 |
+| Nombre | Consulta ágil del estado del siniestro en la app móvil |
+| Atributo de calidad | Latencia |
+| Escenario de calidad | EC-L02 — Consulta de estado de siniestro desde la app móvil |
+| HU relacionadas | HU-M2.4-01 |
+| Habilitador técnico | Caché de lectura del servicio de consulta de siniestros |
+| Estimación | 2 SP |
+| Prioridad | Should · Negocio: Media · Tecnología: Media |
+
+**Descripción:** Como asegurado autenticado en la app móvil, cuando consulto la línea de tiempo de mi siniestro, dado que el sistema opera normalmente, quiero ver el estado actual y sus etapas de inmediato, para hacer seguimiento sin depender de llamadas. Esto debe ocurrir con un p95 menor o igual a 2 segundos.
+
+**Criterios de aceptación:**
+
+- Cuando el asegurado abre un siniestro, la línea de tiempo (etapas, fechas y estado actual) debe cargarse con un p95 de 2 segundos o menos.
+- Cuando el servicio supera su presupuesto de latencia, la app debe mostrar la última versión disponible en caché con un aviso de posible desactualización.
+- Cuando el estado del siniestro cambia, la consulta debe reflejar el cambio sin un retraso mayor a unos minutos, en consistencia con la consulta del portal web (HU-W2.1-02).
+- El cumplimiento debe validarse con pruebas de carga sobre el endpoint de consulta (k6) y pruebas instrumentadas en el cliente móvil (Espresso).
+
+## Arquitectura — Disponibilidad
+
+### HA-D01: Oferta continua ante caída de la fuente de datos externa
+
+| Campo | Detalle |
+|---|---|
+| ID | HA-D01 |
+| Nombre | Oferta continua ante caída de la fuente de datos externa |
+| Atributo de calidad | Disponibilidad |
+| Escenario de calidad | EC-D01 — Continuidad de la oferta y suscripción con fuente de datos caída |
+| HU relacionadas | HU-W1.2-02, HU-W1.2-03, HU-W1.1-01 |
+| Habilitador técnico | HA-02 — Circuit breaker, adaptadores de fuentes externas y caché de perfiles |
+| Estimación | 8 SP |
+| Prioridad | Must · Negocio: Alta · Tecnología: Alta |
+
+**Descripción:** Como cliente que origina un crédito de vivienda, cuando solicito mi oferta personalizada, dado que el core opera normalmente pero Open Finance está caído o responde en más de 700 ms, quiero recibir de todas formas una oferta —con mi último perfil en caché o con el perfil base, advertida como provisional— para contratar mi seguro sin salir del flujo del crédito. Esto debe ocurrir en el 100 % de las solicitudes durante la falla.
+
+**Criterios de aceptación:**
+
+- Cuando una fuente externa de datos no responde o supera los 700 ms, el circuit breaker debe aislarla y el journey de oferta debe continuar sin error visible para el cliente.
+- Cuando existe un perfil en caché del cliente con consentimiento vigente y antigüedad máxima de 30 días, la oferta debe generarse con ese perfil y quedar marcada como provisional.
+- Cuando no existe perfil en caché (cliente nuevo), la oferta debe generarse con el perfil actuarial base, marcada como provisional, informándole al cliente que el servicio de personalización no está disponible y que, si no la acepta, será recotizada al restablecerse el servicio.
+- Cuando el cliente acepta una oferta provisional, sus condiciones deben respetarse y la oferta no debe recotizarse.
+- Cuando la fuente se restablece, las ofertas provisionales vigentes y no aceptadas deben recotizarse con el perfil de riesgo real —el precio puede mejorar o empeorar— y el cliente debe ser notificado por correo y al reingresar al flujo.
+- Durante una caída simulada de la fuente (experimento con Toxiproxy sobre el mock de Open Finance), el 100 % de las solicitudes de oferta deben recibir respuesta, normal o degradada, sin perderse ninguna.
+
+### HA-D02: Cobro de la prima sin pérdida ante caída de la pasarela de pago
+
+| Campo | Detalle |
+|---|---|
+| ID | HA-D02 |
+| Nombre | Cobro de la prima sin pérdida ante caída de la pasarela de pago |
+| Atributo de calidad | Disponibilidad |
+| Escenario de calidad | EC-D02 — Cobro de la prima con pasarela de pago caída |
+| HU relacionadas | HU-W1.3-01, HU-W1.3-02, HU-W1.3-04 |
+| Habilitador técnico | Adaptador de pasarela de pago + cola de reintentos idempotentes |
+| Estimación | 5 SP |
+| Prioridad | Must · Negocio: Alta · Tecnología: Alta |
+
+**Descripción:** Como cliente que aceptó su oferta, cuando el sistema solicita el cobro de mi prima, dado que el core opera normalmente pero la pasarela de pago no responde, quiero que mi aceptación se conserve y el cobro se reintente de forma controlada hasta completarse o pasar a gestión manual, para obtener mi cobertura sin repetir el trámite ni pagar dos veces. Esto debe ocurrir para el 100 % de las aceptaciones, con exactamente un cobro por aceptación.
+
+**Criterios de aceptación:**
+
+- Cuando el cliente acepta la oferta, la aceptación debe quedar registrada y persistida antes de solicitar el cobro a la pasarela.
+- Cuando la pasarela no responde, el cobro debe reintentarse con esperas crecientes (backoff) y clave de idempotencia durante una ventana de 24 horas, y el cliente debe ver el estado "pago pendiente" con la confirmación de que su aceptación está guardada.
+- Cuando la ventana de reintentos vence sin un cobro exitoso, la emisión debe quedar como excepción visible en el monitoreo de emisiones (HU-W1.3-04), reanudable desde la aceptación registrada.
+- La cobertura debe activarse únicamente cuando el pago está confirmado.
+- El 100 % de las aceptaciones registradas durante la falla deben culminar en exactamente un cobro exitoso al restablecerse la pasarela: ninguna perdida y ninguna duplicada, validado en el experimento con fallas inyectadas sobre el mock de la pasarela.
+- El mismo mecanismo de reintentos e idempotencia debe aplicar al pago de indemnizaciones de siniestros (HU-W2.2-03).
+
+# Historias de usuario
+
+
 ## Web — Épica 1 · F1.1: Cotización y venta asistida por asesor
 
 **Propósito de la feature:** Permitir que un asesor de Solventa genere cotizaciones y gestione la compra de un seguro en nombre de un cliente —por ejemplo, en casos que la suscripción automática enruta a decisión humana— apoyándose en el mismo motor de rating y perfilamiento que usan los canales embebidos.
