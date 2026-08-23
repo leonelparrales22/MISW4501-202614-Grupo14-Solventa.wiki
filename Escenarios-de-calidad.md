@@ -61,7 +61,8 @@
 | **ID:** EC-E03 | **Escalabilidad** | **Versión** | 1 |
 |---|---|---|---|
 | **Fuente** | **Estímulo** | **Artefacto** | **Ambiente** |
-| Socio de distribución | Un socio lanza una promoción comercial y el tráfico de cotización crece 100× de forma súbita. | Módulo de incorporación de socios y gestión de credenciales (cuotas) | En operación normal; los demás socios activos continúan operando con su tráfico habitual. |
+| Socio de distribución | Un socio lanza una promoción comercial y el tráfico de cotización crece 100× de forma súbita. |
+Servicio de gestion de socios B2B | En operación normal; los demás socios activos continúan operando con su tráfico habitual. |
 | **Respuesta** | | **Medida de la Respuesta** | |
 | El sistema balancea la carga entre múltiples instancias del servicio de cotización y aplica la cuota configurada por socio, conteniendo el pico dentro de los límites contratados sin afectar a los demás socios. | | Escalar de 500 a 50.000 cotizaciones por minuto, conservando el p95 objetivo y con autoescalado activo en ≤ 60 segundos. | |
 > **HU base:** HU-W3.1-01 — Generación de credenciales para socio nuevo
