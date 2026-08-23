@@ -72,7 +72,7 @@
 | **Fuente** | **Estímulo** | **Artefacto** | **Ambiente** |
 | Bancos aliados originando créditos de vivienda | Se presenta un pico de cierres de crédito de varios bancos aliados de forma simultánea. | Servicio de originacion | En operación normal, horario de cierre de mes; las fuentes externas de Open Data/Open Finance responden dentro de rangos normales. |
 | **Respuesta** | | **Medida de la Respuesta** | |
-| El sistema escala horizontalmente el componente de perfilamiento y oferta para atender las solicitudes concurrentes sin degradar el tráfico en línea de otros procesos. | | Procesar al menos 20.000 perfilamientos y ofertas de vida hipotecaria por hora, sin degradar el tráfico en línea. | |
+| El sistema balancea la carga entre múltiples instancias del servicio | | Procesar al menos 20.000 perfilamientos y ofertas de vida hipotecaria por hora, sin degradar el tráfico en línea. | |
 > **HU base:** HU-W1.2-02 — Cálculo del perfil de riesgo individualizado · HU-W1.2-03 — Entrega de la oferta personalizada en el flujo de originación
 ---
 
