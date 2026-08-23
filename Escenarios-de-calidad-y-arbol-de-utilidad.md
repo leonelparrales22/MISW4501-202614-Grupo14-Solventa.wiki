@@ -1,3 +1,4 @@
+#Escenarios de calidad
 ### 1. Latencia
 
 ---
@@ -189,3 +190,28 @@
 > **HU base:** HU-W1.2-02 — Cálculo del perfil de riesgo individualizado
 
 ---
+
+# Árbol de utilidad y selección de atributos dominantes
+
+Cada escenario se calificó con la pareja **(importancia para el negocio, impacto en la arquitectura)** en escala H/M/L. Regla de selección: los escenarios con pareja **(H, H)** definen los atributos dominantes; los **dos escenarios de cada atributo dominante** se detallan como historias de arquitectura; los demás quedan **documentados de alto nivel** con su prioridad, como evidencia de que fueron evaluados y de por qué no guían el diseño.
+
+| # | Escenario | Atributo | Negocio | Tecnología | Decisión |
+|---|---|---|---|---|---|
+| 1 | EC-L01 cotización embebida en pico | Latencia | **H** | **H** | **Historia de arquitectura** |
+| 2 | EC-D01 oferta con fuente de datos caída | Disponibilidad | **H** | **H** | **Historia de arquitectura** |
+| 3 | EC-D02 pasarela caída en el cobro | Disponibilidad | **H** | **H** | **Historia de arquitectura** |
+| 4 | EC-S01 revocación de consentimiento | Seguridad | H | M | Documentado (ver justificación) |
+| 5 | EC-E02 pico paramétrico | Escalabilidad | M | H | Documentado |
+| 6 | EC-FI01 alta de socio | Integración | M/H | M | Documentado |
+| 7 | EC-L02 consulta siniestro móvil | Latencia | M | M | **Historia de arquitectura** (2.º escenario del atributo dominante latencia) |
+| 8 | EC-E01 alta de 50 socios | Escalabilidad | M | M | Documentado |
+| 9 | EC-FM01 reglas de rating | Modificación | M | M | Documentado |
+| 10 | EC-FM02 API versionada | Modificación | M | M | Documentado |
+| 11 | EC-FI02 nueva fuente | Integración | M | M | Documentado |
+| 12 | EC-S02 control de exportación | Seguridad | M | L/M | Documentado |
+
+**Resultado: los atributos dominantes son LATENCIA y DISPONIBILIDAD.** Los únicos escenarios con pareja (H, H) pertenecen a estos dos atributos, y los tres se apoyan en la cadena de venta y emisión que concentra la parte alta del backlog Must y el objetivo ON-01: son a la vez lo más valioso para el negocio y lo que más decisiones estructurales exige (gateway, caché, presupuestos de latencia, circuit breaker, idempotencia). Además, son los atributos cuyos trade-offs gobernarán el diseño de las semanas 4–5 —timeout duro vs. dato fresco, caché vs. frescura, reintentos vs. latencia— y los dos plenamente experimentables con las herramientas ya declaradas (k6 y Toxiproxy sobre mocks, RT-02).
+
+**Por qué seguridad no se selecciona pese a su H de negocio.** Su importancia alta es de origen regulatorio (RN-02, Ley 1581), y esa obligación **ya está garantizada por funcionalidad comprometida como Must** con criterios de aceptación verificables: consentimiento explícito e inmutable (HU-W1.2-01), revocación efectiva ≤ 5 minutos (HU-W4.2-02, HU-M1.3-02) y auditoría reconstruible (HU-W4.1-01/02), con el registro inmutable (HA-03) como habilitador dentro de esas historias. Es decir: la seguridad se cumple por backlog, no por diseño dominante. Su impacto en la arquitectura es M —registro inmutable y control de roles son patrones contenidos, no generadores de trade-offs estructurales— y la restricción de capacidad del equipo (RN-01: 5 personas, backlog ya ajustado en puntos de historia) obliga a concentrar el esfuerzo de diseño y experimentación donde las decisiones son más costosas de cambiar. Por eso sus escenarios quedan documentados y priorizados, sin historias de arquitectura propias en el Proyecto Final 1.
+
+**Escalabilidad, facilidad de modificación y facilidad de integración** puntúan M en negocio: sus exigencias fuertes son promesas posteriores al alcance comprometido (campañas 100×, 50 socios) o ya están resueltas por una decisión estructural tomada (adaptadores y contratos estándar de RT-02, versionado de API). Quedan documentadas de alto nivel con su prioridad; no se diseñará ni experimentará para ellas en PF1.
