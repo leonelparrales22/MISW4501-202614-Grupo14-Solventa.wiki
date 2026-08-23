@@ -27,6 +27,6 @@ Integrantes:
 - [[Estrategia de pruebas|Estrategia-de-Pruebas]]
 
 ## Entrega 3
-- [Def de Frameworks y Ambientes](frameworks)
+- [Def. de Frameworks y Ambientes](frameworks)
 
 
