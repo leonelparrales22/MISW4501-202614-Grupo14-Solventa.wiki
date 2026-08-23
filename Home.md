@@ -27,6 +27,8 @@ Integrantes:
 - [[Estrategia de pruebas|Estrategia-de-Pruebas]]
 
 ## Entrega 3
+- [Historias de usuario y Estimacion puntos de historia]
+- [Priorizacion Historias de usuario]
 - [Def. de Frameworks y Ambientes](frameworks)
 
 
