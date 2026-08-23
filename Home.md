@@ -29,7 +29,7 @@ Integrantes:
 ## Entrega 3
 - [[Historias de usuario y Estimacion puntos de historia|Historias-de-usuario-‐-Web-y-Movil]]
 - [[Priorizacion Historias de usuario|Priorización-Historias-de-usuario]]
-- [[Escenarios de calidad|Escenarios-de-calidad]]
+- [[Escenarios de calidad y arbol de utilidad|Escenarios-de-calidad-y-arbol-de-utilidad]]
 - [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.1]]
 - [Def. de Frameworks y Ambientes](frameworks)
 
