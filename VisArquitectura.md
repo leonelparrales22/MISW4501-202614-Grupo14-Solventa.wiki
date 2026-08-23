@@ -146,4 +146,8 @@ El problema central no es solo construir una aseguradora digital: es justificar 
 
 <img width="1337" height="833" alt="image" src="https://github.com/user-attachments/assets/0b275231-0551-4212-9a8c-5598ab2da2bb" />
 
+## 10. Modelo de Concurrencia
+
+<img width="1281" height="741" alt="image" src="https://github.com/user-attachments/assets/1debbc85-ae22-42ab-89fc-648791b9f729" />
+
 
