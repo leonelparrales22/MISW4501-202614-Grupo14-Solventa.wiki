@@ -29,6 +29,7 @@ Integrantes:
 ## Entrega 3
 - [[Historias de usuario y Arquitectura / Estimacion puntos de historia|Historias-de-usuario-y-Historias-de-arquitectura]]
 - [[Priorizacion Historias de usuario|Priorización-Historias-de-usuario]]
+- [[Capacidad del equipo|capacidad-equipo]]
 - [[Escenarios de calidad y arbol de utilidad|Escenarios-de-calidad-y-arbol-de-utilidad]]
 - [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.1]]
 - [Def. de Frameworks y Ambientes](frameworks)
