@@ -27,7 +27,7 @@ Integrantes:
 - [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.1]]
 
 ## Entrega 3
-- [[Historias de usuario y Estimacion puntos de historia|Historias-de-usuario-‐-Web-y-Movil]]
+- [[Historias de usuario y Arquitectura / Estimacion puntos de historia|Historias-de-usuario-y-Historias-de-arquitectura]]
 - [[Priorizacion Historias de usuario|Priorización-Historias-de-usuario]]
 - [[Escenarios de calidad y arbol de utilidad|Escenarios-de-calidad-y-arbol-de-utilidad]]
 - [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.1]]
