@@ -80,31 +80,29 @@
 ### 3. Disponibilidad
 
 ---
+**EC-D01 · Continuidad de la oferta y suscripción con fuente de datos caída** 
+| Elemento | Contenido |
+|---|---|
+| Fuente | Cliente que origina un crédito de vivienda en el canal embebido |
+| Estímulo | Solicita su oferta (con consentimiento vigente) y se dispara el cálculo del perfil de riesgo |
+| Artefacto | Servicio de perfilamiento + adaptadores + caché de perfiles (HA-02) |
+| Ambiente | Operación normal del core con **Open Finance caído o respondiendo > 700 ms** |
+| Respuesta | El circuit breaker aísla la fuente; el perfil se resuelve con el último perfil en caché válido o, si no existe (cliente nuevo), con el **perfil actuarial base**; la oferta sale marcada como **provisional** con advertencia al cliente; si contrata, se le respetan esas condiciones; al restablecerse la fuente, las ofertas provisionales vigentes **no aceptadas** se recotizan (el precio puede mejorar o empeorar) con notificación |
+| Medida | El **100 % de las solicitudes durante la falla reciben oferta** (normal o degradada), sin perderse ninguna |
+| HU base | HU-W1.2-02, HU-W1.2-03, HU-W1.3-01 (+ criterio nuevo de recotización en W1.2-03 ⚠️) |
 
-#### EC-D01: Continuidad del flujo de emisión ante caída de dependencia externa
 
-| **ID:** EC-D01 | **Disponibilidad** | **Versión** | 1 |
-|---|---|---|---|
-| **Fuente** | **Estímulo** | **Artefacto** | **Ambiente** |
-| Cliente que acepta una oferta de seguro | El cliente confirma la aceptación de la oferta en el momento en que un proveedor de datos externo (Open Finance o KYC) no está disponible. | Servicio de suscripción y emisión de pólizas | Ambiente degradado: una o más dependencias externas del motor de suscripción presentan fallo o timeout. |
-| **Respuesta** | | **Medida de la Respuesta** | |
-| El sistema registra la aceptación de forma durable y continúa el flujo de suscripción utilizando el último perfil disponible en caché, sin perder la solicitud del cliente y sin interrumpir el journey de venta. | | El flujo de emisión se completa exitosamente en menos de 5 segundos adicionales cuando una dependencia externa falla, utilizando el último perfil disponible en caché. | |
+**EC-D02 · Cobro de la prima con pasarela de pago caída** 
 
-> **HU base:** HU-W1.3-01 — Aceptación de la oferta y disparo de la emisión
-
----
-
-#### EC-D02: Consulta de pólizas sin conexión a internet desde la app móvil
-
-| **ID:** EC-D02 | **Disponibilidad** | **Versión** | 1 |
-|---|---|---|---|
-| **Fuente** | **Estímulo** | **Artefacto** | **Ambiente** |
-| Asegurado con la app móvil instalada | El asegurado intenta consultar sus pólizas activas y coberturas desde una zona sin cobertura de red (por ejemplo, al reportar un siniestro en campo). | App móvil de Solventa — módulo de billetera offline | Ambiente sin conexión a internet: el dispositivo no tiene acceso a la red en el momento de la consulta. |
-| **Respuesta** | | **Medida de la Respuesta** | |
-| La app muestra las pólizas y coberturas sincronizadas en la última sesión con conexión, indicando claramente la fecha y hora de la última sincronización. El usuario accede a la información sin ningún error ni pantalla en blanco. | | El cliente accede a sus pólizas en menos de 3 segundos aunque no tenga conexión a internet. | |
-
-> **HU base:** HU-M1.2-01 — Consultar mis pólizas activas y sus coberturas sin conexión a internet
-
+| Elemento | Contenido |
+|---|---|
+| Fuente | Cliente que aceptó su oferta vigente (suscripción aprobada) |
+| Estímulo | El sistema solicita a la pasarela el cobro de la prima para activar la cobertura |
+| Artefacto | Servicio de emisión y cobros + adaptador de pasarela + cola de reintentos/excepciones |
+| Ambiente | Operación normal del core con la pasarela caída o sin responder |
+| Respuesta | La aceptación queda persistida antes del cobro; reintentos controlados e idempotentes (backoff) dentro de una ventana definida de 24h con aviso al cliente de "pago pendiente"; al vencer, excepción visible para operaciones (W1.3-04), reanudable; la cobertura solo se activa con pago confirmado |
+| Medida | El 100 % de las aceptaciones culminan en exactamente un cobro exitoso (ninguna perdida, ninguna duplicada) |
+| HU base | HU-W1.3-01, HU-W1.3-02, HU-W1.3-04 (el diseño cubre también el pago de indemnizaciones de HU-W2.2-03) |
 ---
 
 ### 4. Seguridad
