@@ -65,7 +65,7 @@
 | 57 | HU-W4.1-02 | Exportación del registro de auditoría (JSON) | 2 | Could |
 | 58 | HU-W3.1-02 | Ciclo de vida de credenciales y baja del socio | 3 | Could |
 
-**Resumen:** Must 25 ítems · 130 SP — Should 24 · 84 SP — Could 9 · 20 SP. **Total comprometido: 234 SP.**
+**Resumen:** Must 25 ítems · 130 SP — Should 24 · 84 SP — Could 9 · 20 SP. **Total: 234 SP.**
 
 ## Fundamento de la priorización
 
