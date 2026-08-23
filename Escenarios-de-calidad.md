@@ -80,29 +80,24 @@
 ### 3. Disponibilidad
 
 ---
-**EC-D01 · Continuidad de la oferta y suscripción con fuente de datos caída** 
-| Elemento | Contenido |
-|---|---|
-| Fuente | Cliente que origina un crédito de vivienda en el canal embebido |
-| Estímulo | Solicita su oferta (con consentimiento vigente) y se dispara el cálculo del perfil de riesgo |
-| Artefacto | Servicio de perfilamiento + adaptadores + caché de perfiles (HA-02) |
-| Ambiente | Operación normal del core con **Open Finance caído o respondiendo > 700 ms** |
-| Respuesta | El circuit breaker aísla la fuente; el perfil se resuelve con el último perfil en caché válido o, si no existe (cliente nuevo), con el **perfil actuarial base**; la oferta sale marcada como **provisional** con advertencia al cliente; si contrata, se le respetan esas condiciones; al restablecerse la fuente, las ofertas provisionales vigentes **no aceptadas** se recotizan (el precio puede mejorar o empeorar) con notificación |
-| Medida | El **100 % de las solicitudes durante la falla reciben oferta** (normal o degradada), sin perderse ninguna |
-| HU base | HU-W1.2-02, HU-W1.2-03, HU-W1.3-01 (+ criterio nuevo de recotización en W1.2-03 ⚠️) |
-
-
-**EC-D02 · Cobro de la prima con pasarela de pago caída** 
-
-| Elemento | Contenido |
-|---|---|
-| Fuente | Cliente que aceptó su oferta vigente (suscripción aprobada) |
-| Estímulo | El sistema solicita a la pasarela el cobro de la prima para activar la cobertura |
-| Artefacto | Servicio de emisión y cobros + adaptador de pasarela + cola de reintentos/excepciones |
-| Ambiente | Operación normal del core con la pasarela caída o sin responder |
-| Respuesta | La aceptación queda persistida antes del cobro; reintentos controlados e idempotentes (backoff) dentro de una ventana definida de 24h con aviso al cliente de "pago pendiente"; al vencer, excepción visible para operaciones (W1.3-04), reanudable; la cobertura solo se activa con pago confirmado |
-| Medida | El 100 % de las aceptaciones culminan en exactamente un cobro exitoso (ninguna perdida, ninguna duplicada) |
-| HU base | HU-W1.3-01, HU-W1.3-02, HU-W1.3-04 (el diseño cubre también el pago de indemnizaciones de HU-W2.2-03) |
+#### EC-D01: Continuidad de la oferta y suscripción con fuente de datos caída
+| **ID:** EC-D01 | **Disponibilidad** | **Versión** | 1 |
+|---|---|---|---|
+| **Fuente** | **Estímulo** | **Artefacto** | **Ambiente** |
+| Cliente que origina un crédito de vivienda en el canal embebido | Solicita su oferta personalizada (con consentimiento vigente) y se dispara el cálculo del perfil de riesgo. | Servicio de perfilamiento + adaptadores de fuentes externas + caché de perfiles | Operación normal del core con Open Finance caído o respondiendo en más de 700 ms. |
+| **Respuesta** | | **Medida de la Respuesta** | |
+| El circuit breaker aísla la fuente; el perfil se resuelve con el último perfil en caché válido o, si no existe (cliente nuevo), con el perfil actuarial base. La oferta se genera marcada como provisional, advirtiéndole al cliente que el servicio de personalización no está disponible; si contrata con ella, esas condiciones se respetan. Al restablecerse la fuente, las ofertas provisionales vigentes no aceptadas se recotizan (el precio puede mejorar o empeorar) y se le notifica al cliente. | | El 100 % de las solicitudes durante la falla reciben oferta (normal o degradada), sin perderse ninguna. | |
+> **HU base:** HU-W1.2-02 — Cálculo del perfil de riesgo individualizado · HU-W1.2-03 — Entrega de la oferta personalizada en el flujo de originación · HU-W1.3-01 — Aceptación de la oferta y disparo de la emisión *(+ criterio nuevo de recotización en HU-W1.2-03)*
+---
+#### EC-D02: Cobro de la prima con pasarela de pago caída
+| **ID:** EC-D02 | **Disponibilidad** | **Versión** | 1 |
+|---|---|---|---|
+| **Fuente** | **Estímulo** | **Artefacto** | **Ambiente** |
+| Cliente que aceptó su oferta vigente (suscripción aprobada) | El sistema solicita a la pasarela el cobro de la prima para activar la cobertura. | Servicio de emisión y cobros + adaptador de pasarela + cola de reintentos/excepciones | Operación normal del core con la pasarela de pago caída o sin responder. |
+| **Respuesta** | | **Medida de la Respuesta** | |
+| La aceptación queda persistida antes del cobro. El cobro se reintenta de forma controlada e idempotente (backoff) dentro de una ventana de 24 horas, informándole al cliente que su pago está pendiente y su aceptación guardada. Si la ventana vence, la emisión queda diferida como excepción visible para operaciones, reanudable desde la aceptación. La cobertura solo se activa con el pago confirmado. | | El 100 % de las aceptaciones culminan en exactamente un cobro exitoso (ninguna perdida, ninguna duplicada). | |
+> **HU base:** HU-W1.3-01 — Aceptación de la oferta y disparo de la emisión · HU-W1.3-02 — Cobro de la prima y activación de la cobertura · HU-W1.3-04 — Monitoreo de emisiones y gestión de excepciones 
+---
 ---
 
 ### 4. Seguridad
