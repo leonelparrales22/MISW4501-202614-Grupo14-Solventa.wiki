@@ -1,4 +1,5 @@
-**Grupo 14 — Solventa** · 54 historias · **211 SP** (estimación acordada por el equipo; ancla: HU-W1.5-01 = 2 SP, escala Fibonacci).
+Grupo 14 — Solventa · 58 ítems (54 historias de usuario + 4 historias de arquitectura) · 234 SP (estimación acordada por el equipo; ancla: HU-W1.5-01 = 2 SP, escala Fibonacci).
+
 
 # Historias de arquitectura — Latencia y Disponibilidad
 
