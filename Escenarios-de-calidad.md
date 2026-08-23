@@ -56,25 +56,6 @@
 
 > **HU base:** HU-W2.2-01 — Cálculo automático de prioridad del siniestro · HU-M3.1-01 — Notificación push del pago paramétrico automático
 
----
-#### EC-E03: Pico de tráfico por campaña comercial de un socio
-| **ID:** EC-E03 | **Escalabilidad** | **Versión** | 1 |
-|---|---|---|---|
-| **Fuente** | **Estímulo** | **Artefacto** | **Ambiente** |
-| Socio de distribución | Un socio lanza una promoción comercial y el tráfico de cotización crece 100× de forma súbita. | Módulo de incorporación de socios y gestión de credenciales (cuotas) | En operación normal; los demás socios activos continúan operando con su tráfico habitual. |
-| **Respuesta** | | **Medida de la Respuesta** | |
-| El sistema balancea la carga entre múltiples instancias del servicio de cotización y aplica la cuota configurada por socio, conteniendo el pico dentro de los límites contratados sin afectar a los demás socios. | | Escalar de 500 a 50.000 cotizaciones por minuto, conservando el p95 objetivo y con autoescalado activo en ≤ 60 segundos. | |
-> **HU base:** HU-W3.1-01 — Generación de credenciales para socio nuevo
----
-#### EC-E04: Pico de perfilamiento y ofertas por cierre de mes de originación hipotecaria
-| **ID:** EC-E04 | **Escalabilidad** | **Versión** | 1 |
-|---|---|---|---|
-| **Fuente** | **Estímulo** | **Artefacto** | **Ambiente** |
-| Bancos aliados originando créditos de vivienda | Se presenta un pico de cierres de crédito de varios bancos aliados de forma simultánea. | Módulo de cálculo del perfil de riesgo y generación de oferta personalizada | En operación normal, horario de cierre de mes; las fuentes externas de Open Data/Open Finance responden dentro de rangos normales. |
-| **Respuesta** | | **Medida de la Respuesta** | |
-| El sistema escala horizontalmente el componente de perfilamiento y oferta para atender las solicitudes concurrentes sin degradar el tráfico en línea de otros procesos. | | Procesar al menos 20.000 perfilamientos y ofertas de vida hipotecaria por hora, sin degradar el tráfico en línea. | |
-> **HU base:** HU-W1.2-02 — Cálculo del perfil de riesgo individualizado · HU-W1.2-03 — Entrega de la oferta personalizada en el flujo de originación
----
 
 ### 3. Disponibilidad
 
