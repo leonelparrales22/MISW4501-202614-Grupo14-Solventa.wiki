@@ -24,12 +24,13 @@ Integrantes:
 - [Documento de alcance](EDT)
 - [[Hoja de trabajo|Objetivos,-Restricciones-y-Requisitos-de-Calidad]]
 - [Visión arquitectura](VisArquitectura)
-- [[Estrategia de pruebas|Estrategia-de-Pruebas]]
+- [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.1]]
 
 ## Entrega 3
 - [[Historias de usuario y Estimacion puntos de historia|Historias-de-usuario-‐-Web-y-Movil]]
 - [[Priorizacion Historias de usuario|Priorización-Historias-de-usuario]]
 - [[Escenarios de calidad|Escenarios-de-calidad]]
+- [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.1]]
 - [Def. de Frameworks y Ambientes](frameworks)
 
 
