@@ -1,4 +1,4 @@
-**Método:** MoSCoW con orden de importancia dentro de cada nivel (el **#** es el orden global). **Insumos:** enunciado del proyecto, acta de constitución, objetivos y requisitos de calidad (Semana 2) y los puntos de historia acordados por el equipo. **54 historias · 211 SP.**
+**Método:** MoSCoW con orden de importancia dentro de cada nivel (el **#** es el orden global). **54 historias · 211 SP.**
 
 | # | ID | Historia | SP | Prioridad |
 |---|----|----------|----|-----------|
