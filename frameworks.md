@@ -37,7 +37,7 @@ Stack base definido:
 ### Metas de cobertura
 
 - Backend Go: **≥ 70 %** .
-- Web y móvil: **≥ 60 %** .
+- Web y móvil: **≥ 70 %** .
 - Ningún *pull request* puede integrarse a la rama principal con pruebas fallidas.
 
 ---
@@ -50,7 +50,7 @@ Stack base definido:
 
 | Nivel | Herramienta | Alcance | Objetivo |
 |---|---|---|---|
-| Unitario / componente | **Vitest** + Testing Library | Lógica de componentes, servicios y validaciones del portal | OBJ 02 (≥ 60 % cobertura) |
+| Unitario / componente | **Vitest** + Testing Library | Lógica de componentes, servicios y validaciones del portal | OBJ 02 (≥ 70 % cobertura) |
 | Extremo a extremo | **Playwright** | Tres flujos críticos: cotización y emisión de póliza, radicación y seguimiento de siniestro, incorporación de socio B2B. Mínimo tres escenarios por flujo (happy path y manejo de errores) | OBJ 06 |
 | Accesibilidad | **axe-core** sobre Playwright | Back-office usado a diario por asesores y operaciones | Refuerza OBJ 11 |
 
@@ -93,7 +93,7 @@ Esta combinación satisface **OBJ 12**, que exige verificar textos externalizado
 
 | Nivel | Herramienta | Alcance | Objetivo |
 |---|---|---|---|
-| Unitario | **JUnit 5** + **MockK** | ViewModels, casos de uso y repositorios | OBJ 02 (≥ 60 % cobertura) |
+| Unitario | **JUnit 5** + **MockK** | ViewModels, casos de uso y repositorios | OBJ 02 (≥ 70 % cobertura) |
 | Flujos asíncronos | **Turbine** | Prueba determinista de `Flow` — sincronización *offline* de HA-04 | OBJ 07 |
 | Android en JVM | **Robolectric** | Pruebas con dependencias de Android sin emulador; acelera CI | OBJ 02 |
 | Interfaz Compose | **Compose UI Test** | Componentes de interfaz declarativa | OBJ 07 |
