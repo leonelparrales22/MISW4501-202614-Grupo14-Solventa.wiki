@@ -114,6 +114,8 @@ El proceso de pruebas se ejecuta en dos etapas, alineadas con el calendario del 
 
 Dentro de la Etapa 2, las iteraciones de pruebas siguen la cadencia de los sprints del proyecto: las pruebas unitarias y de integración se diseñan y ejecutan dentro del mismo sprint de la historia que validan. El set automatizado se ejecuta en dos momentos: las pruebas unitarias y de contrato en cada pull request, y las pruebas de integración y de extremo a extremo en una corrida nocturna programada en GitHub Actions, cuyos resultados se revisan al inicio de la jornada siguiente.
 
+**Avance F2 (semana 4):** los dos experimentos de Disponibilidad (EC-D01 — circuit breaker + caché de perfil; EC-D02 — cobro idempotente con reintentos) quedaron diseñados con Toxiproxy (inyección de fallos sobre los stubs de Open Finance y de la pasarela de pago) y k6 (carga concurrente), confirmando el guion de resiliencia previsto en RT-02. Detalle completo en [Experimentos de Arquitectura](Experimentos-de-Arquitectura).
+
 ## 2.3. Presupuesto de pruebas
 
 ### 2.3.1. Recursos Humanos

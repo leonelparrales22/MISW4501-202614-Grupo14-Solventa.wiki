@@ -151,3 +151,175 @@ El problema central no es solo construir una aseguradora digital: es justificar 
 <img width="1281" height="741" alt="image" src="https://github.com/user-attachments/assets/1debbc85-ae22-42ab-89fc-648791b9f729" />
 
 
+## 11. Modelo de Información
+
+El Modelo de Componentes (sección 8) y el Modelo de Despliegue (sección 9) ya reflejan la decisión de **database per service**: cada servicio de negocio es dueño exclusivo de su base de datos (RDS PostgreSQL Multi-AZ), sin acceso directo a esquemas ajenos, y la comunicación entre servicios ocurre por API síncrona a través del API Gateway o por eventos asíncronos a través de RabbitMQ. Esta sección detalla las entidades, los flujos de datos y las decisiones de particionamiento, replicación y consistencia que se derivan de esa decisión, con foco en las dos historias de arquitectura de Disponibilidad (HA-D01, HA-D02) que gobiernan el diseño de esta semana.
+
+### 11.1 Modelo de entidades (diagrama ER)
+
+```mermaid
+erDiagram
+    CLIENTE ||--o{ CONSENTIMIENTO_OPEN_FINANCE : otorga
+    CLIENTE ||--o{ COTIZACION : solicita
+    CLIENTE ||--o| PERFIL_RIESGO_CACHE : tiene
+    SOCIO_B2B ||--o{ COTIZACION : origina
+    COTIZACION ||--|| OFERTA : genera
+    OFERTA ||--o| ACEPTACION : "si se acepta"
+    ACEPTACION ||--|{ INTENTO_COBRO : reintenta
+    ACEPTACION ||--o| POLIZA : activa
+    POLIZA ||--o{ ENDOSO : tiene
+    POLIZA ||--o{ SINIESTRO : origina
+    SINIESTRO ||--o{ ETAPA_SINIESTRO : registra
+    POLIZA ||--o{ REGISTRO_AUDITORIA : genera
+    CONSENTIMIENTO_OPEN_FINANCE ||--o{ REGISTRO_AUDITORIA : genera
+
+    CLIENTE {
+        uuid id PK
+        string documento_identidad
+        string nombre
+        datetime fecha_registro
+    }
+    CONSENTIMIENTO_OPEN_FINANCE {
+        uuid id PK
+        uuid cliente_id FK
+        string estado "otorgado | revocado"
+        datetime fecha_otorgamiento
+        datetime fecha_revocacion
+    }
+    PERFIL_RIESGO_CACHE {
+        uuid cliente_id PK
+        jsonb datos_perfil
+        datetime fecha_calculo
+        boolean provisional "true si viene de perfil actuarial base"
+        int ttl_dias "30"
+    }
+    SOCIO_B2B {
+        uuid id PK
+        string nombre
+        string credenciales_hash
+        string cuota_transacciones
+    }
+    COTIZACION {
+        uuid id PK
+        uuid cliente_id FK
+        uuid socio_id FK "nulo si es venta asistida"
+        decimal prima
+        jsonb coberturas
+        datetime vigencia
+    }
+    OFERTA {
+        uuid id PK
+        uuid cotizacion_id FK
+        string estado "normal | provisional | recotizada"
+        boolean requiere_recotizacion
+    }
+    ACEPTACION {
+        uuid id PK
+        uuid oferta_id FK
+        datetime fecha_aceptacion
+        string estado_cobro "pendiente | pagado | excepcion"
+    }
+    INTENTO_COBRO {
+        uuid id PK
+        uuid aceptacion_id FK
+        string idempotency_key UK
+        int numero_intento
+        string resultado "exitoso | fallido | pendiente"
+        datetime fecha_intento
+    }
+    POLIZA {
+        uuid id PK
+        uuid aceptacion_id FK
+        string numero_poliza
+        string estado "activa | cancelada | vencida"
+    }
+    ENDOSO {
+        uuid id PK
+        uuid poliza_id FK
+        jsonb cambios
+        datetime fecha
+    }
+    SINIESTRO {
+        uuid id PK
+        uuid poliza_id FK
+        int prioridad
+        string estado_actual
+    }
+    ETAPA_SINIESTRO {
+        uuid id PK
+        uuid siniestro_id FK
+        string etapa
+        datetime fecha
+    }
+    REGISTRO_AUDITORIA {
+        uuid id PK
+        string entidad_origen
+        uuid entidad_id
+        string accion
+        string actor
+        datetime fecha "inmutable, append-only"
+    }
+```
+
+### 11.2 Flujo de datos entre servicios
+
+```mermaid
+flowchart LR
+    subgraph SVC_ORIG["Servicio de originación"]
+        SO[API originación]
+        DBO[(RDS · Cliente, Cotización,<br/>Oferta, Aceptación, Intento_Cobro, Póliza)]
+        CACHE[(ElastiCache Redis<br/>Perfil_Riesgo_Cache, TTL 30 días)]
+        SO --> DBO
+        SO <--> CACHE
+    end
+
+    subgraph SVC_SIN["Servicio de siniestros"]
+        SS[API siniestros]
+        DBS[(RDS · Siniestro, Etapa_Siniestro)]
+        SS --> DBS
+    end
+
+    subgraph SVC_B2B["Servicio de socios B2B"]
+        SB[API socios B2B]
+        DBB[(RDS · Socio_B2B)]
+        SB --> DBB
+    end
+
+    subgraph SVC_AUD["Servicio de auditoría y consentimientos"]
+        SA[API auditoría]
+        DBA[(RDS · Registro_Auditoria particionado por fecha,<br/>Consentimiento_Open_Finance)]
+        SA --> DBA
+    end
+
+    subgraph SVC_NOT["Servicio de notificaciones"]
+        SN[API notificaciones]
+        DBN[(RDS · estado de envíos)]
+        SN --> DBN
+    end
+
+    GW[API Gateway] --> SO
+    GW --> SS
+    GW --> SB
+    GW --> SA
+
+    SO -- eventos: oferta_recotizada,<br/>cobro_confirmado --> BROKER[(RabbitMQ)]
+    SS -- eventos: siniestro_priorizado,<br/>pago_parametrico --> BROKER
+    BROKER --> SA
+    BROKER --> SN
+
+    SO -- IntegracionExterna --> ADAPT[Adaptadores de integración externa]
+    ADAPT -- circuit breaker --> STUBS[Stubs: Open Finance,<br/>KYC, pasarela de pago]
+```
+
+### 11.3 Decisiones de particionamiento, replicación y consistencia
+
+| Decisión | Detalle | Motivación |
+|---|---|---|
+| **Database per service** | Cada servicio (originación, siniestros, socios B2B, auditoría/consentimientos, notificaciones) tiene su propio esquema RDS PostgreSQL; ningún servicio hace join directo contra la base de otro. | Ya reflejado en los modelos de componentes/despliegue; aísla fallos y permite escalar/desplegar cada servicio de forma independiente (facilidad de modificación, EC-FM01/EC-FM02). |
+| **Replicación Multi-AZ** | RDS PostgreSQL Multi-AZ con réplica síncrona por servicio; failover automático de zona (RTO ≤ 10 min según la meta de disponibilidad del enunciado). | Sostiene la meta de disponibilidad ≥ 99,97 % mensual sin intervención manual ante caída de una zona. |
+| **Caché de perfil de riesgo (Redis)** | `Perfil_Riesgo_Cache` vive en ElastiCache Redis, no en la base transaccional; TTL de 30 días, invalidado al recotizar. No existía como componente explícito en el Modelo de Componentes — se incorpora aquí como refinamiento del servicio de originación. | Habilitador directo de **HA-D01**: permite responder con oferta provisional cuando Open Finance está caído o supera 700 ms, sin degradar la base transaccional. |
+| **Idempotencia de cobro** | `Intento_Cobro` tiene una `idempotency_key` única por aceptación; los reintentos con backoff insertan un nuevo intento pero nunca duplican el cobro confirmado. | Habilitador directo de **HA-D02**: garantiza exactamente un cobro exitoso por aceptación, sin pérdidas ni duplicados. |
+| **Consistencia fuerte intra-servicio, eventual entre servicios** | Dentro de cada base, transacciones ACID. Entre servicios, propagación por eventos vía RabbitMQ (con outbox pattern en el servicio emisor para no perder eventos si el broker no está disponible). | Mitiga el riesgo **R8** (inconsistencia de datos entre componentes) ya identificado en la sección 3 de este documento. |
+| **Particionamiento de auditoría** | `Registro_Auditoria` particionado por fecha (append-only); no se permite update ni delete. | Sostiene el registro inmutable exigido por **HA-03** y por EC-S01/EC-S02, sin degradar el performance de escritura al crecer el histórico. |
+
+
