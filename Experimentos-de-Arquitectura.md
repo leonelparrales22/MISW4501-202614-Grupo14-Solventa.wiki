@@ -301,18 +301,6 @@ La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en
 
 | Integrante | Tareas a realizar | Esfuerzo estimado |
 | --- | --- | --- |
-| Maycol | Implementar el servicio de consulta (FastAPI) con corte fijo a 900 ms y bandera `stale` | 2,5 h |
-| Maycol | Definir el mecanismo de inyección de latencia controlada sobre la fuente de datos del siniestro para las pruebas | 1,5 h |
-| Maycol | Configurar Redis y la lógica de caché con TTL | 1 h |
-| Maycol | Ejecutar pruebas con Jmeter y contrastar el p95 contra la hipótesis | 2 h |
-| Maycol | Documentar resultados y ADR (confirmación o ajuste del corte) | 1,5 h |as de análisis** | k6, logs del servicio de consulta | Medición de p95/p99 y tasa de respuestas `stale=true`; contraste directo contra la hipótesis de 900 ms |
-| **Librerías** | Cliente Redis para Python (`redis-py`) | Acceso a caché desde el servicio de consulta |
-| **Frameworks de desarrollo** | FastAPI (servicio de consulta + mock del backend) | Soporte nativo async; el mismo framework sirve tanto para el servicio bajo prueba como para el mock con delay configurable, simplificando el ambiente |
-
-## Distribución de actividades por integrante
-
-| Integrante | Tareas a realizar | Esfuerzo estimado |
-| --- | --- | --- |
 | Maycol | Implementar el servicio de consulta (FastAPI) con corte fijo a 900 ms y bandera `stale` | 3,5 h |
 | Maycol | Configurar Redis y la lógica de caché con TTL | 1 h |
 | Maycol | Ejecutar pruebas con JMeter y contrastar el p95 contra la hipótesis | 2 h |
