@@ -234,15 +234,15 @@ La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en
 
 | Título del experimento | Consulta ágil del estado del siniestro en la app móvil (EC-L02) |
 | --- | --- |
-| **Propósito del experimento** | Validar que un corte duro de 900 ms hacia el backend de siniestros, con fallback a la última versión en caché (Redis) y aviso de desactualización, sostiene un p95 ≤ 2 s en el 100 % de las consultas —normal o degradada— sin comprometer la confiabilidad del aviso al usuario. |
+| **Propósito del experimento** | Validar que un corte duro de 900 ms hacia la fuente de datos del siniestro, con fallback a la última versión en caché (Redis) y aviso de desactualización, sostiene un p95 ≤ 2 s en el 100 % de las consultas —normal o degradada— sin comprometer la confiabilidad del aviso al usuario. |
 | **Resultados esperados** | Confirmar o refutar, con evidencia de carga, que el corte de 900 ms es suficiente para sostener el p95 objetivo. Si se refuta, ajustar el umbral (o incorporar una táctica adicional) y repetir el experimento hasta reducir la incertidumbre. |
-| **Recursos requeridos** | 1 integrante (Maycol), ~8-10 horas en la Semana 5. Ambiente Docker Compose local (FastAPI + Redis). No requiere infraestructura AWS productiva para esta fase. |
+| **Recursos requeridos** | 1 integrante (Maycol), ~8-10 horas en la Semana 5. Ambiente Docker Compose local. No requiere infraestructura AWS productiva para esta fase. |
 | **Elementos de arquitectura involucrados** | ASR: HA-L02 / EC-L02. Elementos: servicio de consulta de siniestros, caché de lectura (Redis), cliente móvil de prueba. Vista: vista de componentes y conectores del servicio de siniestros. Punto de sensibilidad: si el corte de 900 ms realmente sostiene el p95 bajo carga real, sin disparar avisos de desactualización de forma poco confiable. |
 | **Esfuerzo estimado** | 8-10 horas hombre, Semana 5. |
 
 ## Hipótesis de diseño
 
-| Hipótesis de diseño | Un corte duro de 900 ms hacia el backend de siniestros, con fallback a Redis y aviso de desactualización, es suficiente para que el p95 del journey de consulta se mantenga ≤ 2 s, sin generar avisos de desactualización de forma inconsistente. |
+| Hipótesis de diseño | Un corte duro de 900 ms hacia la fuente de datos del siniestro, con fallback a Redis y aviso de desactualización, es suficiente para que el p95 del journey de consulta se mantenga ≤ 2 s, sin generar avisos de desactualización de forma inconsistente. |
 | --- | --- |
 | **Punto de sensibilidad** | Si el valor de 900 ms —calculado a partir del presupuesto de latencia móvil— efectivamente sostiene el p95 bajo carga real (no solo en el cálculo teórico), y si el aviso de desactualización se activa de forma confiable exactamente cuando corresponde. |
 | **Historia de arquitectura asociada** | HA-L02 — Consulta ágil del estado del siniestro en la app móvil |
@@ -260,22 +260,21 @@ La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en
 
 | Estilos de arquitectura asociados al experimento | Análisis (atributos de calidad que favorece y desfavorece) |
 | --- | --- |
-| Arquitectura orientada a servicios con caché de lectura intermedia (patrón *cache-aside*) entre el cliente móvil y el backend de siniestros | **Favorece:** latencia (respuesta acotada aun con backend lento) y disponibilidad percibida (el journey nunca se bloquea indefinidamente). **Desfavorece:** consistencia (el dato mostrado puede no ser el más reciente) y facilidad de modificación (introduce un estado adicional —la caché— que hay que gestionar y depurar). |
+| Arquitectura orientada a servicios con caché de lectura intermedia (patrón *cache-aside*) entre el servicio de consulta y la fuente de datos del siniestro | **Favorece:** latencia (respuesta acotada aun con la fuente de datos lenta) y disponibilidad percibida (el journey nunca se bloquea indefinidamente). **Desfavorece:** consistencia (el dato mostrado puede no ser el más reciente) y facilidad de modificación (introduce un estado adicional —la caché— que hay que gestionar y depurar). |
 
 ## Tácticas de arquitectura asociadas
 
 | Tácticas de arquitectura asociadas al experimento | Descripción |
 | --- | --- |
-| Caché de lectura con fallback degradado | Redis sirve la última versión válida del estado del siniestro cuando el backend no responde dentro de los 900 ms, evitando bloquear al usuario. |
-| Timeout presupuestado (900 ms) | Corte de espera fijo hacia el servicio de siniestros, calculado a partir del presupuesto total de latencia móvil (2 s). |
-| Múltiples copias de datos | Redis mantiene una copia de lectura del estado del siniestro, independiente del backend primario. |
+| Caché de lectura con fallback degradado | Redis sirve la última versión válida del estado del siniestro cuando la fuente de datos no responde dentro de los 900 ms, evitando bloquear al usuario. |
+| Timeout presupuestado (900 ms) | Corte de espera fijo hacia la fuente de datos del siniestro, calculado a partir del presupuesto total de latencia móvil (2 s). |
+| Múltiples copias de datos | Redis mantiene una copia de lectura del estado del siniestro, independiente de la fuente de datos primaria. |
 
 ## Microservicios involucrados
 
 | Microservicio | Propósito y comportamiento esperado | Tecnología asociada |
 | --- | --- | --- |
-| Servicio de consulta de siniestros | Corta la espera al backend a los 900 ms; responde con la versión en caché marcada `stale=true` en vez de bloquear al cliente | FastAPI (Python) |
-| Mock del backend de siniestros | Simula el servicio real de siniestros con latencia inyectada configurable, para probar el corte en, por debajo y por encima de 900 ms | FastAPI (Python) con `asyncio.sleep` configurable |
+| Servicio de consulta de siniestros | Corta la espera a su fuente de datos a los 900 ms; responde con la versión en caché marcada `stale=true` en vez de bloquear al cliente | FastAPI (Python) |
 | Caché de lectura de siniestros | Sirve la última versión válida del estado del siniestro cuando existe; señala ausencia si nunca hubo una versión almacenada | Redis |
 | App móvil (cliente de prueba) | Renderiza el aviso de posible desactualización cuando la respuesta llega marcada `stale=true`, sin bloquear la interacción del usuario | Cliente HTTP de prueba (simula la app) |
 
@@ -284,7 +283,7 @@ La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en
 | Conector | Comportamiento deseado en el experimento | Tecnología asociada |
 | --- | --- | --- |
 | App móvil → Servicio de consulta de siniestros | Debe devolver respuesta (normal o degradada) con p95 ≤ 2 s, incluyendo la bandera de desactualización cuando aplica | HTTP / REST |
-| Servicio de consulta → Mock del backend de siniestros | Timeout duro fijo en 900 ms; el delay configurable del mock valida el comportamiento en el punto de corte y por encima/debajo de él | HTTP (FastAPI a FastAPI) |
+| Servicio de consulta → Fuente de datos del siniestro | Timeout duro fijo en 900 ms; se inyecta latencia controlada en la fuente de datos para validar el comportamiento en el punto de corte y por encima/debajo de él | Cliente/driver correspondiente a la fuente de datos |
 | Servicio de consulta ↔ Redis | Sin timeout agresivo; una falla de caché no debe bloquear el journey, cae directamente al aviso de "sin datos disponibles" | Cliente Redis (lectura/escritura) |
 
 ## Tecnología asociada con el experimento
@@ -293,8 +292,20 @@ La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en
 | --- | --- |
 | **Lenguajes de programación** | Python | Stack definido por el equipo para el servicio de consulta |
 | **Plataforma de despliegue** | Docker Compose (local) / AWS (despliegue final) | Ambiente reproducible sin costo para el experimento; consistente con el resto del sistema en AWS |
-| **Bases de datos** | Redis (ElastiCache en despliegue) | Baja latencia de lectura, TTL nativo, consistente con la táctica ya usada en EC-D01 |
+| **Bases de datos** | Redis (caché de lectura, ElastiCache en despliegue) | Baja latencia de lectura, TTL nativo, consistente con la táctica ya usada en EC-D01 |
 | **Herramientas de análisis** | k6, logs del servicio de consulta | Medición de p95/p99 y tasa de respuestas `stale=true`; contraste directo contra la hipótesis de 900 ms |
+| **Librerías** | `redis-py` | Acceso a caché desde el servicio de consulta |
+| **Frameworks de desarrollo** | FastAPI | Soporte nativo async, ideal para I/O concurrente hacia la fuente de datos y la caché |
+
+## Distribución de actividades por integrante
+
+| Integrante | Tareas a realizar | Esfuerzo estimado |
+| --- | --- | --- |
+| Maycol | Implementar el servicio de consulta (FastAPI) con corte fijo a 900 ms y bandera `stale` | 2,5 h |
+| Maycol | Definir el mecanismo de inyección de latencia controlada sobre la fuente de datos del siniestro para las pruebas | 1,5 h |
+| Maycol | Configurar Redis y la lógica de caché con TTL | 1 h |
+| Maycol | Ejecutar pruebas de carga con k6 (por debajo, en, y por encima de 900 ms) y contrastar el p95 contra la hipótesis | 2 h |
+| Maycol | Documentar resultados y ADR (confirmación o ajuste del corte) | 1,5 h |as de análisis** | k6, logs del servicio de consulta | Medición de p95/p99 y tasa de respuestas `stale=true`; contraste directo contra la hipótesis de 900 ms |
 | **Librerías** | Cliente Redis para Python (`redis-py`) | Acceso a caché desde el servicio de consulta |
 | **Frameworks de desarrollo** | FastAPI (servicio de consulta + mock del backend) | Soporte nativo async; el mismo framework sirve tanto para el servicio bajo prueba como para el mock con delay configurable, simplificando el ambiente |
 
