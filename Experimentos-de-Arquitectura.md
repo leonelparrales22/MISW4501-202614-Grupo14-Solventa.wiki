@@ -9,7 +9,6 @@ Distribución del equipo (5 experimentos: 3 de Disponibilidad, 2 de Latencia):
 | EC-D01 — Circuit breaker + caché de perfil | Disponibilidad | Leonel |
 | EC-D02 — Cobro idempotente con reintentos | Disponibilidad | Leonel |
 | EXP-D03 — Failover de infraestructura (cómputo y base de datos) | Disponibilidad | Nicolás |
-| (por definir) | Disponibilidad | Christian |
 | EXP-L01: Cuántas fuentes externas caben en el tiempo de respuesta de la cotización) | Latencia | Carlos |
 | EC-L02: Consulta ágil del estado del siniestro en la app móvil | Latencia | Maycol |
 
