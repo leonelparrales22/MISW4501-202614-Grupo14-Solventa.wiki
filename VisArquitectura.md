@@ -157,7 +157,7 @@ El Modelo de Componentes (sección 8) y el Modelo de Despliegue (sección 9) ya 
 
 ### 11.1 Modelo de entidades (diagrama ER)
 
-<img width="2252" height="2336" alt="11 1 Modelo de entidades (ER)" src="https://github.com/user-attachments/assets/ea16a620-0c46-462e-880a-d3a6e1e82177" />
+<img width="2252" height="1800" alt="11 1 Modelo de entidades (ER)" src="https://github.com/user-attachments/assets/ea16a620-0c46-462e-880a-d3a6e1e82177" />
 
 ```mermaid
 erDiagram
