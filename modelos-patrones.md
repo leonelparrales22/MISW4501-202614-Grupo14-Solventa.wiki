@@ -6,6 +6,13 @@
 
 ## Diagrama de Componentes
 
+El modelo describe qué hace el sistema y cómo se reparte el trabajo entre sus componentes: los clientes web y móvil junto con los socios embebidos (LAYER 4), la entrada por el API Gateway (LAYER 3), los cinco servicios de negocio con la caché distribuida, el broker de mensajería, la capa de adaptadores y el monitor de salud (LAYER 2), y las cinco bases de datos, una por servicio (LAYER 1).
+
+## Por qué este estilo
+Elegimos **capas** ya que **la latencia** es uno de nuestros dos atributos dominantes. Al ser la capa una división lógica, no genera costo al proceso, ya que pensó en un sistema distribuido, se decidió dejar el motor de rating dentro del servicio de originación y los adaptadores quedaron como librería: así el camino crítico de la cotización solo hace tres saltos de red.
+
+A eso se suman otros dos estilos. **Microservicios**, porque cada servicio escala y se despliega por separado, y así se puede crecer amedida que se incrementa la demanda. Y **publicador/suscriptor**, porque los flujos que no necesitan respuesta inmediata —notificaciones, auditoría y siniestro paramétrico— no deberían competir por los mismos recursos que la cotización.
+
 <img width="100%" height="100%" alt="Diagrama en Compopnentes  -  Solventa  - Página 1 SOLVENTA" src="https://github.com/user-attachments/assets/d56031e3-1060-4bb1-8390-10b7596f1f3e" />
 
 
