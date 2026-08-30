@@ -182,9 +182,9 @@ Confirmada o refutada, la salida alimenta el ajuste del documento de arquitectur
 
 ### 4. Punto de sensibilidad
 
-La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en el modelo de despliegue): es **dónde fijar los parámetros que gobiernan la ventana de error**. Esa ventana es la suma de tiempos configurables — detección del monitor (intervalo × umbral), retiro de la tarea de la operación, reemplazo por ECS, promoción de la standby de RDS y reconexión del pool de conexiones de la aplicación. AWS documenta su parte (failover típico de 60–120 s), pero nadie ha medido cómo trabajaría la integración, y existe un trade-off real: un monitor agresivo detecta rápido pero genera falsas alarmas que retiran tareas sanas — el mecanismo de protección causaría la indisponibilidad que debe evitar. Esa combinación de parámetros es la incertidumbre del equipo, y de ella depende cumplir la medida de RC-02 que sostiene a HA-D01 y HA-D02.
+La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en el modelo de despliegue): es **dónde fijar los parámetros que gobiernan la ventana de error**. Esa ventana es la suma de tiempos configurables — detección del monitor (intervalo × umbral), retiro de la tarea de la operación, reemplazo por ECS, promoción de la standby de RDS y reconexión del pool de conexiones de la aplicación. AWS documenta su parte (failover típico de 60–120 s), pero no se ha medido cómo trabajaría la integración, y existe un trade-off real: un monitor agresivo detecta rápido pero genera falsas alarmas que retiran tareas sanas — el mecanismo de protección causaría la indisponibilidad que debe evitar. Esa combinación de parámetros es la incertidumbre del equipo, y de ella depende cumplir la medida de RC-02 que sostiene a HA-D01 y HA-D02.
 
-**Nivel de incertidumbre: alto.** El comportamiento integrado de estas perillas no puede derivarse de la documentación de los componentes por separado; solo la medición extremo a extremo lo resuelve.
+**Nivel de incertidumbre: alto.** El comportamiento integrado de estas configuraciones no puede derivarse de la documentación de los componentes por separado; solo la medición extremo a extremo lo resuelve.
 
 ### 5. Patrones y tácticas de arquitectura a validar
 
