@@ -8,7 +8,8 @@ Distribución del equipo (5 experimentos: 3 de Disponibilidad, 2 de Latencia):
 |---|---|---|
 | EC-D01 — Circuit breaker + caché de perfil | Disponibilidad | Leonel |
 | EC-D02 — Cobro idempotente con reintentos | Disponibilidad | Leonel |
-| (por definir) | Disponibilidad | Cristhian / Nicolás |
+| EXP-D03 — Failover de infraestructura (cómputo y base de datos) | Disponibilidad | Nicolás |
+| (por definir) | Disponibilidad | Christian |
 | (por definir) | Latencia | Carlos |
 | (por definir) | Latencia | Maycol |
 
@@ -142,3 +143,89 @@ La incertidumbre real no es si un mecanismo de reintentos con idempotencia "func
 | Configurar Toxiproxy (caída total + timeout ambiguo) | Leonel |
 | Ejecutar prueba de concurrencia (dos workers, misma aceptación) | Leonel |
 | Documentar resultados y ADR de la política de reintentos elegida | Leonel |
+
+## Experimento EXP-D03: Failover de infraestructura dentro del presupuesto de indisponibilidad
+
+**Atributo de calidad:** Disponibilidad · **Responsable:** Nicolás
+**Trazabilidad:** RC-02 (disponibilidad ≥ 99,9 % del core) y las medidas de [HA-D01](Historias-de-usuario-y-Historias-de-arquitectura#ha-d01-oferta-continua-ante-caída-de-la-fuente-de-datos-externa) y [HA-D02](Historias-de-usuario-y-Historias-de-arquitectura#ha-d02-cobro-de-la-prima-sin-pérdida-ante-caída-de-la-pasarela-de-pago) · [Modelo de despliegue v2.1](modelos-patrones#vista-de-despliegue)
+
+Los experimentos EC-D01 y EC-D02 validan la disponibilidad cuando falla una **dependencia externa** (Open Finance, pasarela de pago). Este experimento cubre el flanco restante del atributo: la falla de la **propia infraestructura** — la muerte de una instancia de un servicio y el failover de su base de datos.
+
+### 1. Propósito y resultado esperado
+
+Determinar la configuración del plano de despliegue — intervalo y umbral de los health checks del balanceador, deregistration delay (draining) y política de reconexión del pool de conexiones en Go — con la que la ventana de error visible ante una falla de infraestructura cabe en el presupuesto de indisponibilidad de RC-02: 99,9 % mensual equivale a ~43 minutos de indisponibilidad permitidos al mes, con RTO ≤ 10 min.
+
+**Hipótesis de diseño:** el despliegue diseñado — dos tareas Fargate por servicio repartidas en dos zonas de disponibilidad detrás del ALB, y RDS PostgreSQL Multi-AZ con failover automático — es suficiente, ajustando únicamente configuración, para que (a) la muerte súbita de una tarea bajo carga produzca una ventana de error ≤ 30 segundos, sin falsas alarmas del monitor y sin perder ninguna solicitud aceptada, y (b) un failover forzado de la base se recupere de extremo a extremo (base **y** aplicación) en ≤ 2 minutos.
+
+**Respuesta esperada e interpretación de resultados:**
+
+| Resultado de la medición | Interpretación y decisión |
+|---|---|
+| Alguna configuración cumple (a) y (b) | Hipótesis confirmada: los parámetros quedan fijados como decisión de arquitectura (ADR) y anotados en el modelo de despliegue |
+| Ninguna configuración logra ventana aceptable sin falsas alarmas | La detección por monitoreo no basta: se agregan reintentos idempotentes en el borde o una tercera tarea por servicio (la falla pasa de afectar 1/2 a 1/3 del tráfico) |
+| La base se recupera pero la aplicación sigue fallando minutos (pool de conexiones) | Se incorpora RDS Proxy como nuevo nodo del despliegue, o la política de reconexión del pool se documenta como decisión |
+| Se pierden solicitudes en vuelo | Se extiende el patrón persistir-antes-de-confirmar de HA-D02 al borde del sistema |
+
+Confirmada o refutada, la salida alimenta el ajuste del documento de arquitectura de la semana 6.
+
+### 2. Estimación de recursos necesarios
+
+- 1 integrante (Nicolás), ~10–12 horas: montaje del arnés y fase local en la semana 5; ejecución en staging y análisis en la semana 6.
+- Ambiente local con Docker Compose (sin costo) para validar el guion; staging efímero en AWS con Terraform, encendido solo durante las corridas y destruido al terminar, sobre los créditos educativos.
+
+### 3. Elementos de arquitectura a implementar
+
+- Stub del servicio de originación en Go, con las dos interfaces que exige la detección por monitor: la **interfaz de negocio** (`POST /oferta`), que persiste una fila en PostgreSQL para que el failover de la base afecte de verdad al journey, y la **interfaz de control** (`GET /health`), sobre la cual el monitor consulta el estado de salud de cada instancia.
+- ALB con target group de health checks parametrizables + servicio ECS Fargate con 2 tareas, una por AZ.
+- RDS PostgreSQL Multi-AZ (instancia mínima) con failover forzable bajo demanda.
+- Guion de caos e inyección de carga: cada corrida dura 10 minutos con 50 req/s constantes (k6); en el minuto 2 se mata una tarea y en el minuto 6 se fuerza el failover de la base. La ventana de error se calcula del CSV de k6 agrupando las fallas por segundo. La corrida se repite con una matriz de configuraciones: health check 5 s × umbral 2, 10 s × 2 y 30 s × 3, cruzada con dos valores de vida máxima de conexión del pool de Go.
+
+### 4. Punto de sensibilidad
+
+La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en el modelo de despliegue): es **dónde fijar los parámetros que gobiernan la ventana de error**. Esa ventana es la suma de tiempos configurables — detección del monitor (intervalo × umbral), retiro de la tarea de la operación, reemplazo por ECS, promoción de la standby de RDS y reconexión del pool de conexiones de la aplicación. AWS documenta su parte (failover típico de 60–120 s), pero nadie ha medido cómo trabajaría la integración, y existe un trade-off real: un monitor agresivo detecta rápido pero genera falsas alarmas que retiran tareas sanas — el mecanismo de protección causaría la indisponibilidad que debe evitar. Esa combinación de parámetros es la incertidumbre del equipo, y de ella depende cumplir la medida de RC-02 que sostiene a HA-D01 y HA-D02.
+
+**Nivel de incertidumbre: alto.** El comportamiento integrado de estas perillas no puede derivarse de la documentación de los componentes por separado; solo la medición extremo a extremo lo resuelve.
+
+### 5. Patrones y tácticas de arquitectura a validar
+
+- **Detección de fallas por monitor**, en el esquema **ping/echo** (el monitor tiene la iniciativa): el componente monitor es parte de la infraestructura — los health checks del ALB consultan periódicamente la interfaz de control de cada instancia para evaluar su estado de salud. Se valida el intervalo y el umbral de detección.
+- **Retiro de la operación**: la instancia que es fuente de la falla se saca de rotación (deregistration + draining) para dejar de enviarle tráfico mientras se repara o reemplaza.
+- **Reintegración**: ECS lanza la tarea de reemplazo y el monitor la reincorpora a la operación solo cuando pasa los chequeos de salud. Las variantes de reintegración *a la sombra* (período de observación en ambiente controlado) y de sincronización de estado tras la reintegración no aplican: el servicio es sin estado — el estado reside en la base de datos —, por lo que la tarea nueva puede incorporarse directamente, sin período de observación ni transferencia de estado.
+- **Redundancia activa entre zonas de disponibilidad** (2 instancias por servicio) y **failover** de la base primaria a la réplica síncrona (redundancia pasiva).
+- La táctica de **votación** con número impar de instancias no aplica: exige poder ejecutar la misma operación en todas las instancias y comparar resultados, lo cual solo es inofensivo en cálculos puros (como el motor de rating); el flujo de oferta que este experimento reproduce **escribe en la base de datos**, y triplicar una escritura significaría registrar la operación tres veces.
+
+### 6. Microservicios involucrados y comportamiento esperado
+
+| Microservicio | Propósito en el experimento | Comportamiento esperado durante la falla |
+|---|---|---|
+| Servicio de originación (stub en Go) | Representar el journey crítico de oferta con escritura real en base de datos | La instancia sobreviviente absorbe todo el tráfico sin degradar el p95; ninguna solicitud aceptada se pierde; tras el failover de la base, el pool reconecta solo y las escrituras se reanudan sin intervención manual |
+| Réplica de reemplazo (tarea nueva de ECS) | Restablecer la redundancia | Arranca, pasa los health checks y se reintegra a la operación sin generar errores durante su incorporación |
+
+### 7. Conectores requeridos y comportamiento esperado
+
+| Conector | Comportamiento que se prueba |
+|---|---|
+| ALB → tareas del servicio (HTTP con health checks) | Es el conector bajo prueba principal: detectar la instancia muerta dentro del umbral configurado, retirarla de rotación sin falsas alarmas y drenar las solicitudes en vuelo de las remociones planeadas |
+| Servicio → RDS (pool de conexiones `database/sql`, TCP 5432) | Segundo conector bajo prueba: al promoverse la standby, soltar las conexiones muertas y reconectar contra la nueva primaria dentro del presupuesto, sin reinicio de la aplicación |
+| k6 → ALB (HTTPS) | Carga constante y registro con marca de tiempo de cada solicitud, para medir la ventana de error con precisión de segundos |
+
+### 8. Ficha de tecnología
+
+| Ítem | Tecnología |
+|---|---|
+| Lenguaje / runtime del stub | Go (`net/http` + `database/sql`) |
+| Cómputo y balanceo | ECS Fargate + Application Load Balancer |
+| Base de datos | RDS PostgreSQL Multi-AZ (fase local: PostgreSQL en Docker) |
+| Generación de carga | k6 (constant-arrival-rate, salida CSV) |
+| Inyección de fallas | AWS CLI: `ecs stop-task` y `rds reboot-db-instance --force-failover` (fase local: `docker kill`) |
+| Infraestructura del experimento | Terraform (staging efímero por corrida) |
+| Observación y análisis | CloudWatch + métricas de k6 (ventana de error, p95, tasa de éxito) |
+
+### 9. Distribución de actividades
+
+| Actividad | Responsable |
+|---|---|
+| Stub en Go + ambiente local con Docker Compose y validación del guion de caos | Nicolás |
+| Terraform del staging efímero (ALB + Fargate + RDS Multi-AZ) | Nicolás |
+| Ejecución de la matriz de corridas (3 configuraciones de monitor × 2 de pool) con k6 | Nicolás |
+| Análisis de las ventanas de error, redacción del ADR y actualización del modelo de despliegue | Nicolás |
