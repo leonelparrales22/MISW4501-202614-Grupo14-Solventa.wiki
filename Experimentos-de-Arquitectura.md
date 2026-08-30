@@ -246,7 +246,7 @@ La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en
 | --- | --- |
 | **Punto de sensibilidad** | Si el valor de 900 ms —calculado a partir del presupuesto de latencia móvil— efectivamente sostiene el p95 bajo carga real (no solo en el cálculo teórico), y si el aviso de desactualización se activa de forma confiable exactamente cuando corresponde. |
 | **Historia de arquitectura asociada** | HA-L02 — Consulta ágil del estado del siniestro en la app móvil |
-| **Nivel de incertidumbre** | Medio. El valor de 900 ms está justificado por presupuesto de latencia, pero no se ha medido su comportamiento bajo carga concurrente ni la tasa real de activaciones del fallback. |
+| **Nivel de incertidumbre** | Alta |
 
 ### Interpretación de resultados
 
@@ -283,8 +283,8 @@ La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en
 | Conector | Comportamiento deseado en el experimento | Tecnología asociada |
 | --- | --- | --- |
 | App móvil → Servicio de consulta de siniestros | Debe devolver respuesta (normal o degradada) con p95 ≤ 2 s, incluyendo la bandera de desactualización cuando aplica | HTTP / REST |
-| Servicio de consulta → Fuente de datos del siniestro | Timeout duro fijo en 900 ms; se inyecta latencia controlada en la fuente de datos para validar el comportamiento en el punto de corte y por encima/debajo de él | Cliente/driver correspondiente a la fuente de datos |
-| Servicio de consulta ↔ Redis | Sin timeout agresivo; una falla de caché no debe bloquear el journey, cae directamente al aviso de "sin datos disponibles" | Cliente Redis (lectura/escritura) |
+| Servicio de consulta de Siniestros → Fuente de datos del siniestro | Timeout duro fijo en 900 ms; se inyecta latencia controlada en la fuente de datos para validar el comportamiento en el punto de corte y por encima/debajo de él | Cliente/driver correspondiente a la fuente de datos |
+| Servicio de consulta de Siniestros ↔ Redis | Sin timeout agresivo; una falla de caché no debe bloquear el journey, cae directamente al aviso de "sin datos disponibles" | Cliente Redis (lectura/escritura) |
 
 ## Tecnología asociada con el experimento
 
@@ -313,8 +313,7 @@ La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en
 
 | Integrante | Tareas a realizar | Esfuerzo estimado |
 | --- | --- | --- |
-| Maycol | Implementar el servicio de consulta (FastAPI) con corte fijo a 900 ms y bandera `stale` | 2,5 h |
-| Maycol | Implementar el mock del backend de siniestros con latencia configurable | 1 h |
+| Maycol | Implementar el servicio de consulta (FastAPI) con corte fijo a 900 ms y bandera `stale` | 3,5 h |
 | Maycol | Configurar Redis y la lógica de caché con TTL | 1 h |
 | Maycol | Ejecutar pruebas de carga con k6 (por debajo, en, y por encima de 900 ms) y contrastar el p95 contra la hipótesis | 2 h |
 | Maycol | Documentar resultados y ADR (confirmación o ajuste del corte) | 1,5 h |
