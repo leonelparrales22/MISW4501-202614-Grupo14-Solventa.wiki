@@ -170,6 +170,7 @@ erDiagram
     POLIZA ||--o{ ENDOSO : tiene
     POLIZA ||--o{ SINIESTRO : origina
     SINIESTRO ||--o{ ETAPA_SINIESTRO : registra
+    SINIESTRO ||--o{ EVIDENCIA_SINIESTRO : documenta
     POLIZA ||--o{ REGISTRO_AUDITORIA : genera
     CONSENTIMIENTO_OPEN_FINANCE ||--o{ REGISTRO_AUDITORIA : genera
 
@@ -251,6 +252,14 @@ erDiagram
         string etapa
         datetime fecha
     }
+    EVIDENCIA_SINIESTRO {
+        uuid id PK
+        uuid siniestro_id FK
+        string s3_key
+        string tipo "foto | video"
+        jsonb geolocalizacion
+        datetime fecha_captura
+    }
     REGISTRO_AUDITORIA {
         uuid id PK
         string entidad_origen
@@ -276,7 +285,11 @@ flowchart LR
     subgraph SVC_SIN["Servicio de siniestros"]
         SS[API siniestros]
         DBS[(RDS · Siniestro, Etapa_Siniestro)]
+        CACHE_SIN[(ElastiCache Redis<br/>Caché de lectura de siniestros)]
+        S3EVID[(S3 · Evidencia de siniestros)]
         SS --> DBS
+        SS <--> CACHE_SIN
+        SS --> S3EVID
     end
 
     subgraph SVC_B2B["Servicio de socios B2B"]
@@ -321,5 +334,7 @@ flowchart LR
 | **Idempotencia de cobro** | `Intento_Cobro` tiene una `idempotency_key` única por aceptación; los reintentos con backoff insertan un nuevo intento pero nunca duplican el cobro confirmado. | Habilitador directo de **HA-D02**: garantiza exactamente un cobro exitoso por aceptación, sin pérdidas ni duplicados. |
 | **Consistencia fuerte intra-servicio, eventual entre servicios** | Dentro de cada base, transacciones ACID. Entre servicios, propagación por eventos vía RabbitMQ (con outbox pattern en el servicio emisor para no perder eventos si el broker no está disponible). | Mitiga el riesgo **R8** (inconsistencia de datos entre componentes) ya identificado en la sección 3 de este documento. |
 | **Particionamiento de auditoría** | `Registro_Auditoria` particionado por fecha (append-only); no se permite update ni delete. | Sostiene el registro inmutable exigido por **HA-03** y por EC-S01/EC-S02, sin degradar el performance de escritura al crecer el histórico. |
+| **Caché de lectura de siniestros (Redis)** | El servicio de siniestros expone una caché de lectura en ElastiCache Redis con corte duro de 900 ms hacia la fuente de datos; ante timeout, responde con la última versión válida marcada `stale=true` en lugar de bloquear al cliente. | Habilitador directo de **EC-L02** (consulta ágil del estado del siniestro en la app móvil): sostiene p95 ≤ 2 s sin comprometer la confiabilidad del aviso de desactualización. |
+| **Evidencia de siniestros en S3** | `EVIDENCIA_SINIESTRO` guarda solo la referencia (`s3_key`, tipo, geolocalización) del objeto; el binario (foto/video geoetiquetado) vive en S3, no en la base relacional. | Separa objetos pesados del almacén transaccional para no degradar la base ni sus respaldos; habilita **HA-L02** (siniestros en campo con evidencia fotográfica desde la app móvil). |
 
 
