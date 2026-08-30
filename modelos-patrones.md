@@ -44,7 +44,7 @@ La solución no responde a un estilo único. Combina tres, cada uno operando sob
 | Capa | Responsabilidad | Componentes |
 |---|---|---|
 | **LAYER 4 — Clientes** | Consumo del sistema | `Cliente web (Angular)` · `Cliente móvil (Kotlin/Android)` · `Socios embebidos` |
-| **LAYER 3 — Gateway** | Recepción, autenticación y enrutamiento de peticiones | `API Gateway (NGINX)` |
+| **LAYER 3 — Gateway** | Recepción, autenticación y enrutamiento de peticiones | `API Gateway` |
 | **LAYER 2 — Lógica de negocio** | Capacidades de negocio y coordinación | `Servicio de originación` · `Servicio de siniestros` · `Servicio de gestión de socios B2B` · `Servicio de auditoría y consentimientos` · `Servicio de notificaciones` · `Cache distribuida (Redis)` · `Broker de mensajería (RabbitMQ)` · `Capa de adaptadores` · `Monitor of Health` |
 | **LAYER 1 — Persistencia** | Almacenamiento | `BD Originación` · `BD Siniestros` · `BD Socios` · `BD Auditoría (append-only)` · `BD Notificaciones` |
 
