@@ -1,127 +1,154 @@
-# Modelos de Arquitectura
+# Modelos de arquitectura
+
+Este documento reúne los modelos arquitectónicos de Solventa y las decisiones que los sustentan. Cada modelo utiliza la misma estructura: descripción, diagrama y convenciones utilizadas. Las decisiones de estilos, tácticas y patrones se documentan una sola vez en la sección final.
 
 ## Modelo de contexto
 
-<img width="1205" height="811" alt="image" src="https://github.com/user-attachments/assets/8a736a37-ba3a-4997-854e-376ac6adb0d4" />
+### Descripción
 
-## Diagrama de Componentes
+El modelo de contexto muestra a Solventa como una aseguradora digital y sus principales relaciones con clientes, socios de distribución, proveedores de datos, proveedores de identidad y pagos, reaseguradoras y entidades regulatorias.
 
-El modelo describe qué hace el sistema y cómo se reparte el trabajo entre sus componentes: los clientes web y móvil junto con los socios embebidos (LAYER 4), la entrada por el API Gateway (LAYER 3), los cinco servicios de negocio con la caché distribuida, el broker de mensajería, la capa de adaptadores y el monitor de salud (LAYER 2), y las cinco bases de datos, una por servicio (LAYER 1).
+### Diagrama
 
-## Por qué este estilo
-Elegimos **capas** ya que **la latencia** es uno de nuestros dos atributos dominantes. Al ser la capa una división lógica, no genera costo al proceso, ya que pensó en un sistema distribuido, se decidió dejar el motor de rating dentro del servicio de originación y los adaptadores quedaron como librería: así el camino crítico de la cotización solo hace tres saltos de red.
+<img width="1205" height="811" alt="Modelo de contexto de Solventa" src="https://github.com/user-attachments/assets/8a736a37-ba3a-4997-854e-376ac6adb0d4" />
 
-A eso se suman otros dos estilos. **Microservicios**, porque cada servicio escala y se despliega por separado, y así se puede crecer amedida que se incrementa la demanda. Y **publicador/suscriptor**, porque los flujos que no necesitan respuesta inmediata —notificaciones, auditoría y siniestro paramétrico— no deberían competir por los mismos recursos que la cotización.
+### Convenciones utilizadas
 
-<img width="100%" height="100%" alt="Diagrama en Compopnentes  -  Solventa  - Página 1 SOLVENTA" src="https://github.com/user-attachments/assets/d56031e3-1060-4bb1-8390-10b7596f1f3e" />
-
-
-### Convenciones del diagrama
-
-| Notación | Significado |
-|---|---|
-| Línea continua negra | Llamada síncrona |
-| Línea punteada gris con `«use»` | Uso de librería en proceso — sin salto de red |
-| Línea punteada naranja, con nombre del evento | Publicación o consumo de evento asíncrono |
-| **Línea continua roja** | **Camino crítico de latencia** — recorrido del escenario EC-L01 |
-| Línea punteada verde | Nota de táctica de arquitectura |
-| `«Facade»` `«Mediator»` `«library»` | Patrón utilizado en el componente |
-| Banda rotulada `LAYER n` | Capa de la arquitectura; la capa superior usa servicios de la inferior |
-
-### Estilos de arquitectura
-
-La solución no responde a un estilo único. Combina tres, cada uno operando sobre un aspecto distinto:
-
-| Estilo | Alcance | Qué aporta |
+| Notación o elemento visual | Significado | Aplicación en el modelo |
 |---|---|---|
-| **Arquitectura en capas (Layered)** | Organización de responsabilidades | Cuatro capas donde cada una usa servicios de la inferior. Permite aplicar tácticas de forma independiente por capa. |
-| **Microservicios** | Descomposición de la capa de lógica de negocio | Servicios alineados con las capacidades de negocio, con base de datos propia y despliegue independiente.|
-| **Publicador/Suscriptor** | Comunicación entre servicios | Separa los procesos no urgentes (notificaciones, auditoría y siniestro paramétrico) de la operación principal para no afectar la velocidad de respuesta del sistema. |
+| Contenedor central | Sistema de Solventa | Representa la plataforma de seguros digitales. |
+| Actor o sistema externo | Entidad que interactúa con Solventa | Representa clientes, socios, proveedores, reaseguradoras y reguladores. |
+| Línea con flecha | Relación o intercambio de información | Indica la dirección de la interacción con Solventa. |
+| Etiqueta de relación | Propósito de la interacción | Describe datos, solicitudes o servicios intercambiados. |
 
+## Modelo de componentes
 
-## Organización en capas
+### Descripción
 
-| Capa | Responsabilidad | Componentes |
+El modelo de componentes describe cómo se distribuyen las responsabilidades internas de Solventa entre clientes, gateway, servicios de negocio, adaptadores, mecanismos de soporte y bases de datos independientes por servicio.
+
+### Diagrama
+
+<img width="100%" height="100%" alt="Modelo de componentes de Solventa" src="https://github.com/user-attachments/assets/d56031e3-1060-4bb1-8390-10b7596f1f3e" />
+
+### Convenciones utilizadas
+
+| Notación o elemento visual | Significado | Aplicación en el modelo |
 |---|---|---|
-| **LAYER 4 — Clientes** | Consumo del sistema | `Cliente web (Angular)` · `Cliente móvil (Kotlin/Android)` · `Socios embebidos` |
-| **LAYER 3 — Gateway** | Recepción, autenticación y enrutamiento de peticiones | `API Gateway` |
-| **LAYER 2 — Lógica de negocio** | Capacidades de negocio y coordinación | `Servicio de originación` · `Servicio de siniestros` · `Servicio de gestión de socios B2B` · `Servicio de auditoría y consentimientos` · `Servicio de notificaciones` · `Cache distribuida (Redis)` · `Broker de mensajería (RabbitMQ)` · `Capa de adaptadores` · `Monitor of Health` |
-| **LAYER 1 — Persistencia** | Almacenamiento | `BD Originación` · `BD Siniestros` · `BD Socios` · `BD Auditoría (append-only)` · `BD Notificaciones` |
+| Línea continua negra | Llamada síncrona | Comunicación inmediata entre componentes. |
+| Línea punteada gris con `«use»` | Uso de una librería en proceso | Invocación sin salto de red. |
+| Línea punteada naranja con nombre de evento | Publicación o consumo asíncrono | Comunicación mediante eventos de negocio. |
+| Línea continua roja | Camino crítico de latencia | Recorrido del escenario EC-L01. |
+| Línea punteada verde | Nota de táctica arquitectónica | Relaciona una táctica con un componente o recorrido. |
+| `«Facade»`, `«Mediator»`, `«library»` | Patrón o tipo de componente | Identifica el patrón aplicado o el uso de una librería. |
+| Banda `LAYER n` | Nivel de la arquitectura | Indica la organización en cuatro niveles y la dirección de dependencia. |
+| Ecosistema externo fuera de las capas | Sistema de terceros | Representa Open Finance, Open Data, KYC, pagos y firma electrónica. |
 
-El `Ecosistema externo` (Open Finance, Open Data, KYC, pasarela de pagos y firma electrónica) queda fuera de las capas por ser sistemas de terceros, no son componentes de Solventa.
+## Modelo de despliegue
 
-# Diagrama de despliegue
-## Vista de despliegue
+### Descripción
 
-El modelo describe dónde se ejecuta cada componente de la vista funcional: los clientes (LAYER 4), la entrada por Amazon API Gateway (LAYER 3), la lógica de negocio en un clúster ECS Fargate dentro de la VPC (LAYER 2) y la capa de datos y middleware Multi-AZ (LAYER 1), sobre una región de AWS con dos zonas de disponibilidad. La notación es UML de despliegue: nodos («device», «executionEnvironment», «managed service») y artefactos («artifact») conectados por rutas de comunicación etiquetadas con su protocolo.
+El modelo de despliegue muestra dónde se ejecutan los componentes de Solventa en AWS: clientes, Amazon API Gateway, servicios de negocio en ECS Fargate, bases de datos y middleware Multi-AZ, dentro de una región con dos zonas de disponibilidad.
 
-<img width="1300" alt="image" src="https://github.com/user-attachments/assets/4ee115df-59b2-4cde-a496-223b8d0780fc" />
+### Diagrama
 
-Cambios frente a la versión de la semana 2, alineando el despliegue con las decisiones de [frameworks](frameworks): el cómputo pasa de EC2 + Auto Scaling a **ECS Fargate**; la entrada pasa de NGINX a **Amazon API Gateway** (usage plans y API keys por socio, HA-01); se incorporan **ElastiCache Redis** (habilitador de HA-D01), las **dos zonas de disponibilidad explícitas** con **RDS PostgreSQL Multi-AZ** por servicio, **S3**, **Secrets Manager** y la observabilidad con **CloudWatch + X-Ray vía OpenTelemetry**; y el broker deja de estar desplegado como un nodo único — un punto único de falla incompatible con la meta de 99,9 %, pues su caída detenía a la vez los eventos de auditoría, las notificaciones y la cola de reintentos de HA-D02. La decisión ya tomada es que el broker debe ser **redundante con failover**; lo pendiente (ADR) es únicamente la forma de esa redundancia: Amazon MQ multi-AZ (par activo/standby administrado por AWS) o un clúster RabbitMQ propio con quorum queues (cada cola replicada en la mayoría de tres nodos, operados por el equipo).
+<img width="1300" alt="Modelo de despliegue de Solventa" src="https://github.com/user-attachments/assets/4ee115df-59b2-4cde-a496-223b8d0780fc" />
 
-### Razonamiento de la vista de despliegue: elemento, táctica y ASR
+### Convenciones utilizadas
 
-Cada elemento del modelo existe para atender un ASR concreto; la tabla siguiente hace explícito ese razonamiento, y marca con ⚗ las decisiones cuyos parámetros son todavía hipótesis de diseño y quedan bajo experimento (ver [Experimentos de arquitectura](Experimentos-de-Arquitectura)).
+| Notación o elemento visual | Significado | Aplicación en el modelo |
+|---|---|---|
+| `«device»` | Dispositivo de ejecución | Representa los dispositivos desde los que acceden los clientes o socios. |
+| `«executionEnvironment»` | Entorno de ejecución | Representa ECS Fargate y los componentes que ejecutan los servicios. |
+| `«managed service»` | Servicio administrado de infraestructura | Representa API Gateway, RDS, ElastiCache, S3, Secrets Manager y servicios de observabilidad. |
+| `«artifact»` | Artefacto desplegado | Representa servicios, clientes y aplicaciones desplegadas. |
+| Línea de comunicación etiquetada | Ruta de comunicación | Indica la conexión entre nodos y el protocolo utilizado. |
+| Dos zonas de disponibilidad | Distribución Multi-AZ | Representa redundancia y continuidad ante la caída de una zona. |
+| Réplica o instancia por zona | Redundancia de ejecución o datos | Evita depender de una única instancia o zona. |
 
-| Elemento del despliegue | Patrón / táctica | ASR que atiende | Razonamiento |
+## Modelo de concurrencia
+
+### Descripción
+
+El modelo de concurrencia representa los procesos activos de Solventa y sus interacciones síncronas y asíncronas. Complementa el modelo de componentes al mostrar el procesamiento paralelo del perfilamiento, la ejecución concurrente de los servicios, el procesamiento de eventos mediante RabbitMQ y la separación entre procesos de negocio y persistencia.
+
+### Diagrama
+
+<img width="1920" height="1255" alt="Captura de pantalla 2026-08-30 a la(s) 4 24 32 p m" src="https://github.com/user-attachments/assets/b25073d7-fb87-418a-93d4-ee121ff461ac" />
+
+### Convenciones utilizadas
+
+| Notación o elemento visual | Significado | Aplicación en el modelo |
+|---|---|---|
+| Contenedor azul `N4 · Clientes` | Nivel de clientes | Cliente web, cliente móvil y socios embebidos. |
+| Contenedor naranja `N3 · Gateway` | Nivel de entrada | API Gateway y enrutamiento de solicitudes. |
+| Contenedor verde `N2 · Lógica de negocio` | Nivel de procesamiento | Servicios, procesos concurrentes, adaptadores, caché, monitor y mensajería. |
+| Contenedor morado `N1 · Persistencia` | Nivel de almacenamiento | Bases de datos propias de cada servicio. |
+| Contenedor rosado `Ecosistema externo` | Sistemas de terceros | Open Finance, Open Data, KYC, pagos y firma electrónica. |
+| Rectángulo blanco | API, adaptador o coordinador | Elementos de entrada y coordinación de los servicios. |
+| Rectángulo verde claro | Proceso concurrente o unidad activa | Perfilamiento, triage, emisión, cobro, auditoría y notificaciones. |
+| Rectángulo amarillo `RabbitMQ` | Conector o broker de mensajería | Comunicación asíncrona basada en eventos. |
+| Rectángulo azul verdoso `Redis` | Caché distribuida | Lecturas rápidas y reutilización de información calculada. |
+| Rectángulo rojo claro `Circuit Breaker` | Mecanismo de protección | Aísla dependencias externas que presentan fallas. |
+| Línea continua negra con flecha | Comunicación síncrona | Llamadas entre APIs, procesos y bases de datos. |
+| Línea punteada roja con flecha | Comunicación asíncrona | Publicación y consumo de eventos mediante RabbitMQ. |
+| Línea continua amarilla con flecha | Integración externa | Comunicación entre adaptadores y proveedores externos. |
+| Línea punteada azul con flecha | Caché o monitorización | Lecturas rápidas y supervisión de componentes. |
+| Etiqueta `×N` | Múltiples instancias | Redundancia y procesamiento concurrente del servicio. |
+| Etiqueta `append-only` | Registro inmutable | Histórico de auditoría sin actualización ni eliminación. |
+
+## Decisiones arquitectónicas
+
+Esta sección centraliza las decisiones aplicadas a los modelos. Los modelos individuales solo muestran su aplicación mediante las convenciones y los elementos visuales correspondientes.
+
+### Estilos arquitectónicos
+
+| Estilo | Decisión adoptada | Justificación | ASRs relacionados |
 |---|---|---|---|
-| 2 tareas Fargate por servicio, una en cada zona de disponibilidad, detrás del ALB | Redundancia activa entre AZ | RC-02 · HA-D01 · HA-D02 | La muerte de una instancia — o de una zona completa — no interrumpe el servicio: la instancia hermana sigue atendiendo. Es la táctica de recuperación más barata que cumple la meta de 99,9 % con un equipo sin operación 24/7. |
-| Health checks del ALB sobre la interfaz de control de cada tarea ⚗ | Detección por monitor (ping/echo) + retiro de la operación + reintegración | RC-02 | El monitor vive en la infraestructura del balanceador y **materializa el componente `Monitor of Health` de la vista funcional**: detecta la instancia enferma, la retira de rotación con draining y la reintegra cuando el reemplazo pasa los chequeos. El intervalo y el umbral son un punto de sensibilidad: los fija el experimento **EXP-D03**. |
-| RDS PostgreSQL Multi-AZ (primaria + réplica síncrona, failover automático) ⚗ | Redundancia pasiva + failover | RC-02 (RTO ≤ 10 min) | La réplica síncrona garantiza cero pérdida de datos confirmados y el failover no requiere intervención manual. La duración real de la recuperación extremo a extremo (base + reconexión de la aplicación) se mide en **EXP-D03**. |
-| Un RDS por servicio (5 bases independientes) | Database per service (aislamiento de fallas y de cambios) | RC-02 · EC-FM01 · EC-FM02 | Una base saturada o caída afecta a un solo servicio, no al sistema; cada servicio evoluciona su esquema sin arriesgar a los demás. Trade-off asumido: no hay joins ni transacciones entre servicios — la consistencia entre ellos es eventual, por eventos (riesgo R8, mitigado con el broker y el outbox). |
-| ElastiCache Redis con `Perfil_Riesgo_Cache` (TTL 30 días) | Caché con fallback degradado (cache-aside) | HA-D01 · HA-L01 | Permite responder la oferta con el último perfil válido cuando Open Finance está caído o lento (degradación elegante en vez de error), y evita recalcular perfiles en el camino crítico de latencia. El TTL equilibra frescura del dato contra resiliencia: un perfil de más de 30 días deja de ser confiable para cotizar. |
-| Amazon API Gateway con usage plans y API keys por socio | Rate limiting + caché + aislamiento por consumidor | HA-01 · HA-L01 · EC-E01/EC-E03 | La cuota por socio impide que la campaña de un socio degrade el p95 de los demás; la caché del gateway descarga al motor en respuestas repetibles. Se prefiere el servicio administrado sobre un NGINX propio por la misma razón operativa que guía toda la vista (RN-01). |
-| Broker de mensajería (RabbitMQ) + patrón outbox en los publicadores + consumidores idempotentes | Publicación-suscripción asíncrona + cola de absorción + entrega sin pérdida | HA-D02 · HA-05 · EC-E02 | Desacopla los flujos no interactivos (auditoría, notificaciones): un consumidor caído significa retraso, no pérdida; los picos se encolan con contrapresión. El outbox convierte una caída del broker en espera. Decisión pendiente (ADR): Amazon MQ multi-AZ vs. clúster propio. |
-| Cómputo en ECS Fargate (sin servidores administrados) | Remoción de la administración de infraestructura | RN-01 | Cinco personas part-time no pueden operar flotas de máquinas ni un clúster de Kubernetes; Fargate reemplaza tareas muertas automáticamente (reintegración) y escala a cero en los ambientes efímeros, cuidando los créditos. Coherente con la decisión de [frameworks](frameworks). |
-| Ambiente de simulación: stubs de Open Finance/KYC/pasarela + Toxiproxy en staging | Sustituto de dependencias + inyección controlada de fallas | RT-02 · habilita los experimentos de disponibilidad | Las integraciones reales no están disponibles (RT-02); los stubs las imitan por contrato y Toxiproxy inyecta latencia y caídas bajo demanda. Sin este ambiente los experimentos de disponibilidad no serían reproducibles. |
-| CloudWatch + X-Ray vía OpenTelemetry | Monitoreo y trazabilidad de extremo a extremo | RC-02 · RC-03 · evidencia de experimentos | No se puede prometer 99,9 % sin medirlo: aquí viven las métricas con las que se calculan las ventanas de error de los experimentos y se vigilarán los SLOs en operación. OTel evita el amarre al proveedor de observabilidad. |
-| AWS Secrets Manager | Gestión centralizada de credenciales | RN-02 · seguridad transversal | Las credenciales de socios y bases se entregan a los contenedores en el arranque; nunca viven en el código ni en el repositorio. |
-| S3 para media de siniestros | Separación de objetos pesados del almacén relacional | HA-L02 · costo | Fotos y videos geoetiquetados no degradan a la base transaccional ni sus respaldos; se sirven directo desde el almacén de objetos. |
+| **N-Niveles** | Organizar la solución en N1 Persistencia, N2 Lógica de negocio, N3 Gateway y N4 Clientes. | Separa responsabilidades y permite razonar sobre el camino crítico de las solicitudes. | Latencia, modificabilidad, integración. |
+| **Microservicios acotados** | Dividir la lógica de negocio por capacidades, con persistencia y despliegue independientes. | Permite escalar y desplegar de forma selectiva sin convertir cada operación en un servicio independiente. | Escalabilidad, disponibilidad, modificabilidad. |
+| **Publicador/Suscriptor** | Usar eventos para auditoría, notificaciones y otros procesos no interactivos. | Desacopla temporalmente a productores y consumidores y absorbe picos de trabajo. | Disponibilidad, escalabilidad, integración. |
 
-**Cómo leer la tabla junto a los modelos.** Los elementos marcados con ⚗ son decisiones tomadas cuyos **parámetros** siguen siendo hipótesis de diseño: la arquitectura declara *qué* táctica se usa y el experimento [EXP-D03](Experimentos-de-Arquitectura) determina *con qué valores* cumple la medida del ASR (intervalo y umbral del monitor, draining y reconexión del pool de conexiones). Si el experimento refuta su hipótesis, el elemento correspondiente de esta vista cambia — más instancias, RDS Proxy, reintentos en el borde — y la tabla se actualiza con la decisión corregida.
+### Tácticas arquitectónicas
 
+| Atributo | Táctica | Elemento que la implementa | ASR relacionado |
+|---|---|---|---|
+| Latencia | Introducir concurrencia | Orquestador de cotización y consultas paralelas a fuentes externas. | HA-L01 · EC-L01 |
+| Latencia | Múltiples copias de datos | ElastiCache Redis. | HA-L01 · HA-D01 |
+| Latencia | Múltiples copias de componentes | Varias instancias de cada servicio. | HA-L01 · EC-E03 |
+| Latencia | Reducir overhead | Adaptadores implementados como librerías o componentes en proceso cuando corresponde. | HA-L01 |
+| Disponibilidad | Monitorización | Monitor of Health, health checks, CloudWatch y OpenTelemetry. | HA-D01 · HA-D02 |
+| Disponibilidad | Redundancia activa | Dos tareas Fargate por servicio, distribuidas entre zonas de disponibilidad. | HA-D01 · HA-D02 |
+| Disponibilidad | Retiro de operación | Circuit Breaker, health checks y draining de instancias enfermas. | HA-D01 |
+| Disponibilidad | Idempotencia | Clave única para la aceptación y los intentos de cobro. | HA-D02 |
+| Disponibilidad | Failover | RDS PostgreSQL Multi-AZ con réplica síncrona y promoción automática. | HA-D01 · HA-D02 |
 
-## Tácticas de arquitectura aplicadas
+### Patrones arquitectónicos
 
-### Desempeño (latencia)
+| Patrón | Elemento que lo implementa | Propósito | ASR relacionado |
+|---|---|---|---|
+| **API Gateway** | Amazon API Gateway | Centralizar la entrada, autenticación, enrutamiento y control por socio. | HA-L01 · EC-FI01 |
+| **Adaptador / Ports and Adapters** | Capa de adaptadores | Aislar el modelo interno de los contratos de proveedores externos. | HA-D01 · EC-FI02 |
+| **Publisher–Subscriber** | RabbitMQ | Distribuir eventos sin acoplar productores y consumidores. | HA-D02 · EC-E02 |
+| **Cache-Aside** | ElastiCache Redis | Reutilizar información calculada y acelerar lecturas. | HA-L01 · HA-D01 |
+| **Circuit Breaker** | Capa de adaptadores | Retirar temporalmente una dependencia externa que falla. | HA-D01 |
+| **Database per Service** | Una base de datos por servicio | Aislar datos, fallos y cambios de esquema. | EC-FM01 · EC-FM02 |
+| **Transactional Outbox** | Servicios publicadores | Persistir el evento junto con la operación de negocio antes de publicarlo. | HA-D02 · EC-E02 |
+| **Consumidor idempotente** | Auditoría y cobros | Evitar efectos duplicados ante reentregas o reintentos. | HA-D02 |
+| **Health Check API** | Servicios de negocio | Exponer una interfaz de control para que la infraestructura evalúe la salud de cada instancia. | HA-D01 |
 
-| Familia | Táctica | Componente que la implementa |
-|---|---|---|
-| Manejo de recursos | Introducir concurrencia | `Orquestador de cotización` — invoca las fuentes externas en paralelo |
-| | Múltiples copias de datos | `Cache distribuida (Redis)` |
-| | Múltiples copias de componente | Cada servicio replicable de forma independiente |
-| Acceso a los recursos | Limitar respuesta a eventos | `API Gateway` — cuotas y *rate limiting* por socio |
-| | Limitar tiempo de ejecución | `Servicio de perfilamiento` — corte duro por *timeout* |
-| | Reducir overhead | `Capa de adaptadores` — invocación en proceso, sin salto de red |
+### Decisiones de despliegue y relación con los ASRs
 
-### Disponibilidad
+| Elemento | Decisión | Razonamiento | ASRs relacionados |
+|---|---|---|---|
+| Cómputo | ECS Fargate, con dos tareas por servicio y una por zona de disponibilidad. | Permite redundancia sin administrar servidores ni un clúster de Kubernetes, considerando el equipo y el presupuesto disponibles. | HA-D01 · HA-D02 · RN-01 |
+| Entrada | Amazon API Gateway. | Centraliza el acceso de clientes y socios y permite aplicar políticas específicas por consumidor. | HA-L01 · EC-E01 · EC-E03 |
+| Persistencia | RDS PostgreSQL Multi-AZ y una base independiente por servicio. | Aísla fallos y cambios; la réplica síncrona permite recuperar el servicio sin perder datos confirmados. | HA-D01 · HA-D02 · EC-FM01 · EC-FM02 |
+| Caché | ElastiCache Redis con `Perfil_Riesgo_Cache` y TTL de 30 días. | Evita recalcular perfiles y soporta el camino de cotización definido para las dependencias externas. | HA-L01 · HA-D01 |
+| Mensajería | RabbitMQ redundante con failover. | Desacopla auditoría, notificaciones y procesos no interactivos; la forma concreta de redundancia queda sujeta a ADR. | HA-D02 · HA-05 · EC-E02 |
+| Integraciones | Stubs de Open Finance, Open Data, KYC, pagos y firma, con Toxiproxy en staging. | Permite reproducir fallas y variaciones de proveedores que no están dentro del alcance real del proyecto. | RT-02 · HA-D01 · HA-D02 |
+| Observabilidad | CloudWatch, X-Ray mediante OpenTelemetry y health checks. | Permite medir disponibilidad, latencia, errores y recuperación, además de aportar evidencia para los experimentos. | RC-02 · RC-03 |
+| Seguridad operacional | AWS Secrets Manager. | Evita almacenar credenciales de socios y bases de datos en el código o el repositorio. | RN-02 |
+| Archivos de siniestros | S3 para fotos y videos. | Separa objetos pesados del almacenamiento transaccional y evita degradar las bases de datos. | HA-L02 |
 
-| Categoría | Táctica | Componente |
-|---|---|---|
-| Detección de fallas | Timeout · detección de excepciones | `Capa de adaptadores` — hacia proveedores externos |
-| | Monitor (*heartbeat*) | `Monitor of Health` — hacia servicios propios |
-| Recuperación | Degradación | `Servicio de perfilamiento` — perfil en caché o perfil actuarial base |
-| | Reintento | `Broker de mensajería` — reentrega de eventos |
-| | Redundancia activa | Múltiples instancias por servicio |
-| Prevención | Retiro del servicio | Circuito abierto en `Capa de adaptadores` |
-| | Transacciones | `Servicio de originación` — aceptación persistida antes del cobro |
-| Recuperación | Failover (redundancia pasiva) | `RDS PostgreSQL Multi-AZ` — réplica síncrona en la segunda zona de disponibilidad, con promoción automática |
-| Recuperación | Retiro de la operación y reintegración | `ALB` + `ECS Fargate` — la instancia enferma se drena y sale de rotación; el reemplazo se reincorpora al pasar los health checks |
-
----
-
-## Patrones de diseño
-
-### Patrones de arquitectura
-
-| Patrón | Componente | Qué resuelve |
-|---|---|---|
-| **API Gateway** | `API Gateway` | Punto único de entrada con enrutamiento, TLS y control de cuotas |
-| **Adaptador (Ports & Adapters)** | `Capa de adaptadores` | Aísla el modelo interno del formato particular de cada proveedor |
-| **Publicador/Suscriptor** | `Broker de mensajería` | Distribuye hechos de negocio sin acoplar productores con consumidores |
-| **Cache-Aside** | `Cache distribuida (Redis)` | Sirve resultados ya calculados sin recalcularlos |
-| **Circuit Breaker** | `Capa de adaptadores` | Deja de invocar una fuente que falla en lugar de esperar el *timeout* en cada solicitud |
-| **Database per Service** | LAYER 1 | Aísla la persistencia de cada servicio |
-| **Transactional Outbox** | Servicios publicadores (`originación`, `siniestros`) | Persiste el evento en la misma transacción del negocio y lo publica después: una caída del broker se convierte en retraso, nunca en pérdida |
-| **Consumidor idempotente** | `Servicio de auditoría` · `Intento_Cobro` | Clave única por evento u operación: la reentrega "al menos una vez" del broker no produce efectos dobles |
-| **Health Check API** | Todos los servicios (`GET /health`) | Interfaz de control separada de la de negocio, sobre la cual el monitor evalúa la salud de cada instancia |
+Los elementos cuyos parámetros todavía deben validarse mediante experimentos se marcarán posteriormente en la documentación de experimentos. El resultado de esos experimentos podrá modificar las decisiones y actualizar esta sección.
