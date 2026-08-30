@@ -10,8 +10,8 @@ Distribución del equipo (5 experimentos: 3 de Disponibilidad, 2 de Latencia):
 | EC-D02 — Cobro idempotente con reintentos | Disponibilidad | Leonel |
 | EXP-D03 — Failover de infraestructura (cómputo y base de datos) | Disponibilidad | Nicolás |
 | (por definir) | Disponibilidad | Christian |
-| (por definir) | Latencia | Carlos |
-| (por definir) | Latencia | Maycol |
+| EXP-L01: Cuántas fuentes externas caben en el tiempo de respuesta de la cotización) | Latencia | Carlos |
+| EC-L02: Consulta ágil del estado del siniestro en la app móvil | Latencia | Maycol |
 
 ---
 
@@ -144,6 +144,7 @@ La incertidumbre real no es si un mecanismo de reintentos con idempotencia "func
 | Ejecutar prueba de concurrencia (dos workers, misma aceptación) | Leonel |
 | Documentar resultados y ADR de la política de reintentos elegida | Leonel |
 
+---
 ## Experimento EXP-D03: Failover de infraestructura dentro del presupuesto de indisponibilidad
 
 **Atributo de calidad:** Disponibilidad · **Responsable:** Nicolás
@@ -230,6 +231,94 @@ La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en
 | Ejecución de la matriz de corridas (3 configuraciones de monitor × 2 de pool) con k6 | Nicolás |
 | Análisis de las ventanas de error, redacción del ADR y actualización del modelo de despliegue | Nicolás |
 
+---
+## Experimento EXP-L01: Cuántas fuentes externas caben en el tiempo de respuesta de la cotización
+### 1. Propósito y resultado esperado
+
+Determinar **cuántas fuentes externas puede consultar en paralelo** el Orquestador de cotización sin superar el tiempo máximo de respuesta comprometido, y cuánto tiempo darle a cada fuente antes de darla por perdida.
+
+**Resultado esperado:** Se espera una curva de p95/p99 frente al número de fuentes consultadas, que identifique el punto donde la latencia deja de comportarse de forma plana y empieza a degradarse. Ese número queda documentado como límite de diseño (ADR)..
+
+Se espera que el costo total tienda al de la fuente más lenta —y no a la suma de todas— hasta cierto número de fuentes, y que a partir de ahí pesen la contención de conexiones y el trabajo de agregación.
+
+> **Nota p95** es el tiempo en el que respondió el 95 % de ellas —y el 5 % restante tardó más—; el **p99**, es el tiempo en el que respondió el 99 %.
+
+### 2. Estimación de recursos necesarios
+
+- 1 integrante (Carlos), ~12 horas durante la Semana 5 para la ejecución y el análisis.
+- Ambiente Docker Compose local o Test-CI con Testcontainers.
+- No se requiere créditos de AWS: el experimento se corre en local/CI.
+
+
+### 3. Elementos de arquitectura a implementar
+
+- Orquestador de cotización (stub mínimo del endpoint de cotización) con abanico concurrente mediante goroutines y `context` con *deadline* propagado.
+- Servicio de perfilamiento que agrega las señales recibidas y resuelve con lo disponible si alguna fuente no responde a tiempo.
+- Capa de adaptadores como librería en proceso, con timeout configurable por dependencia.
+- Stubs de las fuentes externas (Open Finance, Open Data, KYC) detrás de Toxiproxy, con latencia configurable por fuente.
+- Caché de perfiles sobre Redis, para medir el efecto de la tasa de aciertos sobre el percentil.
+
+### 4. Punto de sensibilidad
+
+Para armar el perfil de riesgo, el sistema consulta varias fuentes externas al mismo tiempo. Que consultarlas en paralelo sea mejor que hacerlo una por una ya lo sabemos: eso no hace falta probarlo.
+
+Lo que no sabemos es **cuántas fuentes podemos consultar sin pasarnos del tiempo de respuesta que prometimos**, ni cuánto tiempo darle a cada una antes de darla por perdida. Esa es la duda real del equipo.
+
+La respuesta cambia el diseño:
+
+- **Si caben todas las fuentes previstas**, el perfil se arma completo en el momento de la cotización y el diagrama queda como está.
+- **Si no caben**, hay que sacar algunas del camino y calcularlas antes, por lotes, dejándolas listas en la caché. Eso agregaría un componente nuevo al diagrama y cambiaría la forma de trabajar del servicio de perfilamiento, que pasaría a leer datos ya preparados en lugar de consultarlos en vivo.
+
+Por eso el número que arroje el experimento decide si el diseño actual se mantiene o hay que ajustarlo.
+
+### 5. Patrones y tácticas de arquitectura a validar
+
+- **Scatter-Gather** (abanico concurrente con agregación de resultados).
+- **Cache-Aside** (perfiles ya calculados servidos sin recalcular).
+- **Introducción de concurrencia** (táctica de manejo de recursos).
+- **Múltiples copias de datos** (táctica de manejo de recursos, vía caché).
+- **Limitar tiempo de ejecución** (táctica de acceso a los recursos: timeout duro con cancelación propagada).
+
+### 6. Componentes/microservicios involucrados y comportamiento esperado
+
+| Componente | Comportamiento esperado durante el experimento |
+|---|---|
+| Orquestador de cotización | Lanza las N consultas de forma concurrente, agrega los resultados y responde dentro del tiempo máximo; al vencer el *deadline* cancela las llamadas pendientes. |
+| Servicio de perfilamiento | Combina las señales recibidas; si alguna fuente no llegó a tiempo, resuelve con las disponibles en lugar de fallar. |
+| Capa de adaptadores (librería) | Aplica el timeout por dependencia. Al ser invocación en proceso, su sobrecosto debe resultar despreciable frente al de red. |
+| Caché de perfiles (Redis) | Sirve perfiles ya calculados. Se espera una tasa de aciertos creciente bajo carga repetida y acceso de un dígito en milisegundos. |
+| Stubs de fuentes externas | Responden con latencia fija y configurable por fuente, para que cada corrida sea repetible. |
+
+### 7. Conectores requeridos y comportamiento esperado
+
+- Conector en proceso `Orquestador de cotización → Servicio de perfilamiento` y `→ Motor de rating`: llamada de función, sin serialización ni red.
+- Conector en proceso `Servicio de perfilamiento → Capa de adaptadores` («use»): sin salto de red.
+- Conector HTTP concurrente `Adaptadores → Stubs` vía Toxiproxy: **es el conector bajo estudio**; se espera cancelación efectiva al vencer el corte, sin trabajo abandonado consumiendo conexiones.
+- Conector `Servicio de perfilamiento ↔ Redis`: lectura y escritura de perfiles; una falla de caché no debe bloquear el recorrido.
+
+### 8. Ficha de tecnología
+
+| Ítem | Tecnología |
+|---|---|
+| Lenguaje / runtime | Go (goroutines + `context` para el abanico y la propagación de *deadline*) |
+| Caché | Redis (contenedor local en el experimento; ElastiCache en despliegue) |
+| Inyección de latencia | Toxiproxy (latencia configurable por fuente, para variar el escenario de forma controlada) |
+| Generación de carga | k6 (entrega percentiles directamente, sin post-proceso) |
+| Orquestación del experimento | Docker Compose / Testcontainers-Go |
+| Trazas | OpenTelemetry, para atribuir la latencia a cada tramo y no solo al total |
+| Análisis de resultados | Percentiles de k6 por número de fuentes + trazas por tramo + conteo de cancelaciones efectivas |
+
+### 9. Distribución de actividades
+
+| Actividad | Responsable |
+|---|---|
+| Implementar el orquestador con abanico concurrente y `context` con *deadline* | Carlos |
+| Configurar Toxiproxy con los perfiles de latencia por fuente | Carlos |
+| Ejecutar la matriz de pruebas (número de fuentes × latencia por fuente) con k6 | Carlos |
+| Verificar que la cancelación por timeout libera recursos y no deja trabajo abandonado | Carlos |
+| Documentar la curva, el punto de quiebre y el ADR del límite de diseño | Carlos |
+
+---
 ## Experimento EC-L02: Consulta ágil del estado del siniestro en la app móvil
 
 | Título del experimento | Consulta ágil del estado del siniestro en la app móvil (EC-L02) |
