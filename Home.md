@@ -34,4 +34,6 @@ Integrantes:
 - [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.1]]
 - [Def. de Frameworks y Ambientes](frameworks)
 
+## Entrega 4
+- [[Modelos de arquitectura, patrones detallados y experimento|modelos-patrones]]
 
