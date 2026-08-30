@@ -102,7 +102,7 @@ El problema central no es solo construir una aseguradora digital: es justificar 
 | **Stack tecnológico definido y fijo** | Una vez iniciada la Etapa 2, el stack queda fijo: **Go** (backend), **TypeScript** (cliente web), **Kotlin** (cliente móvil). Cualquier cambio requiere justificación formal y evaluación de impacto en cronograma. |
 | **CI/CD obligatorio desde Etapa 1** | Integración y despliegue continuos configurados antes del hito H4 (18/09/2026). |
 | **Dos clientes con capacidades diferenciadas** | Cliente web (gestión completa) y cliente móvil (modo offline, biometría, cámara, geolocalización). No son intercambiables. |
-| **SLOs como restricciones de diseño** | Las metas de rendimiento (p. ej. p95 ≤ 250 ms en cotización, disponibilidad ≥ 99,97%, escalabilidad 100×) son restricciones que deben cumplirse y validarse con experimentos, no aspiraciones opcionales. |
+| **SLOs como restricciones de diseño** | Las metas de rendimiento (p. ej. p95 ≤ 250 ms en cotización, disponibilidad ≥ 99,9%, escalabilidad 100×) son restricciones que deben cumplirse y validarse con experimentos, no aspiraciones opcionales. |
 
 ---
 
@@ -316,7 +316,7 @@ flowchart LR
 | Decisión | Detalle | Motivación |
 |---|---|---|
 | **Database per service** | Cada servicio (originación, siniestros, socios B2B, auditoría/consentimientos, notificaciones) tiene su propio esquema RDS PostgreSQL; ningún servicio hace join directo contra la base de otro. | Ya reflejado en los modelos de componentes/despliegue; aísla fallos y permite escalar/desplegar cada servicio de forma independiente (facilidad de modificación, EC-FM01/EC-FM02). |
-| **Replicación Multi-AZ** | RDS PostgreSQL Multi-AZ con réplica síncrona por servicio; failover automático de zona (RTO ≤ 10 min según la meta de disponibilidad del enunciado). | Sostiene la meta de disponibilidad ≥ 99,97 % mensual sin intervención manual ante caída de una zona. |
+| **Replicación Multi-AZ** | RDS PostgreSQL Multi-AZ con réplica síncrona por servicio; failover automático de zona (RTO ≤ 10 min según la meta de disponibilidad del enunciado). | Sostiene la meta de disponibilidad ≥ 99,9 % mensual (RC-02) sin intervención manual ante caída de una zona. |
 | **Caché de perfil de riesgo (Redis)** | `Perfil_Riesgo_Cache` vive en ElastiCache Redis, no en la base transaccional; TTL de 30 días, invalidado al recotizar. No existía como componente explícito en el Modelo de Componentes — se incorpora aquí como refinamiento del servicio de originación. | Habilitador directo de **HA-D01**: permite responder con oferta provisional cuando Open Finance está caído o supera 700 ms, sin degradar la base transaccional. |
 | **Idempotencia de cobro** | `Intento_Cobro` tiene una `idempotency_key` única por aceptación; los reintentos con backoff insertan un nuevo intento pero nunca duplican el cobro confirmado. | Habilitador directo de **HA-D02**: garantiza exactamente un cobro exitoso por aceptación, sin pérdidas ni duplicados. |
 | **Consistencia fuerte intra-servicio, eventual entre servicios** | Dentro de cada base, transacciones ACID. Entre servicios, propagación por eventos vía RabbitMQ (con outbox pattern en el servicio emisor para no perder eventos si el broker no está disponible). | Mitiga el riesgo **R8** (inconsistencia de datos entre componentes) ya identificado en la sección 3 de este documento. |
