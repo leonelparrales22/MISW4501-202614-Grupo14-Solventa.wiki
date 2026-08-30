@@ -35,5 +35,5 @@ Integrantes:
 - [Def. de Frameworks y Ambientes](frameworks)
 
 ## Entrega 4
-- [[Modelos de arquitectura, patrones detallados y experimento|modelos-patrones]]
+- [[Modelos de arquitectura, patrones detallados y experimento|Arquitectura Sw Solventa]]
 
