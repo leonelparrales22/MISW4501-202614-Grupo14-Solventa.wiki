@@ -260,7 +260,7 @@ La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en
 
 | Estilos de arquitectura asociados al experimento | Análisis (atributos de calidad que favorece y desfavorece) |
 | --- | --- |
-| Arquitectura orientada a servicios con caché de lectura intermedia (patrón *cache-aside*) entre el servicio de consulta y la fuente de datos del siniestro | **Favorece:** latencia (respuesta acotada aun con la fuente de datos lenta) y disponibilidad percibida (el journey nunca se bloquea indefinidamente). **Desfavorece:** consistencia (el dato mostrado puede no ser el más reciente) y facilidad de modificación (introduce un estado adicional —la caché— que hay que gestionar y depurar). |
+| Estilo microservicios con caché de lectura intermedia (patrón *cache-aside*) entre el servicio de consulta y la fuente de datos del siniestro | **Favorece:** latencia (respuesta acotada aun con la fuente de datos lenta) y disponibilidad percibida (el journey nunca se bloquea indefinidamente). **Desfavorece:** consistencia (el dato mostrado puede no ser el más reciente) y facilidad de modificación (introduce un estado adicional —la caché— que hay que gestionar y depurar). |
 
 ## Tácticas de arquitectura asociadas
 
