@@ -92,6 +92,8 @@ Cada elemento del modelo existe para atender un ASR concreto; la tabla siguiente
 | | Redundancia activa | Múltiples instancias por servicio |
 | Prevención | Retiro del servicio | Circuito abierto en `Capa de adaptadores` |
 | | Transacciones | `Servicio de originación` — aceptación persistida antes del cobro |
+| Recuperación | Failover (redundancia pasiva) | `RDS PostgreSQL Multi-AZ` — réplica síncrona en la segunda zona de disponibilidad, con promoción automática |
+| Recuperación | Retiro de la operación y reintegración | `ALB` + `ECS Fargate` — la instancia enferma se drena y sale de rotación; el reemplazo se reincorpora al pasar los health checks |
 
 ---
 
@@ -107,3 +109,6 @@ Cada elemento del modelo existe para atender un ASR concreto; la tabla siguiente
 | **Cache-Aside** | `Cache distribuida (Redis)` | Sirve resultados ya calculados sin recalcularlos |
 | **Circuit Breaker** | `Capa de adaptadores` | Deja de invocar una fuente que falla en lugar de esperar el *timeout* en cada solicitud |
 | **Database per Service** | LAYER 1 | Aísla la persistencia de cada servicio |
+| **Transactional Outbox** | Servicios publicadores (`originación`, `siniestros`) | Persiste el evento en la misma transacción del negocio y lo publica después: una caída del broker se convierte en retraso, nunca en pérdida |
+| **Consumidor idempotente** | `Servicio de auditoría` · `Intento_Cobro` | Clave única por evento u operación: la reentrega "al menos una vez" del broker no produce efectos dobles |
+| **Health Check API** | Todos los servicios (`GET /health`) | Interfaz de control separada de la de negocio, sobre la cual el monitor evalúa la salud de cada instancia |
