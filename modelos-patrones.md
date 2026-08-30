@@ -1,7 +1,8 @@
 # Modelos de Arquitectura
 ## Diagrama de Componentes
 
-<img width="100%" height="100%" alt="svg_Diagrama en Compopnentes  -  Solventa  - Página 1 SOLVENTA" src="https://github.com/user-attachments/assets/e6baaa10-b721-4ab4-b489-4d33bd2f1ed9" />
+<img width="100%" height="100%" alt="Diagrama en Compopnentes  -  Solventa  - Página 1 SOLVENTA" src="https://github.com/user-attachments/assets/d56031e3-1060-4bb1-8390-10b7596f1f3e" />
+
 
 ### Convenciones del diagrama
 
