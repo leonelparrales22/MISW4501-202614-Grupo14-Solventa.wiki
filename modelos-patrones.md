@@ -1,4 +1,9 @@
 # Modelos de Arquitectura
+
+## Modelo de contexto
+
+<img width="1205" height="811" alt="image" src="https://github.com/user-attachments/assets/8a736a37-ba3a-4997-854e-376ac6adb0d4" />
+
 ## Diagrama de Componentes
 
 <img width="100%" height="100%" alt="Diagrama en Compopnentes  -  Solventa  - Página 1 SOLVENTA" src="https://github.com/user-attachments/assets/d56031e3-1060-4bb1-8390-10b7596f1f3e" />
