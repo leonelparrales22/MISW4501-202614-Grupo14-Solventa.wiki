@@ -36,4 +36,5 @@ Integrantes:
 
 ## Entrega 4
 - [[Modelos de arquitectura, patrones detallados y experimento|modelos-patrones]]
+- [[Experimentos de arquitectura|Experimentos-de-Arquitectura]]
 
