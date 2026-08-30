@@ -293,7 +293,7 @@ La decisión crítica no es *si* usar redundancia y Multi-AZ (ya está tomada en
 | **Lenguajes de programación** | Python | Stack definido por el equipo para el servicio de consulta |
 | **Plataforma de despliegue** | Docker Compose (local) / AWS (despliegue final) | Ambiente reproducible sin costo para el experimento; consistente con el resto del sistema en AWS |
 | **Bases de datos** | Redis (caché de lectura, ElastiCache en despliegue) | Baja latencia de lectura, TTL nativo, consistente con la táctica ya usada en EC-D01 |
-| **Herramientas de análisis** | k6, logs del servicio de consulta | Medición de p95/p99 y tasa de respuestas `stale=true`; contraste directo contra la hipótesis de 900 ms |
+| **Herramientas de análisis** | Jmeter, logs del servicio de consulta | Medición de p95/p99 y tasa de respuestas `stale=true`; contraste directo contra la hipótesis de 900 ms |
 | **Librerías** | `redis-py` | Acceso a caché desde el servicio de consulta |
 | **Frameworks de desarrollo** | FastAPI | Soporte nativo async, ideal para I/O concurrente hacia la fuente de datos y la caché |
 
