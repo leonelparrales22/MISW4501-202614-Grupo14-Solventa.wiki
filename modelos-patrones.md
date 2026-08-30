@@ -116,7 +116,7 @@ Cada elemento del modelo existe para atender un ASR concreto; la tabla siguiente
 
 | Patrón | Componente | Qué resuelve |
 |---|---|---|
-| **API Gateway** | `API Gateway (NGINX)` | Punto único de entrada con enrutamiento, TLS y control de cuotas |
+| **API Gateway** | `API Gateway` | Punto único de entrada con enrutamiento, TLS y control de cuotas |
 | **Adaptador (Ports & Adapters)** | `Capa de adaptadores` | Aísla el modelo interno del formato particular de cada proveedor |
 | **Publicador/Suscriptor** | `Broker de mensajería` | Distribuye hechos de negocio sin acoplar productores con consumidores |
 | **Cache-Aside** | `Cache distribuida (Redis)` | Sirve resultados ya calculados sin recalcularlos |
