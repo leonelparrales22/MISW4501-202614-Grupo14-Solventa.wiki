@@ -105,7 +105,7 @@ Esta sección centraliza las decisiones aplicadas a los modelos. Los modelos ind
 
 | Estilo | Decisión adoptada | Justificación | ASRs relacionados |
 |---|---|---|---|
-| **N-Niveles** | Organizar la solución en N1 Persistencia, N2 Lógica de negocio, N3 Gateway y N4 Clientes. | Separa responsabilidades y permite razonar sobre el camino crítico de las solicitudes. | Latencia, modificabilidad, integración. |
+| **Layer-N** | Organizar la solución en N1 Persistencia, N2 Lógica de negocio, N3 Gateway y N4 Clientes. | Separa responsabilidades y permite razonar sobre el camino crítico de las solicitudes. | Latencia, modificabilidad, integración. |
 | **Microservicios acotados** | Dividir la lógica de negocio por capacidades, con persistencia y despliegue independientes. | Permite escalar y desplegar de forma selectiva sin convertir cada operación en un servicio independiente. | Escalabilidad, disponibilidad, modificabilidad. |
 | **Publicador/Suscriptor** | Usar eventos para auditoría, notificaciones y otros procesos no interactivos. | Desacopla temporalmente a productores y consumidores y absorbe picos de trabajo. | Disponibilidad, escalabilidad, integración. |
 
