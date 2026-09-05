@@ -71,7 +71,8 @@ El modelo fija cinco decisiones de diseño:
 
 ### Diagrama
 
-<img width="100%" height="100%" alt="Diagrama en Compopnentes  -  Solventa  - Página 1 SOLVENTA (1)" src="https://github.com/user-attachments/assets/a3a29083-31cb-4dd5-b5d1-7c9a30035ec9" />
+<img width="100%" height="100%" alt="Diagrama en Compopnentes  -  Solventa  - Página 1 SOLVENTA (2)" src="https://github.com/user-attachments/assets/e6413290-adf7-4b8e-86b6-2ccf9c09ec8c" />
+
 
 
 ### Organización en capas
