@@ -146,3 +146,226 @@ El `Ecosistema externo` queda fuera de las capas por tratarse de sistemas de ter
 | Reducir overhead | Conectores `«use»` hacia `Capa de adaptadores` | HA-L01 |
 | Monitor | `Monitor of Health` → interfaz de salud de LAYER 2 | HA-D01 |
 | Reintento | `Broker de mensajería` — reentrega de eventos en cola | HA-D02 |
+
+---
+## Modelo de información
+
+### Descripción
+
+Modela el **dominio de datos de Solventa y su distribución entre servicios**: las entidades principales, los flujos de datos que cruzan la red entre microservicios, y las decisiones de particionamiento, replicación y consistencia que sostienen las metas de disponibilidad y latencia del proyecto. Los modelos de componentes y de despliegue ya fijan que cada servicio de negocio es dueño exclusivo de su base de datos (RDS PostgreSQL Multi-AZ) y que la comunicación entre servicios ocurre por API síncrona a través del API Gateway o por eventos asíncronos vía Amazon SNS y SQS; este modelo detalla qué datos vive en cada base, cómo fluyen entre servicios y cómo se sostienen ante fallos de zona.
+
+El modelo fija seis decisiones de diseño:
+
+- **Database per service.** Cada servicio (originación, siniestros, socios B2B, auditoría/consentimientos, notificaciones) tiene su propio esquema RDS PostgreSQL; ningún servicio hace join directo contra la base de otro.
+- **Replicación Multi-AZ síncrona** por servicio, con failover automático de zona (RTO ≤ 10 min), para sostener la meta de disponibilidad ≥ 99,9 % mensual (RC-02) sin intervención manual.
+- **Caché de perfil de riesgo en Redis**, fuera de la base transaccional, con TTL de 30 días invalidado al recotizar — habilitador directo de `HA-D01` (oferta continua cuando el ecosistema externo está caído o supera 700 ms).
+- **Idempotencia de cobro** vía `idempotency_key` única por aceptación en `Intento_Cobro` — habilitador directo de `HA-D02` (exactamente un cobro exitoso por aceptación, sin duplicados).
+- **Consistencia fuerte intra-servicio, eventual entre servicios**, propagada por eventos (Amazon SNS/SQS) con *outbox pattern*, consumidores idempotentes y *dead-letter queue* por cola — mitiga el riesgo **R8** (inconsistencia de datos entre componentes).
+- **Particionamiento de auditoría por fecha, append-only** — sostiene el registro inmutable exigido por `HA-03` y por `EC-S01`/`EC-S02`.
+
+### Modelo de datos (diagrama ER)
+
+```mermaid
+erDiagram
+    CLIENTE ||--o{ CONSENTIMIENTO_OPEN_FINANCE : otorga
+    CLIENTE ||--o{ COTIZACION : solicita
+    CLIENTE ||--o| PERFIL_RIESGO_CACHE : tiene
+    SOCIO_B2B ||--o{ COTIZACION : origina
+    COTIZACION ||--|| OFERTA : genera
+    OFERTA ||--o| ACEPTACION : "si se acepta"
+    ACEPTACION ||--|{ INTENTO_COBRO : reintenta
+    ACEPTACION ||--o| POLIZA : activa
+    POLIZA ||--o{ ENDOSO : tiene
+    POLIZA ||--o{ SINIESTRO : origina
+    SINIESTRO ||--o{ ETAPA_SINIESTRO : registra
+    SINIESTRO ||--o{ EVIDENCIA_SINIESTRO : documenta
+    POLIZA ||--o{ REGISTRO_AUDITORIA : genera
+    CONSENTIMIENTO_OPEN_FINANCE ||--o{ REGISTRO_AUDITORIA : genera
+
+    CLIENTE {
+        uuid id PK
+        string documento_identidad
+        string nombre
+        datetime fecha_registro
+    }
+    CONSENTIMIENTO_OPEN_FINANCE {
+        uuid id PK
+        uuid cliente_id FK
+        string estado "otorgado | revocado"
+        datetime fecha_otorgamiento
+        datetime fecha_revocacion
+    }
+    PERFIL_RIESGO_CACHE {
+        uuid cliente_id PK
+        jsonb datos_perfil
+        datetime fecha_calculo
+        boolean provisional "true si viene de perfil actuarial base"
+        int ttl_dias "30"
+    }
+    SOCIO_B2B {
+        uuid id PK
+        string nombre
+        string credenciales_hash
+        string cuota_transacciones
+    }
+    COTIZACION {
+        uuid id PK
+        uuid cliente_id FK
+        uuid socio_id FK "nulo si es venta asistida"
+        decimal prima
+        jsonb coberturas
+        datetime vigencia
+    }
+    OFERTA {
+        uuid id PK
+        uuid cotizacion_id FK
+        string estado "normal | provisional | recotizada"
+        boolean requiere_recotizacion
+    }
+    ACEPTACION {
+        uuid id PK
+        uuid oferta_id FK
+        datetime fecha_aceptacion
+        string estado_cobro "pendiente | pagado | excepcion"
+    }
+    INTENTO_COBRO {
+        uuid id PK
+        uuid aceptacion_id FK
+        string idempotency_key UK
+        int numero_intento
+        string resultado "exitoso | fallido | pendiente"
+        datetime fecha_intento
+    }
+    POLIZA {
+        uuid id PK
+        uuid aceptacion_id FK
+        string numero_poliza
+        string estado "activa | cancelada | vencida"
+    }
+    ENDOSO {
+        uuid id PK
+        uuid poliza_id FK
+        jsonb cambios
+        datetime fecha
+    }
+    SINIESTRO {
+        uuid id PK
+        uuid poliza_id FK
+        int prioridad
+        string estado_actual
+    }
+    ETAPA_SINIESTRO {
+        uuid id PK
+        uuid siniestro_id FK
+        string etapa
+        datetime fecha
+    }
+    EVIDENCIA_SINIESTRO {
+        uuid id PK
+        uuid siniestro_id FK
+        string s3_key
+        string tipo "foto | video"
+        jsonb geolocalizacion
+        datetime fecha_captura
+    }
+    REGISTRO_AUDITORIA {
+        uuid id PK
+        string entidad_origen
+        uuid entidad_id
+        string accion
+        string actor
+        datetime fecha "inmutable, append-only"
+    }
+```
+
+### Flujo de datos entre servicios
+
+```mermaid
+flowchart LR
+    subgraph SVC_ORIG["Servicio de originación"]
+        SO[API originación]
+        DBO[(RDS · Cliente, Cotización,<br/>Oferta, Aceptación, Intento_Cobro, Póliza)]
+        CACHE[(ElastiCache Redis<br/>Perfil_Riesgo_Cache, TTL 30 días)]
+        SO --> DBO
+        SO <--> CACHE
+    end
+
+    subgraph SVC_SIN["Servicio de siniestros"]
+        SS[API siniestros]
+        DBS[(RDS · Siniestro, Etapa_Siniestro)]
+        CACHE_SIN[(ElastiCache Redis<br/>Caché de lectura de siniestros)]
+        S3EVID[(S3 · Evidencia de siniestros)]
+        SS --> DBS
+        SS <--> CACHE_SIN
+        SS --> S3EVID
+    end
+
+    subgraph SVC_B2B["Servicio de gestión de socios B2B"]
+        SB[API socios B2B]
+        DBB[(RDS · Socio_B2B)]
+        SB --> DBB
+    end
+
+    subgraph SVC_AUD["Servicio de auditoría y consentimientos"]
+        SA[API auditoría]
+        DBA[(RDS · Registro_Auditoria particionado por fecha,<br/>Consentimiento_Open_Finance)]
+        SA --> DBA
+    end
+
+    subgraph SVC_NOT["Servicio de notificaciones"]
+        SN[API notificaciones]
+        DBN[(RDS · estado de envíos)]
+        SN --> DBN
+    end
+
+    GW[API Gateway] --> SO
+    GW --> SS
+    GW --> SB
+    GW --> SA
+
+    SO -- eventos: PolizaEmitida,<br/>CobroRealizado --> BROKER[(Amazon SNS / SQS)]
+    SS -- eventos: SiniestroAprobado --> BROKER
+    BROKER --> SA
+    BROKER --> SN
+
+    SO -- IntegracionExterna --> ADAPT[Capa de adaptadores]
+    ADAPT -- circuit breaker --> STUBS[Ecosistema externo: Open Finance,<br/>Open Data, KYC, pagos y firma]
+```
+
+### Estructuras de datos y estrategia de replicación
+
+| Decisión | Detalle | Motivación |
+|---|---|---|
+| **Database per service** | Cada servicio (originación, siniestros, socios B2B, auditoría/consentimientos, notificaciones) tiene su propio esquema RDS PostgreSQL; ningún servicio hace join directo contra la base de otro. | Aísla fallos y permite escalar/desplegar cada servicio de forma independiente (facilidad de modificación, `EC-FM01`/`EC-FM02`). |
+| **Replicación Multi-AZ** | RDS PostgreSQL Multi-AZ con réplica síncrona por servicio; failover automático de zona (RTO ≤ 10 min según la meta de disponibilidad del enunciado). | Sostiene la meta de disponibilidad ≥ 99,9 % mensual (`RC-02`) sin intervención manual ante caída de una zona. |
+| **Caché de perfil de riesgo (Redis)** | `Perfil_Riesgo_Cache` vive en ElastiCache Redis, no en la base transaccional; TTL de 30 días, invalidado al recotizar. Se incorpora como refinamiento del servicio de originación, sin existir como componente explícito en el Modelo de Componentes. | Habilitador directo de **`HA-D01`**: permite responder con oferta provisional cuando Open Finance está caído o supera 700 ms, sin degradar la base transaccional. |
+| **Idempotencia de cobro** | `Intento_Cobro` tiene una `idempotency_key` única por aceptación; los reintentos con backoff insertan un nuevo intento pero nunca duplican el cobro confirmado. | Habilitador directo de **`HA-D02`**: garantiza exactamente un cobro exitoso por aceptación, sin pérdidas ni duplicados. |
+| **Consistencia fuerte intra-servicio, eventual entre servicios** | Dentro de cada base, transacciones ACID. Entre servicios, propagación por eventos vía Amazon SNS y SQS, con *outbox pattern* en el servicio emisor para no perder eventos si la publicación falla, consumidores idempotentes y *dead-letter queue* por cola para los eventos que no se logran procesar. | Mitiga el riesgo **R8** (inconsistencia de datos entre componentes). |
+| **Particionamiento de auditoría** | `Registro_Auditoria` particionado por fecha (*append-only*); no se permite update ni delete. | Sostiene el registro inmutable exigido por **`HA-03`** y por `EC-S01`/`EC-S02`, sin degradar el performance de escritura al crecer el histórico. |
+| **Caché de lectura de siniestros (Redis)** | El servicio de siniestros expone una caché de lectura en ElastiCache Redis con corte duro de 900 ms hacia la fuente de datos; ante timeout, responde con la última versión válida marcada `stale=true` en lugar de bloquear al cliente. | Habilitador directo de **`EC-L02`** (consulta ágil del estado del siniestro en la app móvil): sostiene p95 ≤ 2 s sin comprometer la confiabilidad del aviso de desactualización. |
+| **Evidencia de siniestros en S3** | `EVIDENCIA_SINIESTRO` guarda solo la referencia (`s3_key`, tipo, geolocalización) del objeto; el binario (foto/video geoetiquetado) vive en S3, no en la base relacional. | Separa objetos pesados del almacén transaccional para no degradar la base ni sus respaldos; habilita **`HA-L02`** (siniestros en campo con evidencia fotográfica desde la app móvil). |
+
+### Convenciones utilizadas
+
+| Notación o elemento visual | Significado | Aplicación en el modelo |
+|---|---|---|
+| Rectángulo con lista de atributos | Entidad | Cada tabla del modelo relacional (`Cliente`, `Cotización`, `Póliza`, `Siniestro`, `Registro_Auditoria`, etc.). |
+| Línea con notación de pata de gallo | Cardinalidad de la relación | P. ej. un `Cliente` tiene muchas `Cotización`. |
+| Etiqueta sobre la línea de relación | Nombre/naturaleza del vínculo | Describe qué representa la relación entre dos entidades. |
+| Línea continua negra entre servicios | Comunicación síncrona | Llamada API a través del API Gateway. |
+| Línea punteada naranja con nombre de evento | Comunicación asíncrona | Evento publicado/consumido vía Amazon SNS y SQS. |
+| Cilindro | Base de datos propia del servicio | Persistencia relacional (RDS PostgreSQL Multi-AZ). |
+| Rectángulo `Redis` | Caché distribuida | Perfil de riesgo y estado de siniestro, fuera de la base transaccional. |
+| Icono de almacenamiento de objetos | Bucket S3 | Evidencia de siniestros (fotos/video), referenciada por `s3_key` desde `EVIDENCIA_SINIESTRO`. |
+| Anotación `append-only` | Registro inmutable | `Registro_Auditoria` no admite actualización ni borrado. |
+
+### Tácticas visibles
+
+| Táctica | Dónde se ve | ASR |
+|---|---|---|
+| Múltiples copias de datos | Caché de perfil de riesgo (Redis) | `HA-D01` · `HA-L01` |
+| Múltiples copias de datos | Caché de lectura de siniestros (Redis) | `HA-L02` · `EC-L02` |
+| Reintento con idempotencia | `idempotency_key` en `Intento_Cobro` | `HA-D02` |
+| Replicación activa-pasiva | RDS PostgreSQL Multi-AZ por servicio | `HA-D01` · `HA-D02` · `RC-02` |
+| Mensajería con reintento y outbox | Eventos vía SNS/SQS con *outbox pattern* y *dead-letter queue* | Mitiga **R8** |
+| Registro inmutable | Particionamiento *append-only* de `Registro_Auditoria` | `HA-03` · `EC-S01` · `EC-S02` |
