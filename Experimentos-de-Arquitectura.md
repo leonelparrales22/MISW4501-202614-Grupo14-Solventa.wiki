@@ -22,6 +22,19 @@ Distribución del equipo (5 experimentos: 3 de Disponibilidad, 2 de Latencia):
 
 Determinar la combinación de **umbral del circuit breaker** (número de fallos/latencia que dispara la apertura) y **TTL de la caché de perfil de riesgo** (`Perfil_Riesgo_Cache`, ver [Modelo de Información](VisArquitectura#111-modelo-de-entidades-diagrama-er)) que permite que el 100 % de las solicitudes de oferta reciban respuesta (normal o degradada) durante una caída simulada de Open Finance, sin exceder el presupuesto de latencia de 700 ms por dependencia externa. Resultado esperado: una configuración de umbral + TTL respaldada por datos, documentada como decisión de arquitectura (ADR), no una suposición.
 
+**Hipótesis de diseño:** la combinación de un circuit breaker con umbral configurable y una caché de perfil de riesgo con TTL acotado es suficiente, ajustando únicamente esos dos parámetros, para que el 100 % de las solicitudes de oferta reciban respuesta (normal o degradada) durante una caída simulada de Open Finance, sin exceder el presupuesto de 700 ms y sin que el circuit breaker abra/cierre repetidamente ("aletee") bajo latencia intermitente.
+
+**Respuesta esperada e interpretación de resultados:**
+
+| Resultado de la medición | Interpretación y decisión |
+|---|---|
+| Existe una combinación umbral + TTL que cumple el 100 % de respuesta sin aleteo | Hipótesis confirmada: la configuración queda fijada como decisión de arquitectura (ADR) en el adaptador de integración |
+| Ninguna combinación evita el aleteo bajo latencia intermitente | El umbral simple no basta: se agrega un estado *half-open* con conteo de éxitos consecutivos antes de cerrar el circuito |
+| El circuit breaker abre a tiempo, pero la caché sirve datos demasiado obsoletos | Se reduce el TTL o se agrega a la respuesta degradada un indicador explícito de "dato no actualizado" |
+| El 100 % de respuesta se logra, pero se excede el presupuesto de 700 ms | Se revisa el timeout duro del conector, priorizando servir desde caché antes de esperar la apertura del circuito |
+
+Confirmada o refutada, la salida queda documentada como ADR y alimenta el ajuste del documento de arquitectura de la Semana 6.
+
 ### 2. Estimación de recursos necesarios
 
 - 1 integrante (Leonel), ~10-12 horas durante la Semana 5 para la ejecución y el análisis.
@@ -38,6 +51,8 @@ Determinar la combinación de **umbral del circuit breaker** (número de fallos/
 ### 4. Punto de sensibilidad
 
 La decisión crítica no es *si* un circuit breaker funciona (ya probado por la industria), sino **dónde fijar su umbral y el TTL de la caché** para que la app degrade sin que el cliente perciba error, sin servir datos demasiado obsoletos, y sin que el circuit breaker "aletee" (abra/cierre repetidamente) bajo latencia intermitente. Esa combinación es la incertidumbre real del equipo.
+
+**Nivel de incertidumbre: alto.** El punto de equilibrio entre umbral y TTL depende del comportamiento bajo carga real e intermitencia, no se puede derivar solo de la documentación del circuit breaker o de la caché por separado.
 
 ### 5. Patrones y tácticas de arquitectura a validar
 
@@ -89,6 +104,19 @@ La decisión crítica no es *si* un circuit breaker funciona (ya probado por la 
 
 Validar que la política de reintentos con backoff e idempotencia sobre `Intento_Cobro` (ver [Modelo de Información](VisArquitectura#111-modelo-de-entidades-diagrama-er)) garantiza **exactamente un cobro exitoso por aceptación** —ninguno perdido, ninguno duplicado— ante una caída de la pasarela de pago, incluyendo el caso de reintentos concurrentes (dos workers procesando la misma aceptación a la vez). Resultado esperado: la política de backoff (intervalos, número máximo de intentos dentro de la ventana de 24 h) documentada con evidencia de cero duplicados y cero pérdidas.
 
+**Hipótesis de diseño:** la clave de idempotencia con constraint único a nivel de base de datos, combinada con reintentos con backoff exponencial acotados a una ventana de 24 h, es suficiente para garantizar exactamente un cobro exitoso por aceptación —sin duplicados y sin pérdidas— incluso ante una respuesta ambigua de la pasarela de pago y ante dos workers procesando la misma aceptación de forma concurrente.
+
+**Respuesta esperada e interpretación de resultados:**
+
+| Resultado de la medición | Interpretación y decisión |
+|---|---|
+| Cero duplicados y cero pérdidas en todos los escenarios, incluido el ambiguo y el concurrente | Hipótesis confirmada: la política de backoff e idempotencia queda fijada como decisión de arquitectura (ADR) |
+| Se genera un cobro duplicado en el escenario de respuesta ambigua | La clave de idempotencia no basta por sí sola: se agrega una verificación de estado contra la pasarela antes de reintentar, en lugar de un reintento ciego |
+| Dos workers concurrentes generan dos cobros para la misma aceptación | El constraint de unicidad no bloquea correctamente la carrera: se revisa el nivel de aislamiento de la transacción o se agrega un lock explícito sobre `aceptacion_id` |
+| La ventana de 24 h vence sin éxito en una proporción relevante de los casos | Se ajustan los intervalos de backoff o se amplía la ventana, documentando el trade-off frente a la gestión manual (HU-W1.3-04) |
+
+Confirmada o refutada, la salida queda documentada como ADR y alimenta el ajuste del documento de arquitectura de la Semana 6.
+
 ### 2. Estimación de recursos necesarios
 
 - 1 integrante (Leonel), ~8-10 horas durante la Semana 5.
@@ -103,6 +131,8 @@ Validar que la política de reintentos con backoff e idempotencia sobre `Intento
 ### 4. Punto de sensibilidad
 
 La incertidumbre real no es si un mecanismo de reintentos con idempotencia "funciona" en general, sino **cómo se comporta bajo el caso ambiguo**: la pasarela no responde a tiempo pero el cobro sí se procesó del lado del proveedor. Ahí es donde un diseño ingenuo duplica el cobro. El experimento debe demostrar que la clave de idempotencia (no solo el reintento) evita la duplicación incluso en ese escenario, y que dos workers concurrentes procesando la misma aceptación no generan dos cobros.
+
+**Nivel de incertidumbre: alto.** El comportamiento ante el caso ambiguo y la concurrencia entre workers no se puede derivar de la documentación de la idempotencia o del backoff por separado; solo la prueba de concurrencia dirigida lo resuelve.
 
 ### 5. Patrones y tácticas de arquitectura a validar
 
