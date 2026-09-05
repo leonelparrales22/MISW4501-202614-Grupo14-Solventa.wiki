@@ -24,20 +24,20 @@ Integrantes:
 - [Documento de alcance](EDT)
 - [[Hoja de trabajo|Objetivos,-Restricciones-y-Requisitos-de-Calidad]]
 - [Visión arquitectura](VisArquitectura)
-- [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.1]]
+- [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.2]]
 
 ## Entrega 3
 - [[Historias de usuario y Arquitectura / Estimacion puntos de historia|Historias-de-usuario-y-Historias-de-arquitectura]]
 - [[Priorizacion Historias de usuario|Priorización-Historias-de-usuario]]
 - [[Capacidad del equipo|capacidad-equipo]]
 - [[Escenarios de calidad y arbol de utilidad|Escenarios-de-calidad-y-arbol-de-utilidad]]
-- [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.1]]
+- [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.2]]
 - [Def. de Frameworks y Ambientes](frameworks)
 
 ## Entrega 4
 - [[Modelos de arquitectura, patrones detallados y experimento|modelos-patrones]]
 - [[Experimentos de arquitectura|Experimentos-de-Arquitectura]]
-- [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.1]]
+- [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.2]]
 
 ## Entrega 5
 - [[Modelos de arquitectura, patrones detallados y experimento|Arquitectura_final]]
