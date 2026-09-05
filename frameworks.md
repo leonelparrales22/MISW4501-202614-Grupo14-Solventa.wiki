@@ -130,7 +130,7 @@ Se emplea el **sistema de recursos nativo de Android**, mecanismo estándar de l
 | Entrada de API | **Amazon API Gateway** | Los *usage plans* y *API keys* proveen cuota y aislamiento por socio de forma nativa (implementa HA-01) |
 | Caché distribuida | **ElastiCache (Redis)** | Perfiles actuariales en caché; sostiene el presupuesto de latencia de 250 ms |
 | Base de datos | **RDS PostgreSQL (Multi-AZ)** | Núcleo relacional de pólizas, siniestros y socios; Multi-AZ cubre el RTO ≤ 10 min |
-| Broker de mensajería | **RabbitMQ** | Eventos de pago paramétrico, cambios de estado de siniestros y eventos hacia auditoría y notificaciones (implementa HA-05) |
+| Mensajería asíncrona | **Amazon SNS + Amazon SQS** | SNS publica los eventos de pago paramétrico, los cambios de estado de siniestros y los eventos de originación en tópicos por dominio; SQS entrega una cola estándar por consumidor (auditoría, notificaciones, reintentos de cobro) con *dead-letter queue*. Servicios regionales multi-AZ, sin broker que operar ni failover que probar y con pago por uso; reemplazan a RabbitMQ / Amazon MQ (ADR-01). Implementa HA-05 |
 | Almacenamiento de objetos | **S3** | Fotos y video geoetiquetados de siniestros |
 | Gestión de secretos | **AWS Secrets Manager** | Credenciales de socios y de proveedores externos |
 | Observabilidad | **OpenTelemetry** → CloudWatch + X-Ray | Instrumentación *vendor-neutral*; permite cambiar de backend de observabilidad sin reinstrumentar |
@@ -141,8 +141,8 @@ Se emplea el **sistema de recursos nativo de Android**, mecanismo estándar de l
 
 | Ambiente | Propósito | Composición |
 |---|---|---|
-| **Local** | Desarrollo diario | Docker Compose: PostgreSQL, Redis, RabbitMQ, LocalStack y *stubs* del ecosistema externo. Sin consumo de nube |
-| **Test / CI** | Validación automática en cada *pull request* | Efímero: Testcontainers levanta PostgreSQL y RabbitMQ reales por ejecución y los destruye al finalizar |
+| **Local** | Desarrollo diario | Docker Compose: PostgreSQL, Redis, LocalStack (emula SNS y SQS) y *stubs* del ecosistema externo. Sin consumo de nube |
+| **Test / CI** | Validación automática en cada *pull request* | Efímero: Testcontainers levanta PostgreSQL real y LocalStack (SNS/SQS) por ejecución y los destruye al finalizar |
 | **Staging** | Experimentos de arquitectura | Réplica reducida de producción; se aprovisiona y destruye por experimento |
 | **Producción (demo)** | Entrega evaluable | Despliegue final del sistema completo mediante CI/CD |
 
@@ -154,7 +154,7 @@ Los cuatro ambientes se sostienen sobre **créditos gratuitos y educativos de AW
 |---|---|---|---|
 | **k6** | Carga escalonada de 500 a 50.000 cotizaciones/min; validación de p95 ≤ 250 ms | Staging | OBJ 08 |
 | **Toxiproxy** | Latencia variable y caídas inyectadas sobre las dependencias simuladas | Local, CI, Staging | OBJ 09 |
-| **Testcontainers** | PostgreSQL y RabbitMQ efímeros por ejecución de pruebas | CI | OBJ 04 |
+| **Testcontainers** | PostgreSQL y LocalStack (SNS/SQS) efímeros por ejecución de pruebas | CI | OBJ 04 |
 | **Schemathesis** | Validación de peticiones y respuestas contra la especificación OpenAPI | CI | OBJ 05 |
 | **OWASP ZAP** | Análisis dinámico (DAST) sobre las APIs desplegadas | Staging (posterior al despliegue) | OBJ 10 |
 | **Dependabot** | Análisis de dependencias vulnerables | Repositorio | OBJ 10 |
