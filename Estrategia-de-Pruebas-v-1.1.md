@@ -1,5 +1,5 @@
 > **Versión 1.1** — Actualiza la versión 1.0 con: (i) pruebas unitarias sobre la totalidad de los componentes desarrollados, con cobertura superior al 70 % en todas las capas (retroalimentación de la semana 2); (ii) pruebas de accesibilidad (OBJ 13); (iii) los frameworks, herramientas y ambientes definidos por el equipo en la semana 3.
-
+> **Versión 1.2** — Actualiza la versión 1.1 con: (i) cambio en el tipo de canal de comunicacion asincrona, de RabbitMq a Amazon SNS + SQS
 # 1. Aplicación Bajo Pruebas
 
 ## 1.1. Nombre Aplicación: Solventa
@@ -67,9 +67,9 @@ La siguiente lista de componentes se deriva del backlog de arquitectura (histori
 | Servicio de notificaciones              | Envío de notificaciones push: pagos paramétricos, vencimientos y cambios de estado.                        | Épica móvil 3                 | Unitarias, integración, E2E                             |
 | Cliente web (Angular / TypeScript)      | Portal de operación, siniestros, gestión B2B y analítica de cumplimiento.                                  | Épicas web 1–4                | Unitarias, E2E, usabilidad, accesibilidad, internacionalización |
 | Cliente móvil (Kotlin / Android)        | Autoservicio del asegurado: biometría, billetera con modo sin conexión, cámara y notificaciones.           | Épicas móvil 1–3; HA-04       | Unitarias, E2E, sincronización offline, usabilidad, accesibilidad |
-| Broker de mensajería (RabbitMQ) | Canal de comunicación asíncrona entre servicios: transporta los eventos de pago paramétrico, los cambios de estado de siniestros y los eventos hacia auditoría y notificaciones. | HA-05; vista de componentes | Integración (publicación y consumo de eventos), resiliencia |
+| Mensajería (Amazon SNS + SQS) | Canal de comunicación asíncrona entre servicios: los tópicos SNS transportan los eventos de pago paramétrico y los cambios de estado de siniestros, y las colas SQS (una por consumidor, con dead-letter queue) los entregan a auditoría y notificaciones. Componente administrado. | HA-05; vista de componentes | Integración (publicación y consumo de eventos, reentrega y DLQ), resiliencia |
 
-Las tecnologías que materializan cada componente (Amazon API Gateway, ECS Fargate, RDS PostgreSQL, ElastiCache Redis, RabbitMQ) quedaron definidas en el documento *Definición de frameworks y ambientes* (semana 3).
+Las tecnologías que materializan cada componente (Amazon API Gateway, ECS Fargate, RDS PostgreSQL, ElastiCache Redis, Amazon SNS y SQS) quedaron definidas en el documento *Definición de frameworks y ambientes* (semana 3) y se actualizaron en la semana 5 al reemplazar RabbitMQ por SNS + SQS.
 
 # 2. Contexto de la estrategia de pruebas
 
@@ -148,8 +148,8 @@ Los ambientes de ejecución de pruebas, definidos junto con los frameworks del p
 
 | **Ambiente** | **Propósito** | **Composición** |
 |---|---|---|
-| Local | Desarrollo diario | Docker Compose: PostgreSQL, Redis, RabbitMQ, LocalStack y stubs del ecosistema externo. Sin consumo de nube. |
-| Test / CI | Validación automática en cada pull request | Efímero: Testcontainers levanta PostgreSQL y RabbitMQ reales por ejecución y los destruye al finalizar. |
+| Local | Desarrollo diario | Docker Compose: PostgreSQL, Redis, LocalStack (emula SNS y SQS) y stubs del ecosistema externo. Sin consumo de nube. |
+| Test / CI | Validación automática en cada pull request | Efímero: Testcontainers levanta PostgreSQL real y LocalStack (SNS/SQS) por ejecución y los destruye al finalizar. |
 | Staging | Experimentos de arquitectura | Réplica reducida de producción; se aprovisiona y destruye por experimento. |
 | Producción (demo) | Entrega evaluable | Despliegue final del sistema completo mediante CI/CD. |
 
@@ -195,7 +195,7 @@ La siguiente tabla consolida la relación entre niveles, tipos, técnicas, herra
 | Unitario  | Funcional (positiva y negativa), automatizada | Caja blanca (cobertura de ramas); caja negra (particiones de equivalencia y valores límite sobre reglas de cotización y triage) | Go testing + testify (backend); Vitest + Testing Library (Angular); JUnit 5 + MockK + Turbine + Robolectric (Kotlin) | Totalidad de los componentes desarrollados: servicios de backend, adaptadores, stubs y lógica de los clientes web y móvil | OBJ 01, OBJ 02, OBJ 03                    |
 | Módulo    | Funcional, automatizada                       | Caja gris sobre las interfaces internas; dobles de los servicios externos                                                       | httptest (Go); Testcontainers; Testing Library (web)                | Servicio ↔ persistencia; API Gateway ↔ servicios de negocio                                                      | OBJ 04                                    |
 | Módulo    | Contrato, automatizada                        | Validación de peticiones y respuestas contra las especificaciones OpenAPI y AsyncAPI                                            | Validación de esquemas en CI (Schemathesis)                         | Adaptadores de integración externa; API Gateway; stubs del ecosistema                                            | OBJ 05 (mitiga R10)                       |
-| Módulo | Funcional de eventos, automatizada | Publicación y consumo de eventos contra un broker efímero; verificación de idempotencia ante mensajes duplicados | Testcontainers (RabbitMQ) | Broker de mensajería ↔ servicios de siniestros, notificaciones y auditoría | OBJ 04 |
+| Módulo | Funcional de eventos, automatizada | Publicación en tópicos SNS y consumo desde colas SQS efímeras; verificación de idempotencia ante mensajes duplicados y del envío a la dead-letter queue tras agotar los reintentos | Testcontainers (LocalStack: SNS/SQS) | SNS/SQS ↔ servicios de siniestros, notificaciones y auditoría | OBJ 04 |
 | Sistema   | Funcional E2E, automatizada                   | Escenarios de recorrido completo: happy path y manejo de errores, con generación de datos de prueba                             | Playwright (web); Espresso + Compose UI Test (móvil)                | Clientes web y móvil contra el backend desplegado                                                                | OBJ 06, OBJ 07                            |
 | Sistema   | Rendimiento                                   | Perfiles de carga escalonada (de 500 a 50.000 cotizaciones/min), estrés y spikes de 100×                                        | k6 sobre el ambiente staging en AWS                                 | Flujo de cotización; API Gateway                                                                                 | OBJ 08 (experimento EDT 2.4.1)            |
 | Sistema   | Resiliencia y caos                            | Inyección de fallos y latencia en las dependencias simuladas                                                                    | Toxiproxy; fallos configurables en los stubs                        | Adaptadores con circuit breaker (HA-02); flujo de siniestros paramétricos (HA-05)                                | OBJ 09 (experimento EDT 2.4.2; mitiga R4) |
