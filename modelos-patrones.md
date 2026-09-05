@@ -70,7 +70,7 @@ El modelo de despliegue muestra dónde se ejecutan los componentes de Solventa e
 
 ### Descripción
 
-El modelo de concurrencia representa los procesos activos de Solventa y sus interacciones síncronas y asíncronas. Complementa el modelo de componentes al mostrar el procesamiento paralelo del perfilamiento, la ejecución concurrente de los servicios, el procesamiento de eventos mediante RabbitMQ y la separación entre procesos de negocio y persistencia.
+El modelo de concurrencia representa los procesos activos de Solventa y sus interacciones síncronas y asíncronas. Complementa el modelo de componentes al mostrar el procesamiento paralelo del perfilamiento, la ejecución concurrente de los servicios, el procesamiento de eventos mediante Amazon SNS y SQS y la separación entre procesos de negocio y persistencia.
 
 ### Diagrama
 
