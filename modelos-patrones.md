@@ -87,11 +87,11 @@ El modelo de concurrencia representa los procesos activos de Solventa y sus inte
 | Contenedor rosado `Ecosistema externo` | Sistemas de terceros | Open Finance, Open Data, KYC, pagos y firma electrónica. |
 | Rectángulo blanco | API, adaptador o coordinador | Elementos de entrada y coordinación de los servicios. |
 | Rectángulo verde claro | Proceso concurrente o unidad activa | Perfilamiento, triage, emisión, cobro, auditoría y notificaciones. |
-| Rectángulo amarillo `RabbitMQ` | Conector o broker de mensajería | Comunicación asíncrona basada en eventos. |
+| Rectángulo amarillo `SNS / SQS` | Conector de mensajería administrado (tópicos SNS y colas SQS) | Comunicación asíncrona basada en eventos, con fan-out a una cola por consumidor. |
 | Rectángulo azul verdoso `Redis` | Caché distribuida | Lecturas rápidas y reutilización de información calculada. |
 | Rectángulo rojo claro `Circuit Breaker` | Mecanismo de protección | Aísla dependencias externas que presentan fallas. |
 | Línea continua negra con flecha | Comunicación síncrona | Llamadas entre APIs, procesos y bases de datos. |
-| Línea punteada roja con flecha | Comunicación asíncrona | Publicación y consumo de eventos mediante RabbitMQ. |
+| Línea punteada roja con flecha | Comunicación asíncrona | Publicación de eventos en SNS y consumo desde colas SQS. |
 | Línea continua amarilla con flecha | Integración externa | Comunicación entre adaptadores y proveedores externos. |
 | Línea punteada azul con flecha | Caché o monitorización | Lecturas rápidas y supervisión de componentes. |
 | Etiqueta `×N` | Múltiples instancias | Redundancia y procesamiento concurrente del servicio. |
@@ -129,12 +129,13 @@ Esta sección centraliza las decisiones aplicadas a los modelos. Los modelos ind
 |---|---|---|---|
 | **API Gateway** | Amazon API Gateway | Centralizar la entrada, autenticación, enrutamiento y control por socio. | HA-L01 · EC-FI01 |
 | **Adaptador / Ports and Adapters** | Capa de adaptadores | Aislar el modelo interno de los contratos de proveedores externos. | HA-D01 · EC-FI02 |
-| **Publisher–Subscriber** | RabbitMQ | Distribuir eventos sin acoplar productores y consumidores. | HA-D02 · EC-E02 |
+| **Publisher–Subscriber** | Amazon SNS (tópicos por dominio) + Amazon SQS (una cola por consumidor) | Distribuir eventos sin acoplar productores y consumidores; el fan-out de SNS entrega cada evento a la cola de cada suscriptor. | HA-D02 · EC-E02 |
 | **Cache-Aside** | ElastiCache Redis | Reutilizar información calculada y acelerar lecturas. | HA-L01 · HA-D01 |
 | **Circuit Breaker** | Capa de adaptadores | Retirar temporalmente una dependencia externa que falla. | HA-D01 |
 | **Database per Service** | Una base de datos por servicio | Aislar datos, fallos y cambios de esquema. | EC-FM01 · EC-FM02 |
 | **Transactional Outbox** | Servicios publicadores | Persistir el evento junto con la operación de negocio antes de publicarlo. | HA-D02 · EC-E02 |
 | **Consumidor idempotente** | Auditoría y cobros | Evitar efectos duplicados ante reentregas o reintentos. | HA-D02 |
+| **Dead Letter Queue** | Una DLQ por cola SQS | Aislar los mensajes que agotan sus reintentos sin bloquear la cola ni perder el evento. | HA-D02 · EC-E02 |
 | **Health Check API** | Servicios de negocio | Exponer una interfaz de control para que la infraestructura evalúe la salud de cada instancia. | HA-D01 |
 
 ### Decisiones de despliegue y relación con los ASRs
@@ -145,7 +146,7 @@ Esta sección centraliza las decisiones aplicadas a los modelos. Los modelos ind
 | Entrada | Amazon API Gateway. | Centraliza el acceso de clientes y socios y permite aplicar políticas específicas por consumidor. | HA-L01 · EC-E01 · EC-E03 |
 | Persistencia | RDS PostgreSQL Multi-AZ y una base independiente por servicio. | Aísla fallos y cambios; la réplica síncrona permite recuperar el servicio sin perder datos confirmados. | HA-D01 · HA-D02 · EC-FM01 · EC-FM02 |
 | Caché | ElastiCache Redis con `Perfil_Riesgo_Cache` y TTL de 30 días. | Evita recalcular perfiles y soporta el camino de cotización definido para las dependencias externas. | HA-L01 · HA-D01 |
-| Mensajería | RabbitMQ redundante con failover. | Desacopla auditoría, notificaciones y procesos no interactivos; la forma concreta de redundancia queda sujeta a ADR. | HA-D02 · HA-05 · EC-E02 |
+| Mensajería | Amazon SNS (tópicos por dominio) + Amazon SQS (una cola estándar por consumidor, con DLQ), fuera de la VPC y accedidos por VPC endpoints. | Desacopla auditoría, notificaciones y procesos no interactivos sin un broker que operar: ambos servicios son regionales y multi-AZ por diseño, con pago por uso. La entrega es at-least-once y sin orden estricto, lo que se cubre con outbox en los publicadores, consumidores idempotentes y DLQ por cola. Decisión cerrada en el ADR-01, que reemplaza la opción Amazon MQ / RabbitMQ. | HA-D02 · HA-05 · EC-E02 · RN-01 |
 | Integraciones | Stubs de Open Finance, Open Data, KYC, pagos y firma, con Toxiproxy en staging. | Permite reproducir fallas y variaciones de proveedores que no están dentro del alcance real del proyecto. | RT-02 · HA-D01 · HA-D02 |
 | Observabilidad | CloudWatch, X-Ray mediante OpenTelemetry y health checks. | Permite medir disponibilidad, latencia, errores y recuperación, además de aportar evidencia para los experimentos. | RC-02 · RC-03 |
 | Seguridad operacional | AWS Secrets Manager. | Evita almacenar credenciales de socios y bases de datos en el código o el repositorio. | RN-02 |
