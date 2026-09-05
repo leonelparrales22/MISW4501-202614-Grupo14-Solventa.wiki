@@ -51,7 +51,7 @@
 | **ID:** EC-E02 | **Escalabilidad** | **Versión** | 1 |
 |---|---|---|---|
 | **Fuente** | **Estímulo** | **Artefacto** | **Ambiente** |
-| Asegurados con pólizas paramétricas activas | Un evento climático masivo dispara simultáneamente la radicación de siniestros y el procesamiento de pagos paramétricos automáticos. | Servicio de siniestros · Broker de mensajería · Servicio de notificaciones | Ambiente de alta concurrencia: volumen de siniestros muy superior al tráfico normal. |
+| Asegurados con pólizas paramétricas activas | Un evento climático masivo dispara simultáneamente la radicación de siniestros y el procesamiento de pagos paramétricos automáticos. | Servicio de siniestros · Amazon SNS/SQS · Servicio de notificaciones
 | **Respuesta** | | **Medida de la Respuesta** | |
 | El sistema recibe, clasifica automáticamente por prioridad y encola los siniestros sin pérdida de información. Los pagos paramétricos automáticos se procesan con contrapresión controlada y los clientes reciben la notificación push correspondiente. | | Se debe poder pasar de procesar 100 siniestros por minuto a 1.000 siniestros por minuto en el mismo intervalo de tiempo, sin pérdida de información. | |
 
