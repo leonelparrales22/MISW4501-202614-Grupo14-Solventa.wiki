@@ -59,20 +59,89 @@ Objetivo del escenario de calidad: **p95 ≤ 400 ms · p99 ≤ 800 ms**.
 
 ### Descripción
 
-El modelo de componentes describe cómo se distribuyen las responsabilidades internas de Solventa entre clientes, gateway, servicios de negocio, adaptadores, mecanismos de soporte y bases de datos independientes por servicio.
+Describe la **descomposición funcional de Solventa**: los componentes que la conforman, su agrupación en capas, los estereotipos de patrón que estructuran a cada uno y el conector que une a cada par.
+
+El modelo fija cinco decisiones de diseño:
+
+- **Las capas son una separación lógica de responsabilidades.** Cada capa usa la inmediatamente inferior y nunca al revés. La regla gobierna la dependencia entre componentes, no su distribución en procesos.
+- **`Capa de adaptadores` es una librería enlazada en proceso** dentro de los servicios que la consumen, marcada con el estereotipo `«library»`. Aísla el modelo interno del formato particular de cada proveedor externo.
+- **`Motor de rating` es un módulo de `Servicio de originación`**, con frontera propia dentro del componente compuesto. Las reglas actuariales quedan aisladas de emisión, endosos y cobros.
+- **Cada servicio tiene base de datos propia.** Ningún conector va de un servicio a la base de datos de otro. `BD Auditoría` opera en modo *append-only*.
+- **`Monitor of Health` está en LAYER 3**, por encima de los servicios que sondea. El conector `consulta de estado de salud` va de LAYER 3 a LAYER 2, en el mismo sentido que la regla de dependencia entre capas.
 
 ### Diagrama
 
+<img width="100%" height="100%" alt="Diagrama en Compopnentes  -  Solventa  - Página 1 SOLVENTA (1)" src="https://github.com/user-attachments/assets/a3a29083-31cb-4dd5-b5d1-7c9a30035ec9" />
+
+
+### Organización en capas
+
+| Capa | Responsabilidad | Componentes |
+|---|---|---|
+| **LAYER 4 — Clientes** | Consumo del sistema | `Cliente web (Angular)` · `Cliente móvil (Kotlin/Android)` · `Socios embebidos` |
+| **LAYER 3 — Gateway** | Recepción, enrutamiento y supervisión | `API Gateway «Facade»` · `Monitor of Health` |
+| **LAYER 2 — Lógica de negocio** | Capacidades de negocio y mecanismos de soporte | `Servicio de originación «Facade»` (con `Orquestador de cotización`, `Servicio de perfilamiento` y `Motor de rating`) · `Servicio de siniestros` · `Servicio de gestión de socios B2B` · `Servicio de auditoría y consentimientos` · `Servicio de notificaciones` · `Cache distribuida (Redis)` · `Broker de mensajería (RabbitMQ) «Mediator»` · `Capa de adaptadores «library»` |
+| **LAYER 1 — Persistencia** | Almacenamiento | `BD Originación` · `BD Siniestros` · `BD Socios` · `BD Auditoría (append-only)` · `BD Notificaciones` |
+
+El `Ecosistema externo` queda fuera de las capas por tratarse de sistemas de terceros, no de componentes de Solventa.
+
+### Conectores y qué transporta cada uno
+
+| Conector | Etiqueta en el diagrama | Qué transporta |
+|---|---|---|
+| `Cliente web` → `API Gateway` | `solicitudes del portal` | Operación de negocio, siniestros, gestión B2B y analítica. |
+| `Cliente móvil` → `API Gateway` | `solicitudes de la app` | Autoservicio del asegurado, billetera y reporte de siniestros. |
+| `Socios embebidos` → `API Gateway` | `solicitudes de cotización` | **Camino crítico.** Cotización embebida desde el canal del aliado. |
+| `API Gateway` → `Servicio de originación` | `cotización, emisión, cobro` | **Camino crítico.** Ciclo de vida de la póliza. |
+| `API Gateway` → `Servicio de siniestros` | `radicación y consulta` | Alta y seguimiento del siniestro. |
+| `API Gateway` → `Servicio de socios B2B` | `gestión de socios` | Alta de socios y credenciales. |
+| `API Gateway` → `Servicio de auditoría` | `consulta de trazabilidad` | Decisiones de suscripción y consentimientos. |
+| `Monitor of Health` → LAYER 2 | `consulta de estado de salud` | Sondeo periódico de la interfaz de control de cada servicio. |
+| `Servicio de perfilamiento` → `Cache distribuida` | `lectura/escritura de perfil` | **Camino crítico.** Perfil de riesgo ya calculado. |
+| `Servicio de siniestros` → `Cache distribuida` | `lectura de estado` | Última versión conocida del estado del siniestro. |
+| `Servicio de perfilamiento` → `Capa de adaptadores` | `«use»` | Invocación en proceso, sin salto de red. |
+| `Servicio de siniestros` → `Capa de adaptadores` | `«use»` | Invocación en proceso, sin salto de red. |
+| `Capa de adaptadores` → `Ecosistema externo` | `consulta a proveedores` | **Camino crítico.** Señales de Open Finance, Open Data, KYC, pagos y firma. |
+| Cada servicio → su base de datos | `persistencia` | Escritura y lectura del estado propio del servicio. |
+| `Servicio de originación` → `Broker` | `PolizaEmitida` · `CobroRealizado` | Hechos de negocio publicados tras confirmar la operación. |
+| `Servicio de siniestros` → `Broker` | `SiniestroAprobado` | Hecho que dispara notificación y pago paramétrico. |
+| `Broker` → `Auditoría` · `Notificaciones` | `(consume)` | Suscripción a los hechos publicados. |
 
 ### Convenciones utilizadas
 
 | Notación o elemento visual | Significado | Aplicación en el modelo |
 |---|---|---|
-| Línea continua negra | Llamada síncrona | Comunicación inmediata entre componentes. |
-| Línea punteada gris con `«use»` | Uso de una librería en proceso | Invocación sin salto de red. |
-| Línea punteada naranja con nombre de evento | Publicación o consumo asíncrono | Comunicación mediante eventos de negocio. |
-| Línea continua roja | Camino crítico de latencia | Recorrido del escenario EC-L01. |
+| Recuadro con icono de componente y puertos laterales | Componente UML | Unidad de software con interfaces propias. |
+| Recuadro anidado dentro de otro | Componente compuesto | `Servicio de originación` contiene tres módulos que comparten proceso. |
+| Cilindro | Base de datos | Persistencia propia de cada servicio. |
+| Componente en verde | Mecanismo de supervisión | Distingue al `Monitor of Health` de los servicios de negocio. |
+| Línea continua negra | Llamada síncrona | El emisor bloquea hasta recibir la respuesta. |
+| Línea punteada gris con `«use»` | Uso de una librería en proceso | Invocación sin serialización ni salto de red. |
+| Línea punteada naranja con nombre de evento | Publicación o consumo asíncrono | Hecho de negocio; el productor no conoce a sus consumidores. |
+| **Línea continua roja** | **Camino crítico de latencia** | Recorrido del perfilamiento en línea: `p95 ≤ 400 ms · p99 ≤ 800 ms`. |
 | Línea punteada verde | Nota de táctica arquitectónica | Relaciona una táctica con un componente o recorrido. |
+| Nota gris con `Táctica:` y `Mecanismo:` | Táctica y su implementación | Nombra la táctica de Bass y el mecanismo concreto que la materializa. |
 | `«Facade»`, `«Mediator»`, `«library»` | Patrón o tipo de componente | Identifica el patrón aplicado o el uso de una librería. |
-| Banda `LAYER n` | Nivel de la arquitectura | Indica la organización en cuatro niveles y la dirección de dependencia. |
-| Ecosistema externo fuera de las capas | Sistema de terceros | Representa Open Finance, Open Data, KYC, pagos y firma electrónica. |
+| Anotación `append-only` | Registro inmutable | `BD Auditoría` no admite actualización ni borrado. |
+| Banda `LAYER n` | Capa de la arquitectura | Organización en cuatro capas; la superior usa servicios de la inferior. |
+| Ecosistema externo fuera de las capas | Sistema de terceros | Open Finance, Open Data, KYC, pagos y firma electrónica. |
+
+### Estereotipos y patrones
+
+| Estereotipo | Componente | Qué resuelve | Costo asumido |
+|---|---|---|---|
+| `«Facade»` | `API Gateway` · `Servicio de originación` | Interfaz simplificada de un subsistema complejo: el consumidor no conoce la estructura interna. | Oculta el origen de las fallas; se mitiga con trazas distribuidas. |
+| `«Mediator»` | `Broker de mensajería` | Impide la comunicación directa entre servicios y convierte una malla de dependencias en una estrella. | Dificulta la depuración; se mitiga con correlación de eventos. |
+| `«library»` | `Capa de adaptadores` | Aísla el modelo interno del formato de cada proveedor, sin costo de red. | El cambio de la librería obliga a redesplegar los servicios que la enlazan. |
+
+### Tácticas visibles
+
+| Táctica | Dónde se ve | ASR |
+|---|---|---|
+| Limitar respuesta a eventos | Nota sobre `API Gateway` — cuotas y *rate limiting* por socio | HA-L01 |
+| Introducir concurrencia | Nota sobre `Servicio de originación` — consultas externas en paralelo | HA-L01 |
+| Limitar tiempo de ejecución y degradación | Nota sobre `Servicio de perfilamiento` — corte duro y resolución parcial | HA-L01 · HA-D01 |
+| Múltiples copias de datos | Nota sobre `Cache distribuida` | HA-L01 · HA-L02 · HA-D01 |
+| Reducir overhead | Conectores `«use»` hacia `Capa de adaptadores` | HA-L01 |
+| Monitor | `Monitor of Health` → interfaz de salud de LAYER 2 | HA-D01 |
+| Reintento | `Broker de mensajería` — reentrega de eventos en cola | HA-D02 |
