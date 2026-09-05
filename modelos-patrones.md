@@ -52,7 +52,7 @@ El modelo de despliegue muestra dónde se ejecutan los componentes de Solventa e
 
 ### Diagrama
 
-<img width="1300" alt="Modelo de despliegue de Solventa" src="https://github.com/user-attachments/assets/4ee115df-59b2-4cde-a496-223b8d0780fc" />
+<img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/e262195f-698a-43c9-96e1-3b3a660d5f49" />
 
 ### Convenciones utilizadas
 
