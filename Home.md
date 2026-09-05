@@ -39,3 +39,5 @@ Integrantes:
 - [[Experimentos de arquitectura|Experimentos-de-Arquitectura]]
 - [[Estrategia de pruebas|Estrategia-de-Pruebas-v-1.1]]
 
+## Entrega 5
+- [[Modelos de arquitectura, patrones detallados y experimento|Arquitectura_final]]
