@@ -97,7 +97,7 @@ Validar que la política de reintentos con backoff e idempotencia sobre `Intento
 ### 3. Elementos de arquitectura a implementar
 
 - Tabla/entidad `Intento_Cobro` con `idempotency_key` única (constraint de unicidad a nivel de base de datos, no solo aplicativo).
-- Cola de reintentos con backoff exponencial (in-process o vía RabbitMQ, a decidir en el experimento).
+- Cola de reintentos con backoff exponencial (in-process o vía Amazon SQS con *delay* y *visibility timeout*, a decidir en el experimento).
 - Stub de pasarela de pago detrás de Toxiproxy, simulando caída total y respuestas ambiguas (timeout sin confirmar si el cobro se procesó o no — el caso más peligroso para duplicidad).
 
 ### 4. Punto de sensibilidad
