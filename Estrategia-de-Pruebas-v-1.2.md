@@ -1,4 +1,5 @@
 > **Versión 1.1** — Actualiza la versión 1.0 con: (i) pruebas unitarias sobre la totalidad de los componentes desarrollados, con cobertura superior al 70 % en todas las capas (retroalimentación de la semana 2); (ii) pruebas de accesibilidad (OBJ 13); (iii) los frameworks, herramientas y ambientes definidos por el equipo en la semana 3.
+
 > **Versión 1.2** — Actualiza la versión 1.1 con: (i) cambio en el tipo de canal de comunicacion asincrona, de RabbitMq a Amazon SNS + SQS
 # 1. Aplicación Bajo Pruebas
 
