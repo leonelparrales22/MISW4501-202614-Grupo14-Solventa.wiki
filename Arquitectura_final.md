@@ -369,3 +369,41 @@ flowchart LR
 | Replicación activa-pasiva | RDS PostgreSQL Multi-AZ por servicio | `HA-D01` · `HA-D02` · `RC-02` |
 | Mensajería con reintento y outbox | Eventos vía SNS/SQS con *outbox pattern* y *dead-letter queue* | Mitiga **R8** |
 | Registro inmutable | Particionamiento *append-only* de `Registro_Auditoria` | `HA-03` · `EC-S01` · `EC-S02` |
+
+## Modelo de concurrencia
+
+### Descripción
+
+El modelo de concurrencia representa cómo Solventa procesa solicitudes de forma síncrona y asíncrona. Detalla el paralelismo utilizado durante la cotización, los workers que procesan casos y eventos, la comunicación mediante Amazon SNS y Amazon SQS, la protección de integraciones externas con Circuit Breaker y la persistencia independiente de cada servicio.
+
+El modelo se organiza mediante el estilo de N-Niveles: N4 Clientes, N3 Gateway, N2 Lógica de negocio y N1 Persistencia. El ecosistema externo se muestra fuera de estos niveles porque corresponde a proveedores y sistemas con los que Solventa se integra.
+
+<img width="1928" height="1287" alt="modelo-concurrencia" src="https://github.com/user-attachments/assets/7b84ec00-5324-4959-8c20-f00742ee76d8" />
+
+### Convenciones utilizadas
+
+| Notación o elemento visual | Significado | Aplicación en el modelo |
+|---|---|---|
+| Contenedor azul `N4 · Clientes` | Nivel de clientes | Agrupa el cliente web, el cliente móvil y los socios embebidos. |
+| Contenedor naranja `N3 · Gateway` | Nivel de entrada | Agrupa el API Gateway y el punto de supervisión de salud. |
+| Contenedor verde `N2 · Lógica de negocio` | Nivel de procesamiento | Agrupa los servicios de Originación, Siniestros, Socios, Auditoría y Notificaciones, además de adaptadores, Redis y mensajería. |
+| Contenedor morado `N1 · Persistencia` | Nivel de almacenamiento | Agrupa las bases de datos aisladas de cada servicio. |
+| Contenedor rosado `Ecosistema externo` | Sistemas de terceros | Representa Open Finance, Open Data, KYC, la pasarela de pagos y la firma electrónica. |
+| Contenedor con borde verde | Frontera de un servicio o capacidad de negocio | Delimita los servicios de Originación, Siniestros, Socios, Auditoría y Notificaciones. |
+| Rectángulo blanco | API, coordinador o adaptador | Representa puntos de entrada, el orquestador de cotización, los adaptadores externos y otros componentes de coordinación. |
+| Rectángulo verde claro | Proceso o worker activo | Representa tareas que ejecutan trabajo concurrente, como Rating, Perfilamiento, Triage, Auditoría y Notificaciones. |
+| Marco discontinuo `Ejecución concurrente` | Grupo de tareas paralelas | Delimita las tareas de Rating y Perfilamiento ejecutadas mediante Fork-Join durante la cotización. |
+| Etiquetas `Fork` y `Join` | Inicio y sincronización del paralelismo | `Fork` divide la cotización en tareas paralelas y `Join` espera su consolidación antes de continuar con la emisión. |
+| Rectángulo turquesa `Redis` | Caché y mecanismo de coordinación | Soporta lecturas rápidas, claves de idempotencia y locks asociados al proceso de cobro. |
+| Rectángulo amarillo `AWS SNS` | Tópico de publicación de eventos | Recibe eventos de negocio, como `PolizaEmitida`, `CobroConfirmado` y `SiniestroAprobado`, y los distribuye a sus suscriptores. |
+| Rectángulo amarillo `AWS SQS` | Cola de mensajes por consumidor | Desacopla el procesamiento de Auditoría y Notificaciones mediante colas independientes. |
+| Etiqueta `Long Polling / ACK` | Consumo y confirmación de mensajes | Indica que los workers consultan las colas y confirman los mensajes procesados. |
+| Rectángulo rojo claro `Circuit Breaker` | Protección de integraciones externas | Aísla temporalmente los fallos de los proveedores antes de que afecten al servicio de negocio. |
+| Cilindro morado | Base de datos del servicio | Representa la persistencia propia de Originación, Siniestros, Auditoría, Notificaciones y Socios. |
+| Línea continua negra con flecha | Comunicación síncrona | Representa llamadas entre clientes, gateway, APIs, procesos, adaptadores y bases de datos. |
+| Línea discontinua roja con flecha | Comunicación asíncrona | Representa la publicación y el consumo de eventos mediante SNS y SQS. |
+| Línea azul discontinua con puntos | Monitorización | Representa los health checks periódicos realizados por Health Monitor sobre las APIs. |
+| Línea etiquetada `HTTPS` | Integración mediante protocolo web seguro | Representa la comunicación de los adaptadores con los proveedores externos. |
+| Etiqueta `Commit`, `Bulk Insert` o `Persistencia de Estado` | Operación de almacenamiento | Identifica la acción realizada sobre la base de datos correspondiente. |
+| Etiqueta `Append-only` | Registro de auditoría inmutable | Indica que los registros de auditoría se agregan sin actualizarse ni eliminarse. |
+| Etiqueta `Consumidor idempotente` | Procesamiento tolerante a duplicados | Indica que Auditoría y Notificaciones pueden procesar nuevamente un evento sin generar efectos incorrectos. |
