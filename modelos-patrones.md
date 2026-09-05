@@ -66,6 +66,52 @@ El modelo de despliegue muestra dónde se ejecutan los componentes de Solventa e
 | Dos zonas de disponibilidad | Distribución Multi-AZ | Representa redundancia y continuidad ante la caída de una zona. |
 | Réplica o instancia por zona | Redundancia de ejecución o datos | Evita depender de una única instancia o zona. |
 
+### Asignación de componentes y conectores a nodos de ejecución
+
+En el diagrama, la asignación se lee por **contención**: un «artifact» dibujado dentro de un nodo («device», «executionEnvironment» o «managed service») se ejecuta en ese nodo. Los conectores de la vista funcional se materializan como las **rutas de comunicación** etiquetadas con su protocolo. Las dos tablas siguientes hacen explícita esa asignación, componente por componente y conector por conector.
+
+#### Componentes → nodos de ejecución
+
+| Componente (vista funcional) | Nodo de ejecución en el despliegue | Instancias y distribución |
+|---|---|---|
+| Cliente web (Angular + TS) | «executionEnvironment» Navegador web, en el «device» PC del usuario | Una instancia por sesión de usuario |
+| Cliente móvil (Kotlin + Compose) | «executionEnvironment» Android Runtime, en el «device» Teléfono Android | Una instancia por dispositivo |
+| Integración embebida (API pública) | «device» Canal del socio B2B | Operada por cada socio en su propia infraestructura |
+| API Gateway (HA-01) | «managed service» Amazon API Gateway | Regional, administrado por AWS |
+| Monitor of Health | Health checks del «managed service» Application Load Balancer (subred pública, en ambas AZ) | El componente de la vista funcional se materializa en la infraestructura del balanceador; intervalo, umbral y draining quedan bajo el experimento EXP-D03 |
+| Servicio de originación (Go) | «executionEnvironment» clúster ECS Fargate, subredes privadas de la VPC | 2 tareas, una por zona de disponibilidad |
+| Servicio de siniestros (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad |
+| Servicio de socios B2B (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad |
+| Servicio de auditoría y consentimientos (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad |
+| Servicio de notificaciones (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad |
+| Adaptadores de integración externa (circuit breaker, HA-02) | Clúster ECS Fargate, desplegados con el servicio de originación | Acompañan a las tareas del servicio que los invoca; la llamada es HTTP interno con timeout de 700 ms |
+| Mensajería de eventos (HA-05) | «managed service» Amazon SNS (tópicos por dominio) y Amazon SQS (una cola estándar por consumidor + DLQ), fuera de la VPC y accedidos por VPC endpoints | Regionales y multi-AZ por diseño (ADR-01) |
+| Bases de datos por servicio | «managed service» RDS PostgreSQL Multi-AZ, cinco instancias independientes | Primaria en AZ-a, standby síncrona en AZ-b, failover automático |
+| Caché de perfil de riesgo (HA-D01) | «managed service» ElastiCache Redis | `Perfil_Riesgo_Cache`, TTL de 30 días |
+| Media de siniestros (HA-L02) | «managed service» Amazon S3 | Regional |
+| Stubs del ecosistema externo y Toxiproxy (RT-02) | Artefactos en el ambiente de simulación, dentro de la VPC | Solo en staging, durante los experimentos |
+| Gestión de secretos (RN-02) | «managed service» AWS Secrets Manager | Entrega credenciales a las tareas en el arranque |
+| Observabilidad (RC-02, RC-03) | «managed service» CloudWatch + X-Ray, instrumentación con OpenTelemetry | Recibe métricas, logs y trazas de todo el clúster |
+| Entrega de notificaciones push | «external service» Firebase Cloud Messaging | Fuera de AWS |
+
+#### Conectores → rutas de comunicación
+
+| Conector (vista funcional) | Ruta en el despliegue (protocolo) | Extremos | Naturaleza |
+|---|---|---|---|
+| Acceso de clientes y socios | HTTPS/TLS | Navegador, Android y canal del socio → Amazon API Gateway | Síncrona, petición-respuesta |
+| Enrutamiento interno de la API | VPC Link hacia el ALB y de ahí HTTP a las tareas | API Gateway → ALB → servicios en Fargate | Síncrona |
+| Invocación de adaptadores | HTTP interno, timeout de 700 ms | Servicio de originación → adaptadores | Síncrona, protegida por circuit breaker |
+| Integración con el ecosistema externo | HTTPS (en staging, a través de Toxiproxy) | Adaptadores → stubs de Open Finance, KYC y pasarela | Síncrona, con degradación elegante |
+| Persistencia | TCP 5432 | Cada servicio → su propia base RDS | Síncrona, ACID dentro de cada servicio |
+| Lectura y escritura de caché | TCP 6379, patrón cache-aside (HA-D01) | Servicio de originación → ElastiCache Redis | Síncrona, con fallback degradado |
+| Publicación de eventos | HTTPS (SDK de AWS), con outbox en el emisor | Originación y siniestros → tópicos SNS | Asíncrona |
+| Distribución de eventos | Suscripción fan-out configurada entre SNS y SQS | Tópicos SNS → colas SQS de auditoría y notificaciones | Asíncrona, una copia del evento por cola |
+| Consumo de eventos | Long polling, con DLQ por cola | Colas SQS → servicios de auditoría y notificaciones | Asíncrona, consumidores idempotentes |
+| Envío de push | HTTPS | Servicio de notificaciones → FCM → teléfono del asegurado | Asíncrona |
+| Carga de evidencia de siniestros | HTTPS | Servicio de siniestros → S3 | Síncrona |
+| Entrega de credenciales | API de Secrets Manager, en el arranque de cada tarea | Secrets Manager → tareas Fargate | Fuera del camino de las peticiones |
+| Telemetría | OpenTelemetry | Servicios → CloudWatch + X-Ray | Fuera del camino de las peticiones |
+
 ## Modelo de concurrencia
 
 ### Descripción
