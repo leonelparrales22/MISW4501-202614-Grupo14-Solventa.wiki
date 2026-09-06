@@ -378,7 +378,7 @@ El modelo de concurrencia representa cómo Solventa procesa solicitudes de forma
 
 El modelo se organiza mediante el estilo de N-Niveles: N4 Clientes, N3 Gateway, N2 Lógica de negocio y N1 Persistencia. El ecosistema externo se muestra fuera de estos niveles porque corresponde a proveedores y sistemas con los que Solventa se integra.
 
-<img width="1928" height="1287" alt="modelo-concurrencia" src="https://github.com/user-attachments/assets/7b84ec00-5324-4959-8c20-f00742ee76d8" />
+<img width="100%" height="100%" alt="modelo-concurrencia" src="https://github.com/user-attachments/assets/7b84ec00-5324-4959-8c20-f00742ee76d8" />
 
 ### Convenciones utilizadas
 
