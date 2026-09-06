@@ -165,61 +165,11 @@ El modelo fija seis decisiones de diseño:
 
 ### Modelo de datos (diagrama ER)
 
-<img width="2223" height="2260" alt="Modelo de datos (diagrama ER)" src="https://github.com/user-attachments/assets/2063eaea-6728-452b-a2e1-100e7959fe72" />
+<img width="2223" height="1000" alt="Modelo de datos (diagrama ER)" src="https://github.com/user-attachments/assets/2063eaea-6728-452b-a2e1-100e7959fe72" />
 
 ### Flujo de datos entre servicios
 
-```mermaid
-flowchart LR
-    subgraph SVC_ORIG["Servicio de originación"]
-        SO[API originación]
-        DBO[(RDS · Cliente, Cotización,<br/>Oferta, Aceptación, Intento_Cobro, Póliza)]
-        CACHE[(ElastiCache Redis<br/>Perfil_Riesgo_Cache, TTL 30 días)]
-        SO --> DBO
-        SO <--> CACHE
-    end
-
-    subgraph SVC_SIN["Servicio de siniestros"]
-        SS[API siniestros]
-        DBS[(RDS · Siniestro, Etapa_Siniestro)]
-        CACHE_SIN[(ElastiCache Redis<br/>Caché de lectura de siniestros)]
-        S3EVID[(S3 · Evidencia de siniestros)]
-        SS --> DBS
-        SS <--> CACHE_SIN
-        SS --> S3EVID
-    end
-
-    subgraph SVC_B2B["Servicio de gestión de socios B2B"]
-        SB[API socios B2B]
-        DBB[(RDS · Socio_B2B)]
-        SB --> DBB
-    end
-
-    subgraph SVC_AUD["Servicio de auditoría y consentimientos"]
-        SA[API auditoría]
-        DBA[(RDS · Registro_Auditoria particionado por fecha,<br/>Consentimiento_Open_Finance)]
-        SA --> DBA
-    end
-
-    subgraph SVC_NOT["Servicio de notificaciones"]
-        SN[API notificaciones]
-        DBN[(RDS · estado de envíos)]
-        SN --> DBN
-    end
-
-    GW[API Gateway] --> SO
-    GW --> SS
-    GW --> SB
-    GW --> SA
-
-    SO -- eventos: PolizaEmitida,<br/>CobroRealizado --> BROKER[(Amazon SNS / SQS)]
-    SS -- eventos: SiniestroAprobado --> BROKER
-    BROKER --> SA
-    BROKER --> SN
-
-    SO -- IntegracionExterna --> ADAPT[Capa de adaptadores]
-    ADAPT -- circuit breaker --> STUBS[Ecosistema externo: Open Finance,<br/>Open Data, KYC, pagos y firma]
-```
+<img width="1754" height="1000" alt="Flujo de datos entre servicios" src="https://github.com/user-attachments/assets/0b051cd8-a75e-4999-b6de-0af9aac322dd" />
 
 ### Estructuras de datos y estrategia de replicación
 
