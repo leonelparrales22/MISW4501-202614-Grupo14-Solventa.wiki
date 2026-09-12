@@ -15,8 +15,7 @@ Objetivo del escenario de calidad: **p95 ≤ 400 ms · p99 ≤ 800 ms**.
 
 ### Diagrama
 
-<img width="100%" height="100%" alt="Blank diagram - Page 1" src="https://github.com/user-attachments/assets/75b3ad94-3dce-4c69-aabd-c1ca05a64f5d" />
-
+<img width="100%" height="100%" alt="Blank diagram - final" src="https://github.com/user-attachments/assets/8f9e24ad-5298-4a14-8574-e70ecc055aff" />
 
 ### Secuencia
 
