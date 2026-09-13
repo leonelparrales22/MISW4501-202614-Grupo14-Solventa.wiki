@@ -45,4 +45,4 @@ Integrantes:
 - [[Experimentos de arquitectura|Experimentos-de-Arquitectura_final]]
 
 ## Entrega 6
-- [[Experimento D-03|Arquitectura_final]]
+- [[Experimento D03 - Failover-de-infraestructura-(cómputo-y-base-de-datos) |EXP‐D03-—-Failover-de-infraestructura-(cómputo-y-base-de-datos)]]
