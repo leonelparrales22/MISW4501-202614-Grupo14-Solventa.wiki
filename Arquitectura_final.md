@@ -279,22 +279,23 @@ En el diagrama, la asignación se lee por **contención**: un «artifact» dibuj
 | Cliente web (Angular + TS) | «executionEnvironment» Navegador web, en el «device» PC del usuario | Una instancia por sesión de usuario |
 | Cliente móvil (Kotlin + Compose) | «executionEnvironment» Android Runtime, en el «device» Teléfono Android | Una instancia por dispositivo |
 | Integración embebida (API pública) | «device» Canal del socio B2B | Operada por cada socio en su propia infraestructura |
-| API Gateway (HA-01) | «managed service» Amazon API Gateway | Regional, administrado por AWS |
-| Monitor of Health | Health checks del «managed service» Application Load Balancer (subred pública, en ambas AZ) | El componente de la vista funcional se materializa en la infraestructura del balanceador; intervalo, umbral y draining quedan bajo el experimento EXP-D03 |
-| Servicio de originación (Go) | «executionEnvironment» clúster ECS Fargate, subredes privadas de la VPC | 2 tareas, una por zona de disponibilidad |
-| Servicio de siniestros (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad |
-| Servicio de socios B2B (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad |
-| Servicio de auditoría y consentimientos (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad |
-| Servicio de notificaciones (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad |
+| API Gateway (HA-01) | «managed service» Amazon API Gateway, tipo REST | Regional, administrado por AWS; API keys y usage plans por socio; timeout de integración de 5 s en las rutas de cotización (ADR-02) |
+| Monitor of Health | Health checks del «managed service» Application Load Balancer interno, en subredes privadas de ambas AZ, alcanzable solo desde el VPC Link V2 | El componente de la vista funcional se materializa en la infraestructura del balanceador con los parámetros fijados por EXP-D03 (ADR-02): health check superficial sobre `GET /health`, intervalo 5 s, timeout 3 s, umbral unhealthy 2, umbral healthy 2, deregistration delay 30 s, idle timeout 10 s. Ventana de error medida: 17 a 19 s ante la falla de una tarea |
+| Servicio de originación (Go) | «executionEnvironment» clúster ECS Fargate, subredes privadas de la VPC | 3 tareas repartidas entre las dos zonas de disponibilidad, por ser el camino crítico de cotización (ADR-02); autoescalado por CPU del servicio, target tracking al 60 % con reacción ≤ 60 s |
+| Servicio de siniestros (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad; autoescalado por CPU del servicio, target tracking al 60 % con reacción ≤ 60 s (ADR-02) |
+| Servicio de socios B2B (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad; autoescalado por CPU del servicio, target tracking al 60 % con reacción ≤ 60 s (ADR-02) |
+| Servicio de auditoría y consentimientos (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad; autoescalado por CPU del servicio, target tracking al 60 % con reacción ≤ 60 s (ADR-02) |
+| Servicio de notificaciones (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad; autoescalado por CPU del servicio, target tracking al 60 % con reacción ≤ 60 s (ADR-02) |
 | Adaptadores de integración externa (circuit breaker, HA-02) | Clúster ECS Fargate, desplegados con el servicio de originación | Acompañan a las tareas del servicio que los invoca; la llamada es HTTP interno con timeout de 700 ms |
 | Mensajería de eventos (HA-05) | «managed service» Amazon SNS (tópicos por dominio) y Amazon SQS (una cola estándar por consumidor + DLQ), fuera de la VPC y accedidos por VPC endpoints | Regionales y multi-AZ por diseño (ADR-01) |
-| Bases de datos por servicio | «managed service» RDS PostgreSQL Multi-AZ, cinco instancias independientes | Primaria en AZ-a, standby síncrona en AZ-b, failover automático |
+| Bases de datos por servicio | «managed service» RDS PostgreSQL Multi-AZ, cinco instancias independientes | Primaria en AZ-a, standby síncrona en AZ-b, failover automático. Recuperación de extremo a extremo medida en EXP-D03: 21 a 32 s; el pool de conexiones reconecta sin intervención, por lo que no se incorpora RDS Proxy (ADR-02) |
 | Caché de perfil de riesgo (HA-D01) | «managed service» ElastiCache Redis | `Perfil_Riesgo_Cache`, TTL de 30 días |
 | Media de siniestros (HA-L02) | «managed service» Amazon S3 | Regional |
 | Stubs del ecosistema externo y Toxiproxy (RT-02) | Artefactos en el ambiente de simulación, dentro de la VPC | Solo en staging, durante los experimentos |
 | Gestión de secretos (RN-02) | «managed service» AWS Secrets Manager | Entrega credenciales a las tareas en el arranque |
 | Observabilidad (RC-02, RC-03) | «managed service» CloudWatch + X-Ray, instrumentación con OpenTelemetry | Recibe métricas, logs y trazas de todo el clúster |
 | Entrega de notificaciones push | «external service» Firebase Cloud Messaging | Fuera de AWS |
+| Salida a Internet de las subredes privadas | «managed service» NAT Gateway, uno por AZ en las subredes públicas, y gateway endpoint de S3 en la VPC | Permite que las tareas descarguen la imagen desde ECR, lean la credencial en Secrets Manager, envíen telemetría y alcancen Firebase y los proveedores externos; sin esta salida la tarea de reemplazo no puede arrancar (EXP-D03) |
 
 #### Conectores → rutas de comunicación
 
