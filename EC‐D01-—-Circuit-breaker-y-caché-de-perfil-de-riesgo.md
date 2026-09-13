@@ -59,6 +59,34 @@ flowchart LR
 
 La falla determinista se indujo con 800 ms de latencia, por encima del timeout de 700 ms. Durante ese escenario, el máximo de 702,56 ms corresponde al límite de espera más la sobrecarga mínima de red y aplicación; el p95 bajo demuestra que, una vez abierto el circuito, la mayoría de solicitudes se atendió desde el mecanismo de degradación sin repetir la espera externa.
 
+### Gráficos de resultados
+
+#### Latencia p95 por escenario
+
+```mermaid
+xychart-beta
+    title "Latencia p95 por escenario"
+    x-axis ["Base", "Falla", "Recuperación", "Jitter"]
+    y-axis "milisegundos" 0 --> 30
+    bar [1.97, 1.25, 1.65, 25.51]
+```
+
+El umbral de aceptación es p95 menor de 700 ms; los cuatro escenarios lo cumplieron.
+
+#### Comportamiento del circuit breaker
+
+```mermaid
+stateDiagram-v2
+    [*] --> closed
+    closed --> open: 3 fallas consecutivas
+    open --> half_open: espera de 5 s
+    half_open --> open: falla durante la sonda
+    half_open --> closed: 3 éxitos consecutivos
+    open --> [*]: fallback provisional
+```
+
+Durante la prueba con jitter, el circuito permaneció seguro en `open` y ejecutó sondas `half_open`; no volvió a `closed` mientras la dependencia estuvo inestable.
+
 ### Evidencia 1 — Línea base AWS
 
 <img width="816" height="328" alt="Resultados de línea base AWS" src="https://github.com/user-attachments/assets/1ca28a36-f388-49f4-9125-62eb8eafdcbf" />
