@@ -1,6 +1,6 @@
 # EXP-D03 — Failover de infraestructura (cómputo y base de datos): análisis de resultados
 
-**Atributo:** Disponibilidad · **Responsable:** Nicolás · **Trazabilidad:** RC-02 (≥ 99,9 % mensual, RTO ≤ 10 min), HA-D01, HA-D02, modelo de despliegue v2.2 · **Evidencia completa:** repositorio, carpeta `experimentos/exp-d03-failover/` (`ANALISIS.md`, `PLAN.md` y `resultados/`).
+**Atributo:** Disponibilidad · **Responsable:** Nicolás · **Trazabilidad:** RC-02 (≥ 99,9 % mensual, RTO ≤ 10 min), HA-D01, HA-D02, modelo de despliegue v2.2 · **Evidencia completa:** repositorio en branch "Experimento3_failoverInfraestructura" , carpeta `experimentos/exp-d03-failover/` (`resultados/`).
 
 ## 1. Qué se quería probar
 
