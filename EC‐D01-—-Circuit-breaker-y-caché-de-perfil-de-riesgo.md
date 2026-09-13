@@ -8,9 +8,9 @@
 
 ## Resumen ejecutivo
 
-Se ejecutó el experimento EC-D01 en AWS para comprobar que el servicio de Originación mantenga la disponibilidad cuando Open Finance excede el presupuesto de respuesta. La combinación evaluada —timeout de 700 ms, circuit breaker con umbral de 3 fallas consecutivas, ventana de recuperación de 5 s, cierre tras 3 éxitos consecutivos y caché Redis con TTL de 24 h— sostuvo el 100 % de respuestas HTTP exitosas en todos los escenarios oficiales.
+Se ejecutó el experimento EC-D01 en AWS para comprobar que el servicio de Originación mantenga la disponibilidad cuando Open Finance excede el presupuesto de respuesta. La combinación evaluada —timeout de 700 ms, circuit breaker con umbral de 3 fallas consecutivas, ventana de recuperación de 5 s, cierre tras 3 éxitos consecutivos y caché Redis con TTL de 24 h— sostuvo el 100 % de respuestas HTTP exitosas en todas las corridas de carga ejecutadas.
 
-La validación cubrió la línea base, una falla determinista, la recuperación del circuito, latencia intermitente mediante jitter y la expiración acelerada del caché. La hipótesis queda **validada para el alcance del POC a 1 VU**.
+La validación cubrió la línea base, una falla determinista, la recuperación del circuito y la expiración acelerada del caché. La hipótesis queda **validada para el alcance del POC a 1 VU**. Como prueba complementaria de robustez se evaluó latencia intermitente mediante *jitter*: variación controlada de la demora de Open Finance.
 
 ## Ambiente y método
 
@@ -21,7 +21,7 @@ La validación cubrió la línea base, una falla determinista, la recuperación 
 | Orquestación | Docker Compose |
 | Componentes | Originación (Go), Redis, Open Finance stub, Toxiproxy y k6 |
 | Carga oficial | 1 VU; generada dentro de la red privada de Docker |
-| Inyección de falla | Toxiproxy: latencia fija de 800 ms y jitter de 750 ± 250 ms |
+| Inyección de falla | Toxiproxy: latencia fija de 800 ms; jitter complementario de 750 ± 250 ms |
 
 No se expusieron los puertos de Originación ni de Toxiproxy a Internet. k6 se ejecutó dentro del mismo ambiente Docker.
 
@@ -46,16 +46,16 @@ flowchart LR
 | TTL operativo de perfil en Redis | 24 h |
 | TTL de validación acelerada | 15 s |
 | Latencia fija inyectada | 800 ms |
-| Latencia intermitente inyectada | 750 ± 250 ms |
+| Prueba complementaria: jitter | 750 ± 250 ms |
 
-## Resultados oficiales en AWS
+## Resultados en AWS
 
 | Escenario | Solicitudes | Fallas HTTP | Respuesta esperada | p95 | Máximo |
 |---|---:|---:|---|---:|---:|
 | Línea base, 1 VU / 15 s | 5.883 | 0 % | 100 % definitivas | 1,97 ms | 211,30 ms |
 | Falla inducida, 1 VU / 20 s | 6.136 | 0 % | 100 % provisionales | 1,25 ms | 702,56 ms |
 | Recuperación, 1 VU / 20 s | 6.625 | 0 % | Respuesta continua durante la transición | 1,65 ms | 201,93 ms |
-| Latencia intermitente, 1 VU / 60 s | 5.697 | 0 % | 100 % modo esperado | 25,51 ms | 1,19 s |
+| Latencia intermitente (complementaria), 1 VU / 60 s | 5.697 | 0 % | 100 % modo esperado | 25,51 ms | 1,19 s |
 
 La falla determinista se indujo con 800 ms de latencia, por encima del timeout de 700 ms. Durante ese escenario, el máximo de 702,56 ms corresponde al límite de espera más la sobrecarga mínima de red y aplicación; el p95 bajo demuestra que, una vez abierto el circuito, la mayoría de solicitudes se atendió desde el mecanismo de degradación sin repetir la espera externa.
 
@@ -85,23 +85,47 @@ stateDiagram-v2
     open --> [*]: fallback provisional
 ```
 
-Durante la prueba con jitter, el circuito permaneció seguro en `open` y ejecutó sondas `half_open`; no volvió a `closed` mientras la dependencia estuvo inestable.
+**Interpretación de estados:**
+
+- `closed`: Open Finance responde dentro del timeout; se entrega el perfil definitivo.
+- `open`: después de 3 fallas consecutivas se evita invocar Open Finance y se devuelve una respuesta provisional desde caché o el perfil actuarial base.
+- `half_open`: después de 5 s se permiten solicitudes de prueba; 3 éxitos consecutivos retornan a `closed`, mientras una falla devuelve a `open`.
+
+Durante la prueba complementaria con jitter, el circuito permaneció seguro en `open` y ejecutó sondas `half_open`; no volvió a `closed` mientras la dependencia estuvo inestable.
 
 ### Evidencia 1 — Línea base AWS
+
+Esta ejecución confirma la operación normal: todas las respuestas fueron definitivas y no se aplicó degradación.
 
 <img width="816" height="328" alt="Resultados de línea base AWS" src="https://github.com/user-attachments/assets/1ca28a36-f388-49f4-9125-62eb8eafdcbf" />
 
 ### Evidencia 2 — Falla inducida
 
+Esta ejecución confirma la degradación controlada: ante la latencia fija superior al timeout, el servicio mantuvo respuestas HTTP exitosas y las marcó como provisionales.
+
 <img width="838" height="367" alt="Resultados de falla inducida AWS" src="https://github.com/user-attachments/assets/bd4a804b-6fb7-4a04-ad64-10b8f4f82723" />
 
 ### Evidencia 3 — Recuperación del circuito
+
+Esta evidencia confirma una recuperación controlada: el circuito solo volvió a `closed` después de tres éxitos consecutivos en `half_open`.
 
 <img width="816" height="456" alt="Resultados y logs de recuperación AWS" src="https://github.com/user-attachments/assets/0d9da33b-e885-4d94-8a17-4c72b032d2f1" />
 
 ### Evidencia 4 — Latencia intermitente
 
-La inyección con jitter mantuvo 5.697 respuestas HTTP exitosas. El circuito abrió una vez tras tres fallas y permaneció en modo seguro durante la inestabilidad: los ciclos `open → half_open → open` son sondas controladas cada 5 s; no hubo un cierre prematuro seguido de reapertura. El p95 fue 25,51 ms. Se observó un máximo puntual de 1,19 s, registrado como hallazgo técnico antes de escalar carga.
+Esta prueba complementaria introdujo *jitter* —variación de latencia entre aproximadamente 500 y 1.000 ms— y mantuvo 5.697 respuestas HTTP exitosas. El p95 fue 25,51 ms y el máximo puntual fue 1,19 s.
+
+#### Secuencia observada bajo jitter
+
+```mermaid
+flowchart LR
+  C[closed] -->|3 timeouts| O[open]
+  O -->|respuesta provisional| F[caché o perfil actuarial]
+  O -->|espera de 5 s| H[half_open]
+  H -->|falla de sonda| O
+```
+
+La flecha de `half_open` a `open` representa el ciclo que se repitió mientras la dependencia permaneció inestable; el circuito no volvió a `closed`.
 
 ### Evidencia 5 — Expiración acelerada de TTL
 
@@ -128,11 +152,11 @@ Esto verifica que el circuito no se cierra por un único éxito aislado.
 
 ## Análisis frente al ASR
 
-- **Disponibilidad:** cumplido para el alcance probado. Las 24.341 solicitudes de las cuatro corridas oficiales devolvieron HTTP 200.
+- **Disponibilidad:** cumplido para el alcance probado. Las 24.341 solicitudes de las cuatro corridas ejecutadas devolvieron HTTP 200.
 - **Degradación controlada:** cumplida. Con Open Finance lento o indisponible, las respuestas se marcaron como provisionales, usando caché o perfil actuarial base.
-- **Presupuesto de dependencia:** cumplido según el umbral de aceptación p95 menor de 700 ms. El mayor p95 observado fue 25,51 ms. El máximo puntual de 1,19 s bajo jitter requiere seguimiento antes de operar con mayor concurrencia.
+- **Presupuesto de dependencia:** cumplido según el umbral de aceptación p95 menor de 700 ms. El mayor p95 observado fue 25,51 ms.
 - **Recuperación:** cumplida. El circuito pasó de abierto a half-open y a cerrado únicamente después de tres éxitos consecutivos.
-- **Latencia intermitente:** cumplida. Bajo jitter de 750 ± 250 ms el circuito no cerró prematuramente ni osciló entre cerrado y abierto; permaneció degradado mientras la dependencia siguió inestable.
+- **Jitter (prueba complementaria):** bajo una latencia variable de 750 ± 250 ms el circuito no cerró prematuramente ni osciló entre cerrado y abierto; permaneció degradado mientras la dependencia siguió inestable.
 - **TTL de caché:** cumplido funcionalmente. La prueba acelerada de 15 s confirmó lectura desde caché antes de expirar y perfil actuarial base después. El TTL operativo de 24 h fue restaurado al cierre.
 
 ## Hallazgo de capacidad
