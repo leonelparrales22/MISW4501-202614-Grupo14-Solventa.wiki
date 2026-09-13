@@ -64,6 +64,7 @@ La política del pool importa en el failover: con P1 las conexiones a la primari
 
 **Figura 2. Ejecución del protocolo en el ambiente local: inyección del hang y detección por el monitor.**
 <img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/6ac0f795-0f1f-42ba-9c0b-e13ffbd38c44" />
+**Figura 2b. Resumen que produce el analizador al cerrar la ejecución local: métricas, veredicto por criterio, intervalos de error y timeline de eventos**
 <img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/752ea5ce-a6bf-43f3-ab4c-7bfca2304bb6" />
 
 
