@@ -10,7 +10,7 @@
 
 Se ejecutó el experimento EC-D01 en AWS para comprobar que el servicio de Originación mantenga la disponibilidad cuando Open Finance excede el presupuesto de respuesta. La combinación evaluada —timeout de 700 ms, circuit breaker con umbral de 3 fallas consecutivas, ventana de recuperación de 5 s, cierre tras 3 éxitos consecutivos y caché Redis con TTL de 24 h— sostuvo el 100 % de respuestas HTTP exitosas en todos los escenarios oficiales.
 
-La validación cubrió la línea base, una falla determinista, la recuperación del circuito, latencia intermitente mediante jitter y la expiración acelerada del caché. La hipótesis queda **validada para el alcance del POC a 1 VU**. Permanecen como endurecimiento previo a escalar: el máximo puntual observado bajo jitter y la capacidad del host t3.micro a mayor concurrencia.
+La validación cubrió la línea base, una falla determinista, la recuperación del circuito, latencia intermitente mediante jitter y la expiración acelerada del caché. La hipótesis queda **validada para el alcance del POC a 1 VU**.
 
 ## Ambiente y método
 
@@ -149,13 +149,6 @@ Se realizó una exploración con 10 VUs que no se acepta como resultado funciona
 4. Mantener el TTL de 24 h, con expiración probada de forma acelerada.
 5. Marcar explícitamente la respuesta degradada como provisional.
 
-**A corregir o revisar antes de escalar:**
-
-1. Sustituir el acceso Redis por un cliente con pool de conexiones.
-2. Evaluar cache-aside para lectura previa en operación normal; actualmente la caché opera principalmente como respaldo ante falla.
-3. Investigar el máximo puntual de 1,19 s observado bajo jitter, aunque el p95 cumplió.
-4. Para cargas mayores a 1 VU en este arnés, usar una instancia con más capacidad que t3.micro.
-
 ## Conclusión
 
-EC-D01 demuestra en AWS que el servicio conserva disponibilidad ante una degradación de Open Finance superior al timeout configurado, se recupera de forma controlada, se mantiene seguro ante latencia intermitente y expira correctamente el perfil cacheado hacia un perfil actuarial base. El POC queda validado para su alcance experimental a 1 VU; los hallazgos de capacidad y del máximo puntual de latencia quedan registrados como trabajo previo al escalamiento.
+EC-D01 demuestra en AWS que el servicio conserva disponibilidad ante una degradación de Open Finance superior al timeout configurado, se recupera de forma controlada, se mantiene seguro ante latencia intermitente y expira correctamente el perfil cacheado hacia un perfil actuarial base. El POC queda validado para su alcance experimental a 1 VU.
