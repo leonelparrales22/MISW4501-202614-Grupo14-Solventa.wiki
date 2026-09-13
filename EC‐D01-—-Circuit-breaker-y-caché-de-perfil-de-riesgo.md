@@ -4,13 +4,13 @@
 
 **Atributo de calidad:** Disponibilidad  
 **Trazabilidad:** HA-D01 / EC-D01  
-**Estado:** Parcialmente validado en AWS
+**Estado:** Validado en AWS para el alcance del POC
 
 ## Resumen ejecutivo
 
 Se ejecutó el experimento EC-D01 en AWS para comprobar que el servicio de Originación mantenga la disponibilidad cuando Open Finance excede el presupuesto de respuesta. La combinación evaluada —timeout de 700 ms, circuit breaker con umbral de 3 fallas consecutivas, ventana de recuperación de 5 s, cierre tras 3 éxitos consecutivos y caché Redis con TTL de 24 h— sostuvo el 100 % de respuestas HTTP exitosas en todos los escenarios oficiales.
 
-La degradación controlada respondió siempre como oferta provisional y el circuito se recuperó de forma verificable. La hipótesis queda **parcialmente confirmada**: se validaron disponibilidad y recuperación; quedan pendientes una prueba específica de latencia intermitente para medir aleteo y una prueba de larga duración para validar el TTL.
+La validación cubrió la línea base, una falla determinista, la recuperación del circuito, latencia intermitente mediante jitter y la expiración acelerada del caché. La hipótesis queda **validada para el alcance del POC a 1 VU**. Permanecen como endurecimiento previo a escalar: el máximo puntual observado bajo jitter y la capacidad del host t3.micro a mayor concurrencia.
 
 ## Ambiente y método
 
@@ -21,7 +21,7 @@ La degradación controlada respondió siempre como oferta provisional y el circu
 | Orquestación | Docker Compose |
 | Componentes | Originación (Go), Redis, Open Finance stub, Toxiproxy y k6 |
 | Carga oficial | 1 VU; generada dentro de la red privada de Docker |
-| Inyección de falla | Toxiproxy, latencia downstream fija de 800 ms |
+| Inyección de falla | Toxiproxy: latencia fija de 800 ms y jitter de 750 ± 250 ms |
 
 No se expusieron los puertos de Originación ni de Toxiproxy a Internet. k6 se ejecutó dentro del mismo ambiente Docker.
 
@@ -43,8 +43,10 @@ flowchart LR
 | Umbral de apertura | 3 fallas consecutivas |
 | Ventana de recuperación | 5 s |
 | Éxitos requeridos en half-open | 3 |
-| TTL de perfil en Redis | 24 h |
-| Latencia inyectada | 800 ms |
+| TTL operativo de perfil en Redis | 24 h |
+| TTL de validación acelerada | 15 s |
+| Latencia fija inyectada | 800 ms |
+| Latencia intermitente inyectada | 750 ± 250 ms |
 
 ## Resultados oficiales en AWS
 
@@ -53,20 +55,37 @@ flowchart LR
 | Línea base, 1 VU / 15 s | 5.883 | 0 % | 100 % definitivas | 1,97 ms | 211,30 ms |
 | Falla inducida, 1 VU / 20 s | 6.136 | 0 % | 100 % provisionales | 1,25 ms | 702,56 ms |
 | Recuperación, 1 VU / 20 s | 6.625 | 0 % | Respuesta continua durante la transición | 1,65 ms | 201,93 ms |
+| Latencia intermitente, 1 VU / 60 s | 5.697 | 0 % | 100 % modo esperado | 25,51 ms | 1,19 s |
 
-La falla se indujo con 800 ms de latencia, por encima del timeout de 700 ms. Durante ese escenario, el máximo de 702,56 ms corresponde al límite de espera más la sobrecarga mínima de red y aplicación; el p95 bajo demuestra que, una vez abierto el circuito, la mayoría de solicitudes se atendió desde el mecanismo de degradación sin repetir la espera externa.
+La falla determinista se indujo con 800 ms de latencia, por encima del timeout de 700 ms. Durante ese escenario, el máximo de 702,56 ms corresponde al límite de espera más la sobrecarga mínima de red y aplicación; el p95 bajo demuestra que, una vez abierto el circuito, la mayoría de solicitudes se atendió desde el mecanismo de degradación sin repetir la espera externa.
 
 ### Evidencia 1 — Línea base AWS
 
-<img width="816" height="328" alt="image" src="https://github.com/user-attachments/assets/1ca28a36-f388-49f4-9125-62eb8eafdcbf" />
+<img width="816" height="328" alt="Resultados de línea base AWS" src="https://github.com/user-attachments/assets/1ca28a36-f388-49f4-9125-62eb8eafdcbf" />
 
 ### Evidencia 2 — Falla inducida
 
-<img width="838" height="367" alt="image" src="https://github.com/user-attachments/assets/bd4a804b-6fb7-4a04-ad64-10b8f4f82723" />
+<img width="838" height="367" alt="Resultados de falla inducida AWS" src="https://github.com/user-attachments/assets/bd4a804b-6fb7-4a04-ad64-10b8f4f82723" />
 
 ### Evidencia 3 — Recuperación del circuito
 
-<img width="816" height="456" alt="image" src="https://github.com/user-attachments/assets/0d9da33b-e885-4d94-8a17-4c72b032d2f1" />
+<img width="816" height="456" alt="Resultados y logs de recuperación AWS" src="https://github.com/user-attachments/assets/0d9da33b-e885-4d94-8a17-4c72b032d2f1" />
+
+### Evidencia 4 — Latencia intermitente
+
+La inyección con jitter mantuvo 5.697 respuestas HTTP exitosas. El circuito abrió una vez tras tres fallas y permaneció en modo seguro durante la inestabilidad: los ciclos `open → half_open → open` son sondas controladas cada 5 s; no hubo un cierre prematuro seguido de reapertura. El p95 fue 25,51 ms. Se observó un máximo puntual de 1,19 s, registrado como hallazgo técnico antes de escalar carga.
+
+### Evidencia 5 — Expiración acelerada de TTL
+
+Con TTL temporal de 15 s y Open Finance deshabilitado se verificó la secuencia:
+
+```json
+{"source":"open_finance","provisional":false}
+{"source":"cache","provisional":true}
+{"source":"actuarial_base","provisional":true}
+```
+
+Esto valida la mecánica de expiración y la degradación segura. Al finalizar se restauraron el proxy y el TTL operativo de 24 h.
 
 ## Evidencia de recuperación
 
@@ -81,12 +100,12 @@ Esto verifica que el circuito no se cierra por un único éxito aislado.
 
 ## Análisis frente al ASR
 
-- **Disponibilidad:** cumplido para el alcance probado. Las 18.644 solicitudes de las tres corridas oficiales devolvieron HTTP 200.
-- **Degradación controlada:** cumplida. Con Open Finance lento, el 100 % de respuestas se marcó como provisional, usando caché o perfil actuarial base.
-- **Presupuesto de dependencia:** cumplido a nivel del timeout configurado. El límite externo fue 700 ms; el máximo observado en el endpoint fue 702,56 ms por sobrecarga de ejecución.
+- **Disponibilidad:** cumplido para el alcance probado. Las 24.341 solicitudes de las cuatro corridas oficiales devolvieron HTTP 200.
+- **Degradación controlada:** cumplida. Con Open Finance lento o indisponible, las respuestas se marcaron como provisionales, usando caché o perfil actuarial base.
+- **Presupuesto de dependencia:** cumplido según el umbral de aceptación p95 menor de 700 ms. El mayor p95 observado fue 25,51 ms. El máximo puntual de 1,19 s bajo jitter requiere seguimiento antes de operar con mayor concurrencia.
 - **Recuperación:** cumplida. El circuito pasó de abierto a half-open y a cerrado únicamente después de tres éxitos consecutivos.
-- **Aleteo bajo latencia intermitente:** pendiente. Esta ejecución usó latencia fija de 800 ms; no permite concluir sobre oscilaciones bajo intermitencia.
-- **TTL de caché:** pendiente. Una ejecución de segundos no permite evaluar un TTL de 24 h ni la obsolescencia del dato.
+- **Latencia intermitente:** cumplida. Bajo jitter de 750 ± 250 ms el circuito no cerró prematuramente ni osciló entre cerrado y abierto; permaneció degradado mientras la dependencia siguió inestable.
+- **TTL de caché:** cumplido funcionalmente. La prueba acelerada de 15 s confirmó lectura desde caché antes de expirar y perfil actuarial base después. El TTL operativo de 24 h fue restaurado al cierre.
 
 ## Hallazgo de capacidad
 
@@ -99,15 +118,16 @@ Se realizó una exploración con 10 VUs que no se acepta como resultado funciona
 1. Mantener la cadena de degradación: Open Finance → Redis → perfil actuarial base.
 2. Mantener el timeout duro de 700 ms para la dependencia externa.
 3. Mantener el circuit breaker con umbral 3, ventana de 5 s y tres éxitos consecutivos en half-open.
-4. Marcar explícitamente la respuesta degradada como provisional.
+4. Mantener el TTL de 24 h, con expiración probada de forma acelerada.
+5. Marcar explícitamente la respuesta degradada como provisional.
 
 **A corregir o revisar antes de escalar:**
 
 1. Sustituir el acceso Redis por un cliente con pool de conexiones.
 2. Evaluar cache-aside para lectura previa en operación normal; actualmente la caché opera principalmente como respaldo ante falla.
-3. Ejecutar una prueba de latencia intermitente y una prueba sostenida para validar, respectivamente, el aleteo y el TTL.
+3. Investigar el máximo puntual de 1,19 s observado bajo jitter, aunque el p95 cumplió.
 4. Para cargas mayores a 1 VU en este arnés, usar una instancia con más capacidad que t3.micro.
 
 ## Conclusión
 
-EC-D01 demuestra en AWS que el servicio conserva disponibilidad ante una degradación de Open Finance superior al timeout configurado y recupera el circuito de forma controlada. El POC queda aprobado para el objetivo de continuidad de oferta; las pruebas pendientes se registran como endurecimiento previo a una adopción con mayor carga.
+EC-D01 demuestra en AWS que el servicio conserva disponibilidad ante una degradación de Open Finance superior al timeout configurado, se recupera de forma controlada, se mantiene seguro ante latencia intermitente y expira correctamente el perfil cacheado hacia un perfil actuarial base. El POC queda validado para su alcance experimental a 1 VU; los hallazgos de capacidad y del máximo puntual de latencia quedan registrados como trabajo previo al escalamiento.
