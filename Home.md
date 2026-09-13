@@ -43,3 +43,6 @@ Integrantes:
 - [[Modelos de arquitectura, patrones detallados|Arquitectura_final]]
 - [[Recopilacion Decisiones de arquitectura|Recopilación-Decisiones-de-Arquitectura]]
 - [[Experimentos de arquitectura|Experimentos-de-Arquitectura_final]]
+
+## Entrega 6
+- [[Experimento D-03|Arquitectura_final]]
