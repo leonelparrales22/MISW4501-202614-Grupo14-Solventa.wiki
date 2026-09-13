@@ -25,6 +25,16 @@ La degradación controlada respondió siempre como oferta provisional y el circu
 
 No se expusieron los puertos de Originación ni de Toxiproxy a Internet. k6 se ejecutó dentro del mismo ambiente Docker.
 
+### Diagrama de ejecución
+
+```mermaid
+flowchart LR
+  K[k6: carga interna] --> O[Servicio de Originación]
+  O --> T[Toxiproxy]
+  T --> F[Stub Open Finance]
+  O <--> R[(Redis)]
+```
+
 ## Parámetros evaluados
 
 | Parámetro | Valor |
@@ -45,6 +55,22 @@ No se expusieron los puertos de Originación ni de Toxiproxy a Internet. k6 se e
 | Recuperación, 1 VU / 20 s | 6.625 | 0 % | Respuesta continua durante la transición | 1,65 ms | 201,93 ms |
 
 La falla se indujo con 800 ms de latencia, por encima del timeout de 700 ms. Durante ese escenario, el máximo de 702,56 ms corresponde al límite de espera más la sobrecarga mínima de red y aplicación; el p95 bajo demuestra que, una vez abierto el circuito, la mayoría de solicitudes se atendió desde el mecanismo de degradación sin repetir la espera externa.
+
+### Evidencias visuales por adjuntar
+
+Adjuntar las siguientes capturas directamente en esta sección. Cada una debe conservar la salida completa de k6 y, cuando aplique, el registro de Originación.
+
+#### Evidencia 1 — Línea base AWS
+
+_Pendiente: captura de k6 con 1 VU, 5.883 solicitudes, 0 % de fallas HTTP y 100 % de respuestas definitivas._
+
+#### Evidencia 2 — Falla inducida
+
+_Pendiente: captura de k6 con latencia inyectada de 800 ms, 6.136 solicitudes, 0 % de fallas HTTP, 100 % de respuestas provisionales y máximo de 702,56 ms._
+
+#### Evidencia 3 — Recuperación del circuito
+
+_Pendiente: captura de k6 y logs con la transición open → half_open → closed después de tres éxitos consecutivos._
 
 ## Evidencia de recuperación
 
