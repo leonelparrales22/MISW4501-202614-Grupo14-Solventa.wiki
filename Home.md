@@ -47,3 +47,4 @@ Integrantes:
 ## Entrega 6
 - [[Experimento D03 - Failover de infraestructura (cómputo y base de datos) |EXP‐D03-—-Failover-de-infraestructura-(cómputo-y-base-de-datos)]]
 - [[Experimento EC-D01 — Circuit breaker y caché de perfil de riesgo|EC‐D01-—-Circuit-breaker-y-caché-de-perfil-de-riesgo]]
+- [[Experimento EC-D02 — Cobro idempotente con reintentos|EC‐D02-—-Cobro-idempotente-con-reintentos]]
