@@ -95,21 +95,27 @@ Durante la prueba complementaria con jitter, el circuito permaneció seguro en `
 
 ### Evidencia 1 — Línea base AWS
 
-Esta ejecución confirma la operación normal: todas las respuestas fueron definitivas y no se aplicó degradación.
+Esta captura muestra la corrida de línea base con Open Finance disponible.
 
 <img width="816" height="328" alt="Resultados de línea base AWS" src="https://github.com/user-attachments/assets/1ca28a36-f388-49f4-9125-62eb8eafdcbf" />
 
+La salida de k6 reporta 5.883 solicitudes, `http_req_failed: 0.00%`, `checks: 100.00%` y p95 de `1,97 ms`. La marca aprobada en `matches expected response mode` confirma que las respuestas fueron definitivas, sin degradación.
+
 ### Evidencia 2 — Falla inducida
 
-Esta ejecución confirma la degradación controlada: ante la latencia fija superior al timeout, el servicio mantuvo respuestas HTTP exitosas y las marcó como provisionales.
+Esta captura muestra la ejecución con 800 ms de latencia inyectada mediante Toxiproxy.
 
 <img width="838" height="367" alt="Resultados de falla inducida AWS" src="https://github.com/user-attachments/assets/bd4a804b-6fb7-4a04-ad64-10b8f4f82723" />
 
+La salida reporta 6.136 solicitudes, `http_req_failed: 0.00%`, `checks: 100.00%` y p95 de `1,25 ms`. La validación aprobada de `matches expected response mode` confirma que, durante la falla inducida, las respuestas se entregaron en modo provisional.
+
 ### Evidencia 3 — Recuperación del circuito
 
-Esta evidencia confirma una recuperación controlada: el circuito solo volvió a `closed` después de tres éxitos consecutivos en `half_open`.
+Esta captura muestra la recuperación después de retirar la falla.
 
 <img width="816" height="456" alt="Resultados y logs de recuperación AWS" src="https://github.com/user-attachments/assets/0d9da33b-e885-4d94-8a17-4c72b032d2f1" />
+
+k6 registra 6.625 solicitudes, `http_req_failed: 0.00%`, `checks: 100.00%` y p95 de `1,65 ms`. Los logs visibles muestran `open → half_open`, dos éxitos parciales y `half_open → closed successes=3`; por ello se evidencia que el circuito no se cerró con un único éxito.
 
 ### Evidencia 4 — Latencia intermitente
 
