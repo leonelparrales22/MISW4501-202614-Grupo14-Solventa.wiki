@@ -46,3 +46,4 @@ Integrantes:
 
 ## Entrega 6
 - [[Experimento D-03|Arquitectura_final]]
+- [[Experimento EC-D01 — Circuit breaker y caché de perfil de riesgo|EC‐D01-—-Circuit-breaker-y-caché-de-perfil-de-riesgo]]
