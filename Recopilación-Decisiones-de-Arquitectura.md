@@ -18,11 +18,11 @@ Esta sección centraliza las decisiones de arquitectura aplicadas a los modelos 
 | Latencia | Múltiples copias de datos | ElastiCache Redis. | HA-L01 · HA-D01 |
 | Latencia | Múltiples copias de componentes | Varias instancias de cada servicio. | HA-L01 · EC-E03 |
 | Latencia | Reducir overhead | Adaptadores implementados como librerías o componentes en proceso cuando corresponde. | HA-L01 |
-| Disponibilidad | Monitorización | Monitor of Health, health checks, CloudWatch y OpenTelemetry. | HA-D01 · HA-D02 |
-| Disponibilidad | Redundancia activa | Dos tareas Fargate por servicio, distribuidas entre zonas de disponibilidad. | HA-D01 · HA-D02 |
-| Disponibilidad | Retiro de operación | Circuit Breaker, health checks y draining de instancias enfermas. | HA-D01 |
+| Disponibilidad | Monitorización | Monitor of Health materializado en los health checks del ALB: chequeo superficial cada 5 s, timeout 3 s, umbral unhealthy 2 (ADR-02); CloudWatch y OpenTelemetry. | HA-D01 · HA-D02 |
+| Disponibilidad | Redundancia activa | Dos tareas Fargate por servicio, distribuidas entre zonas de disponibilidad; tres en el servicio de originación por ser el camino crítico de cotización (ADR-02). | HA-D01 · HA-D02 |
+| Disponibilidad | Retiro de operación | Circuit Breaker, health checks y draining de instancias enfermas con deregistration delay de 30 s; validado en EXP-D03 sin errores durante un retiro planeado. | HA-D01 |
 | Disponibilidad | Idempotencia | Clave única para la aceptación y los intentos de cobro. | HA-D02 |
-| Disponibilidad | Failover | RDS PostgreSQL Multi-AZ con réplica síncrona y promoción automática. | HA-D01 · HA-D02 |
+| Disponibilidad | Failover | RDS PostgreSQL Multi-AZ con réplica síncrona y promoción automática; recuperación de extremo a extremo medida en 21 a 32 s (EXP-D03). | HA-D01 · HA-D02 |
 
 ### Patrones arquitectónicos
 
@@ -43,9 +43,10 @@ Esta sección centraliza las decisiones de arquitectura aplicadas a los modelos 
 
 | Elemento | Decisión | Razonamiento | ASRs relacionados |
 |---|---|---|---|
-| Cómputo | ECS Fargate, con dos tareas por servicio y una por zona de disponibilidad. | Permite redundancia sin administrar servidores ni un clúster de Kubernetes, considerando el equipo y el presupuesto disponibles. | HA-D01 · HA-D02 · RN-01 |
-| Entrada | Amazon API Gateway. | Centraliza el acceso de clientes y socios y permite aplicar políticas específicas por consumidor. | HA-L01 · EC-E01 · EC-E03 |
-| Persistencia | RDS PostgreSQL Multi-AZ y una base independiente por servicio. | Aísla fallos y cambios; la réplica síncrona permite recuperar el servicio sin perder datos confirmados. | HA-D01 · HA-D02 · EC-FM01 · EC-FM02 |
+| Cómputo | ECS Fargate, con dos tareas por servicio y una por zona de disponibilidad, tres en el servicio de originación, y autoescalado por CPU del servicio con target tracking al 60 % y reacción ≤ 60 s. | Permite redundancia sin administrar servidores ni un clúster de Kubernetes, considerando el equipo y el presupuesto disponibles. El autoescalado es prerrequisito del monitor de salud: EXP-D03 mostró que bajo saturación sostenida de CPU cualquier configuración del health check produce falsos positivos y una tormenta de reemplazos. | HA-D01 · HA-D02 · RN-01 · EC-E03 |
+| Red | Servicios en subredes privadas con NAT Gateway por AZ y gateway endpoint de S3. | Las tareas necesitan salida hacia ECR, Secrets Manager, CloudWatch, Firebase y los proveedores externos; sin ella, la tarea de reemplazo no puede arrancar y la redundancia deja de ser real tras la primera falla (EXP-D03). | HA-D01 · HA-D02 |
+| Entrada | Amazon API Gateway tipo REST, con VPC Link V2 hacia un Application Load Balancer interno en subredes privadas. | Centraliza el acceso de clientes y socios y permite aplicar políticas específicas por consumidor (API keys y usage plans). El ALB interno evita una segunda puerta de entrada que salte esas políticas. Timeout de integración de 5 s en las rutas de cotización, porque la ventana de error visible es la detección del monitor más el timeout del cliente (ADR-02). | HA-L01 · EC-E01 · EC-E03 |
+| Persistencia | RDS PostgreSQL Multi-AZ y una base independiente por servicio, sin RDS Proxy. | Aísla fallos y cambios; la réplica síncrona permite recuperar el servicio sin perder datos confirmados. EXP-D03 midió una recuperación de extremo a extremo de 21 a 32 s y un retardo de reconexión del pool de 0 s, por lo que un intermediario de conexiones no aporta. | HA-D01 · HA-D02 · EC-FM01 · EC-FM02 |
 | Caché | ElastiCache Redis con `Perfil_Riesgo_Cache` y TTL de 30 días. | Evita recalcular perfiles y soporta el camino de cotización definido para las dependencias externas. | HA-L01 · HA-D01 |
 | Mensajería | Amazon SNS (tópicos por dominio) + Amazon SQS (una cola estándar por consumidor, con DLQ), fuera de la VPC y accedidos por VPC endpoints. | Desacopla auditoría, notificaciones y procesos no interactivos sin un broker que operar: ambos servicios son regionales y multi-AZ por diseño, con pago por uso. La entrega es at-least-once y sin orden estricto, lo que se cubre con outbox en los publicadores, consumidores idempotentes y DLQ por cola. Decisión cerrada en el ADR-01, que reemplaza la opción Amazon MQ / RabbitMQ. | HA-D02 · HA-05 · EC-E02 · RN-01 |
 | Integraciones | Stubs de Open Finance, Open Data, KYC, pagos y firma, con Toxiproxy en staging. | Permite reproducir fallas y variaciones de proveedores que no están dentro del alcance real del proyecto. | RT-02 · HA-D01 · HA-D02 |
@@ -53,4 +54,4 @@ Esta sección centraliza las decisiones de arquitectura aplicadas a los modelos 
 | Seguridad operacional | AWS Secrets Manager. | Evita almacenar credenciales de socios y bases de datos en el código o el repositorio. | RN-02 |
 | Archivos de siniestros | S3 para fotos y videos. | Separa objetos pesados del almacenamiento transaccional y evita degradar las bases de datos. | HA-L02 |
 
-Los elementos cuyos parámetros todavía deben validarse mediante experimentos se marcarán posteriormente en la documentación de experimentos. El resultado de esos experimentos podrá modificar las decisiones y actualizar esta sección.
+Los parámetros del plano de despliegue que gobiernan el failover de infraestructura quedaron fijados por el experimento EXP-D03 en el ADR-02: health check del ALB, deregistration delay, idle timeout, política del pool de conexiones, timeout de integración de API Gateway, autoescalado y número de tareas por servicio. Los demás experimentos actualizan esta sección a medida que cierran.
