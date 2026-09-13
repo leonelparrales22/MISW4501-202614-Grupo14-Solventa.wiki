@@ -4,7 +4,7 @@
 
 **Atributo de calidad:** Disponibilidad  
 **Trazabilidad:** HA-D01 / EC-D01  
-**Estado:** Validado en AWS para el alcance del POC
+**Estado:** Validado
 
 ## Resumen ejecutivo
 
