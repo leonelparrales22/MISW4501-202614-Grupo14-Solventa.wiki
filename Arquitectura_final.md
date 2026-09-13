@@ -156,7 +156,7 @@ Modela el **dominio de datos de Solventa y su distribución entre servicios**: l
 El modelo fija seis decisiones de diseño:
 
 - **Database per service.** Cada servicio (originación, siniestros, socios B2B, auditoría/consentimientos, notificaciones) tiene su propio esquema RDS PostgreSQL; ningún servicio hace join directo contra la base de otro.
-- **Replicación Multi-AZ síncrona** por servicio, con failover automático de zona (RTO ≤ 10 min), para sostener la meta de disponibilidad ≥ 99,9 % mensual (RC-02) sin intervención manual.
+- **Replicación Multi-AZ síncrona** por servicio, con failover automático de zona, para sostener la meta de disponibilidad ≥ 99,9 % mensual (RC-02) sin intervención manual. EXP-D03 midió una recuperación de extremo a extremo de 21 a 32 s ante un failover forzado, muy por debajo del RTO ≤ 10 min, con el pool de conexiones reconectando sin intervención.
 - **Caché de perfil de riesgo en Redis**, fuera de la base transaccional, con TTL de 30 días invalidado al recotizar — habilitador directo de `HA-D01` (oferta continua cuando el ecosistema externo está caído o supera 700 ms).
 - **Idempotencia de cobro** vía `idempotency_key` única por aceptación en `Intento_Cobro` — habilitador directo de `HA-D02` (exactamente un cobro exitoso por aceptación, sin duplicados).
 - **Consistencia fuerte intra-servicio, eventual entre servicios**, propagada por eventos (Amazon SNS/SQS) con *outbox pattern*, consumidores idempotentes y *dead-letter queue* por cola — mitiga el riesgo **R8** (inconsistencia de datos entre componentes).
@@ -175,7 +175,7 @@ El modelo fija seis decisiones de diseño:
 | Decisión | Detalle | Motivación |
 |---|---|---|
 | **Database per service** | Cada servicio (originación, siniestros, socios B2B, auditoría/consentimientos, notificaciones) tiene su propio esquema RDS PostgreSQL; ningún servicio hace join directo contra la base de otro. | Aísla fallos y permite escalar/desplegar cada servicio de forma independiente (facilidad de modificación, `EC-FM01`/`EC-FM02`). |
-| **Replicación Multi-AZ** | RDS PostgreSQL Multi-AZ con réplica síncrona por servicio; failover automático de zona (RTO ≤ 10 min según la meta de disponibilidad del enunciado). | Sostiene la meta de disponibilidad ≥ 99,9 % mensual (`RC-02`) sin intervención manual ante caída de una zona. |
+| **Replicación Multi-AZ** | RDS PostgreSQL Multi-AZ con réplica síncrona por servicio; failover automático de zona. Recuperación de extremo a extremo medida en EXP-D03: 21 a 32 s, frente al RTO ≤ 10 min de la meta. El pool de conexiones de cada servicio (`database/sql` con `pgx`, valores por defecto) descarta las conexiones a la primaria anterior y reconecta sin intervención, por lo que no se incorpora RDS Proxy (ADR-02). | Sostiene la meta de disponibilidad ≥ 99,9 % mensual (`RC-02`) sin intervención manual ante caída de una zona. |
 | **Caché de perfil de riesgo (Redis)** | `Perfil_Riesgo_Cache` vive en ElastiCache Redis, no en la base transaccional; TTL de 30 días, invalidado al recotizar. Se incorpora como refinamiento del servicio de originación, sin existir como componente explícito en el Modelo de Componentes. | Habilitador directo de **`HA-D01`**: permite responder con oferta provisional cuando Open Finance está caído o supera 700 ms, sin degradar la base transaccional. |
 | **Idempotencia de cobro** | `Intento_Cobro` tiene una `idempotency_key` única por aceptación; los reintentos con backoff insertan un nuevo intento pero nunca duplican el cobro confirmado. | Habilitador directo de **`HA-D02`**: garantiza exactamente un cobro exitoso por aceptación, sin pérdidas ni duplicados. |
 | **Consistencia fuerte intra-servicio, eventual entre servicios** | Dentro de cada base, transacciones ACID. Entre servicios, propagación por eventos vía Amazon SNS y SQS, con *outbox pattern* en el servicio emisor para no perder eventos si la publicación falla, consumidores idempotentes y *dead-letter queue* por cola para los eventos que no se logran procesar. | Mitiga el riesgo **R8** (inconsistencia de datos entre componentes). |
@@ -302,7 +302,7 @@ En el diagrama, la asignación se lee por **contención**: un «artifact» dibuj
 | Conector (vista funcional) | Ruta en el despliegue (protocolo) | Extremos | Naturaleza |
 |---|---|---|---|
 | Acceso de clientes y socios | HTTPS/TLS | Navegador, Android y canal del socio → Amazon API Gateway | Síncrona, petición-respuesta |
-| Enrutamiento interno de la API | VPC Link hacia el ALB y de ahí HTTP a las tareas | API Gateway → ALB → servicios en Fargate | Síncrona |
+| Enrutamiento interno de la API | VPC Link V2 de la API REST hacia el ALB interno y de ahí HTTP a las tareas | API Gateway → ALB → servicios en Fargate | Síncrona; el security group del ALB admite únicamente las interfaces del VPC Link |
 | Invocación de adaptadores | HTTP interno, timeout de 700 ms | Servicio de originación → adaptadores | Síncrona, protegida por circuit breaker |
 | Integración con el ecosistema externo | HTTPS (en staging, a través de Toxiproxy) | Adaptadores → stubs de Open Finance, KYC y pasarela | Síncrona, con degradación elegante |
 | Persistencia | TCP 5432 | Cada servicio → su propia base RDS | Síncrona, ACID dentro de cada servicio |
@@ -313,6 +313,7 @@ En el diagrama, la asignación se lee por **contención**: un «artifact» dibuj
 | Envío de push | HTTPS | Servicio de notificaciones → FCM → teléfono del asegurado | Asíncrona |
 | Carga de evidencia de siniestros | HTTPS | Servicio de siniestros → S3 | Síncrona |
 | Entrega de credenciales | API de Secrets Manager, en el arranque de cada tarea | Secrets Manager → tareas Fargate | Fuera del camino de las peticiones |
+| Salida a Internet | NAT Gateway por AZ; S3 a través del gateway endpoint | Tareas Fargate → ECR, Secrets Manager, CloudWatch, FCM y proveedores externos | Fuera del camino de las peticiones de los clientes |
 | Telemetría | OpenTelemetry | Servicios → CloudWatch + X-Ray | Fuera del camino de las peticiones |
 
 
