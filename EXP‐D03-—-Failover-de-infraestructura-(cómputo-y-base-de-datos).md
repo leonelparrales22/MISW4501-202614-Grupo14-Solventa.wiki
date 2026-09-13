@@ -58,6 +58,7 @@ La política del pool importa en el failover: con P1 las conexiones a la primari
 - **Fallas que se inyectan.** **Hang**: la tarea sigue viva y acepta conexiones, pero no responde ninguna petición, ni siquiera `/health`; es la falla de la matriz porque el monitor tiene que descubrirla chequeo a chequeo. **Crash**: el proceso termina; las conexiones se rechazan de inmediato y el ALB y ECS lo notan sin esperar. **Stop-task**: retiro planeado del servicio, como en un despliegue; ECS avisa al ALB antes de apagar la tarea y el ALB deja de enviarle solicitudes nuevas y espera hasta el **deregistration delay** (30 s) a que terminen las que están en vuelo; a esa espera se le llama **draining**. **Failover forzado de RDS**: `reboot-db-instance --force-failover`, el mecanismo que AWS ofrece para probar Multi-AZ.
 - **Modelo abierto de carga.** k6 emite 50 solicitudes por segundo pase lo que pase, sin esperar las respuestas, para que la ventana de error se cuente completa y no se acorte porque el generador se frenó.
 - **Ejecuciones realizadas.** Validación del protocolo en un ambiente local con Docker Compose; en AWS, la matriz de 3 monitores × 2 pools, tres complementarias (C1 retiro planeado, C2 crash, C3 health check profundo), dos repeticiones de la configuración ganadora y cuatro de extensión (C4 tercera tarea, C5 health check de contenedor, C6a y C6b carga en rampa hasta saturación). Dieciséis ejecuciones en AWS en total.
+
 **Figura 1. Staging efímero en AWS usado en el experimento.**
 <img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/406ffe24-d1b1-4785-ac6e-840e6ffa3760" />
 
@@ -80,8 +81,10 @@ P1 (vida de conexión ilimitada) y P2 (30 s) fueron indistinguibles: el retardo 
 
 **Figura 3. Ejecución M1-P1 en AWS: solicitudes exitosas y fallidas por segundo con los eventos de la infraestructura.**
 <img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/4a7052a6-4297-4707-9bf6-ebd0f43883aa" />
+
 **Figura 4. Timeline de M1-P1: hang, retiro por el ALB, reemplazo por ECS, failover de RDS y ventanas de error.**
 <img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/d4b033ec-69e1-405b-ad5d-90a1ed967108" />
+
 **Figura 5. Detección y ventana de error por configuración frente al umbral de 30 s.**
 <img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/61245a26-ec9d-4a69-a348-d8b21be0d7c9" />
 
