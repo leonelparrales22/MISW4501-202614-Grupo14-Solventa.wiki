@@ -56,21 +56,17 @@ flowchart LR
 
 La falla se indujo con 800 ms de latencia, por encima del timeout de 700 ms. Durante ese escenario, el máximo de 702,56 ms corresponde al límite de espera más la sobrecarga mínima de red y aplicación; el p95 bajo demuestra que, una vez abierto el circuito, la mayoría de solicitudes se atendió desde el mecanismo de degradación sin repetir la espera externa.
 
-### Evidencias visuales por adjuntar
+### Evidencia 1 — Línea base AWS
 
-Adjuntar las siguientes capturas directamente en esta sección. Cada una debe conservar la salida completa de k6 y, cuando aplique, el registro de Originación.
+<img width="816" height="328" alt="image" src="https://github.com/user-attachments/assets/1ca28a36-f388-49f4-9125-62eb8eafdcbf" />
 
-#### Evidencia 1 — Línea base AWS
+### Evidencia 2 — Falla inducida
 
-_Pendiente: captura de k6 con 1 VU, 5.883 solicitudes, 0 % de fallas HTTP y 100 % de respuestas definitivas._
+<img width="838" height="367" alt="image" src="https://github.com/user-attachments/assets/bd4a804b-6fb7-4a04-ad64-10b8f4f82723" />
 
-#### Evidencia 2 — Falla inducida
+### Evidencia 3 — Recuperación del circuito
 
-_Pendiente: captura de k6 con latencia inyectada de 800 ms, 6.136 solicitudes, 0 % de fallas HTTP, 100 % de respuestas provisionales y máximo de 702,56 ms._
-
-#### Evidencia 3 — Recuperación del circuito
-
-_Pendiente: captura de k6 y logs con la transición open → half_open → closed después de tres éxitos consecutivos._
+<img width="816" height="456" alt="image" src="https://github.com/user-attachments/assets/0d9da33b-e885-4d94-8a17-4c72b032d2f1" />
 
 ## Evidencia de recuperación
 
