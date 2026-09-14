@@ -93,7 +93,7 @@ stateDiagram-v2
 
 Durante la prueba complementaria con jitter, el circuito permaneció seguro en `open` y ejecutó sondas `half_open`; no volvió a `closed` mientras la dependencia estuvo inestable.
 
-### Evidencia 1 — Línea base AWS
+### Evidencia 1 — Línea base
 
 Esta captura muestra la corrida de línea base con Open Finance disponible.
 
