@@ -23,7 +23,7 @@ Región `us-east-2`, una única zona de disponibilidad. 25 recursos creados medi
 | **Clúster ECS Fargate** `expl01` | — | Agrupación lógica de los servicios. No genera costo por sí mismo; se factura por tarea en ejecución. |
 | **Servicio `orquestador`** | 0,5 vCPU · 1 GB · 1 tarea | **Componente bajo prueba.** Recibe la cotización, consulta la caché y los proveedores en paralelo, construye el perfil y calcula la prima. |
 | **Servicio `fuentes`** | 0,25 vCPU · 0,5 GB · 1 tarea | Simula los proveedores externos (`/fuente/1` a `/fuente/9`) con latencia de distribución lognormal parametrizada por p50 y p95. |
-| **Tarea `k6`** | 1 vCPU · 2 GB · una por combinación | Generador de carga. Se lanza, ejecuta cuatro minutos de carga, imprime el resumen y finaliza. No es un servicio permanente. |
+| **Tarea `k6`** | 1 vCPU · 2 GB · una por combinación | Generador de carga. Se lanza, ejecuta cuatro minutos de carga, imprime el resumen y finaliza.|
 | **ElastiCache Redis 7.1** | `cache.t4g.micro` · 1 nodo | Caché de perfiles de riesgo (patrón Cache-Aside, TTL de una hora). |
 | **Cloud Map** namespace `exp` | Zona DNS privada de la VPC | Resolución de nombres entre servicios: el orquestador localiza a los proveedores como `fuentes.exp.local` y k6 al orquestador como `orquestador.exp.local`. El sufijo `.local` es la convención de AWS para zonas DNS privadas sin exposición a internet. |
 | **ECR** `expl01` | Un repositorio, dos imágenes | `expl01:app` contiene el binario Go (orquestador y proveedores según el parámetro `--mode`); `expl01:k6` contiene k6 con el guion de carga incorporado. |
