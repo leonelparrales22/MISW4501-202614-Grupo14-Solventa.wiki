@@ -181,4 +181,4 @@ Se realizó una exploración con 10 VUs que no se acepta como resultado funciona
 
 ## Conclusión
 
-EC-D01 demuestra en AWS que el servicio conserva disponibilidad ante una degradación de Open Finance superior al timeout configurado, se recupera de forma controlada, se mantiene seguro ante latencia intermitente y expira correctamente el perfil cacheado hacia un perfil actuarial base. El POC queda validado para su alcance experimental a 1 VU.
+EC-D01 demuestra en AWS que el servicio conserva disponibilidad ante una degradación de Open Finance superior al timeout configurado, se recupera de forma controlada, se mantiene seguro ante latencia intermitente y expira correctamente el perfil cacheado hacia un perfil actuarial base. Por tanto, la hipótesis de diseño queda validada para el alcance del POC: el circuit breaker y la caché Redis preservan la disponibilidad del servicio de Originación ante la degradación de Open Finance, bajo una carga de 1 VU.
