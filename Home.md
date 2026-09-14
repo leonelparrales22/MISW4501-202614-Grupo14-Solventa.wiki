@@ -49,3 +49,4 @@ Integrantes:
 - [[Experimento EC-D01 — Circuit breaker y caché de perfil de riesgo|EC‐D01-—-Circuit-breaker-y-caché-de-perfil-de-riesgo]]
 - [[Experimento EC-D02 — Cobro idempotente con reintentos|EC‐D02-—-Cobro-idempotente-con-reintentos]]
 - [[Experimento EXP-L01 — Perfilamiento en paralelo|EXP-L01-—-Perfilamiento-en-paralelo]]
+- [[Experimento EC-L02 — Consulta ágil del estado del siniestro|EC-L02-—-Consulta ágil del estado del siniestro]]
