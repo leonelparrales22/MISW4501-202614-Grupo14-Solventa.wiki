@@ -33,7 +33,7 @@ DB_QUERY_TIMEOUT_MS     = 900 ms
 ### 3. Resultados
 
 **Aggregate Report — JMeter**
-
+<img width="2376" height="638" alt="image" src="https://github.com/user-attachments/assets/9040a10a-1482-4e8c-97b1-11093723f879" />
 <img width="2558" height="350" alt="image" src="https://github.com/user-attachments/assets/f400ef1b-ed47-4f7f-a707-981589b96ac5" />
 
 | Métrica | Valor |
