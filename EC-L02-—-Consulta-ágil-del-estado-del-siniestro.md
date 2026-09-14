@@ -1,7 +1,5 @@
 ## EC-L02 — Consulta ágil del estado del siniestro
 
-**2026-09-13 · EC2 + Docker Compose**
-
 ### Contexto
 
 El diseño consulta el estado del siniestro contra PostgreSQL como fuente primaria. Para evaluar el comportamiento bajo degradación de esa fuente, el servicio incorpora un timeout de lectura de **900 ms** y un mecanismo de *fallback* hacia Redis como caché de lectura. La meta del enunciado del caso es que el **P95 ≤ 2 s**, incluso cuando PostgreSQL se degrada.
@@ -36,24 +34,24 @@ DB_QUERY_TIMEOUT_MS     = 900 ms
 
 **Aggregate Report — JMeter**
 
-![Aggregate Report EC-L02](ruta/a/tu/captura-aggregate-report.png)
+<img width="2558" height="350" alt="image" src="https://github.com/user-attachments/assets/f400ef1b-ed47-4f7f-a707-981589b96ac5" />
 
 | Métrica | Valor |
 |---|---|
 | Samples | 500 |
-| Average | 1027 ms |
-| P95 | **1135 ms** |
-| P99 | 1238 ms |
-| Max | 1391 ms |
+| Average | 1021 ms |
+| P95 | **1121 ms** |
+| P99 | 1219 ms |
+| Max | 1371 ms |
 | Min | ~990 ms |
 | Error % | 0 % |
-| Throughput | 24,5 req/s |
+| Throughput | 25 req/s |
 
 Los umbrales definidos (P95 ≤ 2000 ms, 0 % de errores) se cumplieron en la ejecución. El margen respecto a la meta fue de **865 ms** (1135 ms obtenidos vs. 2000 ms objetivo).
 
 **Evidencia funcional — Response Body**
 
-![Response Body EC-L02](ruta/a/tu/captura-response-body.png)
+<img width="2112" height="463" alt="image" src="https://github.com/user-attachments/assets/54f7aad0-3ee0-4a33-9f60-2a83bdc813cd" />
 
 ```json
 {
