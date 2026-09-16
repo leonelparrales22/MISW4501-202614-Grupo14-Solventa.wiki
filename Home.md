@@ -50,3 +50,7 @@ Integrantes:
 - [[Experimento EC-D02 — Cobro idempotente con reintentos|EC‐D02-—-Cobro-idempotente-con-reintentos]]
 - [[Experimento EXP-L01 — Perfilamiento en paralelo|EXP-L01-—-Perfilamiento-en-paralelo]]
 - [[Experimento EC-L02 — Consulta ágil del estado del siniestro|EC-L02-—-Consulta ágil del estado del siniestro]]
+
+## Entrega 7
+- [[Guía estilo - Solventa|estilo_Solventa]]
+
