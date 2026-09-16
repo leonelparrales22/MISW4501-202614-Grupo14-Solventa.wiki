@@ -52,5 +52,5 @@ Integrantes:
 - [[Experimento EC-L02 — Consulta ágil del estado del siniestro|EC-L02-—-Consulta ágil del estado del siniestro]]
 
 ## Entrega 7
-- [[Guía estilo - Solventa|estilo_Solventa]]
+- [[Guía estilo - Solventa|Guía_estilo_Solventa]]
 
