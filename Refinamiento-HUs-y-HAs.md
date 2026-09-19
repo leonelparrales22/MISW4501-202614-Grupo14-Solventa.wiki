@@ -1,3 +1,3 @@
-# HUs
+# Historias de usuario
 
-# HAs
+# Historias de arquitectura
