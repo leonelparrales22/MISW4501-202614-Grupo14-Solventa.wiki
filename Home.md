@@ -53,4 +53,4 @@ Integrantes:
 
 ## Entrega 7
 - [[Guía estilo - Solventa|Guía_estilo_Solventa]]
-- [[Guía estilo - Solventa|Refinamiento_HUsyHAs]]
+- [[Guía estilo - Solventa|Refinamiento_HUs_y_HAs]]
