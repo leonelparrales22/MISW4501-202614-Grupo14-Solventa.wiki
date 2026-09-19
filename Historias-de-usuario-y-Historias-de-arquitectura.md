@@ -942,44 +942,42 @@ Grupo 14 — Solventa · 58 ítems (54 historias de usuario + 4 historias de arq
 
 ## Móvil — Épica 1 · F1.3: Gestión del consentimiento de Open Finance desde el dispositivo
 
-**Propósito de la feature:** Permitir que el cliente pueda consultar y revocar desde su dispositivo móvil el acceso a sus datos financieros utilizados para la cotización y suscripción del seguro. Todo el proceso debe realizarse de manera clara, segura y trazable, utilizando autenticación biométrica y cumpliendo con los principios establecidos por Habeas Data.
+**Propósito de la feature:** Permitir que el cliente consulte y revoque desde su dispositivo móvil sus consentimientos de Open Finance de manera clara, segura y trazable. La revocación debe realizarse con autenticación biométrica y cumpliendo con los principios establecidos por Habeas Data.
 
-### HU-M1.3-01: Otorgamiento y confirmación biométrica del consentimiento Open Finance
+### HU-M1.3-01: Consulta de consentimientos de Open Finance en movilidad
 
 | Campo | Detalle |
 |---|---|
 | ID | HU-M1.3-01 |
-| Nombre | Otorgamiento y confirmación biométrica del consentimiento Open Finance |
+| Nombre | Consulta de consentimientos de Open Finance en movilidad |
 | Épica | Épica 1 Móvil — Identidad y autoservicio del asegurado en movilidad |
 | Feature | F1.3 — Gestión del consentimiento de Open Finance desde el dispositivo |
 | Estimación | 5 SP |
 
-**Descripción:** Como cliente de Solventa, quiero autorizar de manera clara e informada la consulta de mis datos financieros mediante la validación biométrica de mi dispositivo, para permitir que el sistema pueda utilizar esta información para calcular una oferta de seguro personalizada, garantizando que la autorización provenga de mí.
+**Descripción:** Como cliente asegurado de Solventa, quiero consultar desde la aplicación los consentimientos de Open Finance que tengo registrados, para conocer las entidades autorizadas, el alcance, la vigencia y el estado de cada autorización.
 
 **Criterios de aceptación:**
 
-- Al llegar a la pantalla de autorización de Open Finance, la aplicación debe mostrar de forma clara y sencilla qué datos serán consultados, de qué entidades financieras provienen, cuánto tiempo estará vigente el permiso y cuál será la finalidad de su uso.
-- Al seleccionar la opción "Autorizar", la aplicación debe solicitar la autenticación biométrica disponible en el dispositivo, ya sea mediante huella dactilar o reconocimiento facial.
-- Cuando la autenticación biométrica sea exitosa, el sistema debe registrar el consentimiento incluyendo la fecha y hora, el identificador del dispositivo y el alcance de la autorización. Además, debe generar un identificador único para dicho consentimiento.
-- Si la autenticación biométrica falla o el usuario cancela el proceso, el consentimiento no debe registrarse y la aplicación debe mantener al usuario en el estado anterior del flujo.
-- Una vez otorgado el consentimiento, la autorización debe sincronizarse inmediatamente con el backend central y almacenarse de manera segura en el dispositivo para permitir su consulta incluso cuando no exista conexión a internet.
+- Al ingresar a la sección "Privacidad y Consentimientos", la aplicación debe mostrar los consentimientos registrados, indicando como mínimo el banco o entidad financiera, la fecha de otorgamiento, la vigencia y el estado actual.
+- Al seleccionar un consentimiento, la aplicación debe mostrar su detalle: entidad autorizada, datos o alcance autorizado, finalidad, fecha y hora de otorgamiento, vigencia y estado actual.
+- Los consentimientos en estado "Revocado" o "Vencido" deben poder consultarse como historial, claramente diferenciados de los consentimientos activos.
+- La consulta debe presentar la información registrada sin permitir modificar el alcance ni el estado del consentimiento desde esa vista.
 
-### HU-M1.3-02: Consulta y revocación efectiva del consentimiento en movilidad
+### HU-M1.3-02: Revocación efectiva del consentimiento en movilidad
 
 | Campo | Detalle |
 |---|---|
 | ID | HU-M1.3-02 |
-| Nombre | Consulta y revocación efectiva del consentimiento en movilidad |
+| Nombre | Revocación efectiva del consentimiento en movilidad |
 | Épica | Épica 1 Móvil — Identidad y autoservicio del asegurado en movilidad |
 | Feature | F1.3 — Gestión del consentimiento de Open Finance desde el dispositivo |
 | Estimación | 5 SP |
 
-**Descripción:** Como cliente asegurado de Solventa, quiero consultar los consentimientos financieros que tengo activos y poder revocar cualquiera de ellos de manera inmediata, para ejercer mi derecho de Habeas Data y detener el acceso a mis fuentes de información de Open Finance cuando así lo decida.
+**Descripción:** Como cliente asegurado de Solventa, quiero revocar desde la aplicación un consentimiento activo de Open Finance, para ejercer mi derecho de Habeas Data y detener el acceso a mis fuentes de información cuando así lo decida.
 
 **Criterios de aceptación:**
 
-- Al ingresar a la sección "Privacidad y Consentimientos", la aplicación debe mostrar los consentimientos activos, indicando como mínimo el banco o entidad financiera, la fecha en que fueron otorgados y su estado actual.
-- Al seleccionar "Revocar consentimiento", la aplicación debe solicitar una confirmación explícita mediante la autenticación disponible en el dispositivo.
+- Al seleccionar un consentimiento activo y la opción "Revocar consentimiento", la aplicación debe solicitar una confirmación explícita mediante la autenticación disponible en el dispositivo.
 - Una vez confirmada la revocación, el estado del consentimiento debe cambiar a "Revocado" en un tiempo máximo de 5 segundos y el backend debe ser notificado para detener cualquier consulta futura a las fuentes autorizadas.
 - Si el dispositivo no tiene conexión a internet, la solicitud de revocación debe almacenarse en una cola local y enviarse automáticamente con prioridad alta cuando se restablezca la conexión.
 - Cada revocación debe generar un comprobante digital que pueda ser descargado por el usuario y que incluya la fecha y hora exactas en que finalizó la autorización.
