@@ -129,7 +129,22 @@
 
 > **HU base:** HU-W4.1-02 — Exportar el registro de auditoría de una decisión de suscripción
 
+#### EC-S03: Acceso autenticado y autorizado por rol a los canales web y móvil
+
+| **ID:** EC-S03 | **Seguridad** | **Versión** | 1 |
+|---|---|---|---|
+| **Fuente** | **Estímulo** | **Artefacto** | **Ambiente** |
+| Usuario humano (asegurado, asesor comercial, analista de operaciones o socio en el portal) o un tercero sin credenciales | Intenta acceder a una capacidad de la plataforma por el portal web o la app móvil, con o sin token válido y con un rol que puede no corresponder a la capacidad solicitada. | API Gateway (authorizer) + proveedor de identidad + servicios de negocio | En operación normal, con los cuatro roles activos. |
+| **Respuesta** | | **Medida de la Respuesta** | |
+| El gateway valida el token antes de enrutar: sin token válido, la petición se rechaza sin llegar a los servicios de negocio; con token válido, cada servicio autoriza por rol y por titularidad, y los accesos con rol ajeno se rechazan y quedan registrados en el log de seguridad. | | El 100 % de las peticiones a rutas humanas exige token válido; el 100 % de los accesos con rol no autorizado es bloqueado y registrado; la validación no añade saltos de red al camino crítico (el p95 de cotización se conserva ≤ 400 ms). | |
+
+> **HU base:** HA-S01 — Autenticación y autorización por roles · HU-M1.1-02 — Autenticarse con la biometría del dispositivo · HU-W4.2-02 — Revocar un consentimiento desde el portal (rol de cumplimiento)
+
+
+
+
 ---
+
 
 ### 5. Facilidad de modificación
 
