@@ -308,15 +308,15 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Prioridad (MoSCoW) | Must |
 | Mockups | Pendiente — el único frame de este paso del journey ("Póliza emitida y cobertura activa", node-id=14-556) ya está citado por HU-W1.3-02 y no distingue un estado propio para el documento contractual o la notificación; falta un estado dedicado en el prototipo. |
 
-**Descripción.** Como asegurado, quiero recibir el documento contractual de mi póliza y la confirmación de su emisión apenas se activa mi cobertura, para tener evidencia formal e inmediata de mi seguro sin tener que solicitarla. Este paso cierra, sin intervención manual, el recorrido completo de originación (consentimiento → perfilamiento → oferta → aceptación → cobro → activación → documento → notificación).
+**Descripción.** Como asegurado, quiero recibir el documento contractual de mi póliza y la confirmación de su emisión en un máximo de 60 segundos después de activarse mi cobertura, para tener evidencia formal e inmediata de mi seguro sin tener que solicitarla. Este paso cierra, sin intervención manual, el recorrido completo de originación.
 
 **Criterios de aceptación.**
 
-- Cuando la cobertura se activa (HU-W1.3-02), el servicio de emisión debe generar el documento contractual de la póliza con sus condiciones, coberturas, prima y vigencia, sin intervención manual.
-- Cuando el documento se genera, debe almacenarse en el repositorio documental (S3) y quedar asociado de forma permanente a la póliza, disponible para consulta posterior tanto del asegurado (portal/app) como del equipo interno.
-- Cuando el documento queda disponible, el cliente debe recibir la notificación de emisión —correo electrónico en el canal web embebido, push en el canal móvil— con acceso directo al documento.
-- El evento de generación y envío debe registrarse en el servicio de auditoría (quién, cuándo, qué versión del documento), de modo que la emisión pueda reconstruirse y demostrarse ante una reclamación o una revisión regulatoria.
-- Cuando no se presentan excepciones, el recorrido completo (aceptación → cobro → activación → documento → notificación) debe completarse de extremo a extremo sin ninguna intervención manual.
+- Cuando se recibe el evento de cobertura activada, el servicio de emisión debe generar el documento contractual con sus condiciones, coberturas, prima y vigencia, sin intervención manual y en un máximo de 60 segundos desde esa activación.
+- Cuando el documento se genera, debe almacenarse en un repositorio documental seguro y quedar asociado de forma permanente a la póliza, disponible para consulta posterior del asegurado y del equipo interno autorizado.
+- Cuando el documento queda disponible, el asegurado debe recibir una notificación de emisión por su canal de contacto configurado, con un enlace seguro al documento.
+- El evento de generación y envío debe registrar la fecha y hora, la versión del documento y el resultado de la entrega, de modo que la emisión pueda reconstruirse y demostrarse ante una reclamación o una revisión regulatoria.
+- Cuando no se presentan excepciones, el recorrido desde la activación de la cobertura hasta la disponibilidad del documento y la notificación debe completarse sin intervención manual.
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
@@ -325,12 +325,12 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | La activación de cobertura es una precondición del negocio, pero la historia puede desarrollarse y probarse publicando ese evento desde un fixture; no requiere ejecutar el flujo de cobro completo. | Cumple | Prueba autónoma: evento de cobertura activada produce documento y notificación. |
+| Negociable | La versión original imponía S3 y canales concretos. Para una HU importa conservar, consultar y notificar; la tecnología de repositorio y la selección del canal quedan como decisión de implementación. | Por ajustar | Ajuste aplicado: repositorio documental seguro y canal de contacto configurado. |
+| Valiosa | Entrega evidencia contractual inmediata al asegurado, reduce solicitudes manuales y respalda trazabilidad frente a reclamaciones y revisiones regulatorias. | Cumple | La descripción enlaza el valor para el asegurado y el criterio de auditoría conserva la evidencia. |
+| Estimable | Con el evento de activación, los campos mínimos del documento y el resultado esperado definidos, el equipo puede estimar el generador, persistencia y entrega sin depender de una pantalla móvil. | Cumple | Alcance de 3 SP acotado a generar, almacenar, exponer y notificar. |
+| Pequeña | No incluye cobro, activación, renovación ni construcción de la billetera móvil; se limita a la salida documental posterior a una activación. | Cumple | La integración se prueba con un evento simulado. |
+| Comprobable | El plazo ahora es objetivo y los resultados son observables: documento asociado, enlace seguro, notificación registrada y auditoría. Sigue faltando el mockup dedicado exigido por la rúbrica. | Por ajustar | Ajuste aplicado: máximo de 60 segundos. Pendiente: añadir en Figma un estado propio de documento disponible y notificación enviada. |
 
 ## HA-S01 — Autenticación y autorización por roles
 
@@ -350,28 +350,25 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 **Criterios de aceptación.**
 
-- Cuando un usuario accede a cualquier ruta humana del portal o de la app, el API Gateway debe validar el token JWT con el authorizer del proveedor de identidad (firma y vigencia) dentro del propio gateway, sin salto de red adicional por petición; toda petición sin token válido debe rechazarse antes de llegar a los servicios de negocio.
-- Cuando el token es válido, las claims (identificador del usuario y grupo/rol) deben llegar a los servicios, y cada servicio debe autorizar por rol y por titularidad: solo el titular autenticado de la póliza puede operar sobre ella (HU-W1.4-01) y solo el rol de cumplimiento puede revocar consentimientos (HU-W4.2-02).
-- Cuando un asegurado completa el registro con verificación KYC en la app (HU-M1.1-01), su usuario debe quedar creado en el user pool con el grupo de asegurado; la biometría del dispositivo actúa como desbloqueo local de los tokens guardados, sin exponer credenciales (HU-M1.1-02).
-- Los usuarios internos (asesor comercial, analista de operaciones) y los usuarios del portal del socio deben aprovisionarse por administración con su grupo asignado; ningún usuario puede autoasignarse ni cambiar su propio rol.
-- Cuando la sesión expira o el usuario cierra sesión, el acceso debe requerir una nueva autenticación (en móvil, expiración a los 5 minutos de inactividad según HU-M1.1-02; en el portal, cierre de sesión disponible desde toda pantalla).
-- Los socios embebidos (integración máquina a máquina) deben seguir autenticando con credenciales de API y usage plans del gateway (HU-W3.1-01), sin pasar por el proveedor de identidad: la autenticación humana y la de máquina permanecen como mecanismos separados.
-
+- Para cada ruta humana registrada en el catálogo de la API, el API Gateway debe validar firma y vigencia del JWT con el authorizer del proveedor de identidad antes de llegar a los servicios; una petición sin token, con token inválido o vencido debe responder 401.
+- Cuando un token válido llega a un servicio, las claims de usuario y rol deben utilizarse para autorizar por rol y titularidad; una petición con rol insuficiente o sobre un recurso ajeno debe responder 403 y no ejecutar la operación de negocio.
+- Los usuarios internos y los usuarios del portal del socio deben aprovisionarse mediante una función administrativa con su grupo asignado; ningún usuario puede autoasignarse ni cambiar su propio rol.
+- Cuando un token expira, se revoca o el usuario cierra sesión, una petición posterior debe requerir una nueva autenticación y no debe conservar acceso con las claims anteriores.
+- Las integraciones máquina a máquina de los socios deben autenticarse con credenciales de API y usage plans del gateway, sin pasar por el proveedor de identidad de usuarios humanos; ambos mecanismos deben permanecer separados.
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Cristhian Contreras |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
-
+| Independiente | La versión original incluía registro KYC, desbloqueo biométrico y tiempo de inactividad móvil, que son comportamientos de HU-M1.1-01 y HU-M1.1-02. Eso impedía cerrar la base de seguridad sin esperar funcionalidades posteriores. | Por ajustar | Ajuste aplicado: HA-S01 conserva autenticación, autorización y aprovisionamiento; KYC, biometría y UX móvil quedan en sus HUs consumidoras. |
+| Negociable | Una HA puede proponer la táctica de proveedor de identidad, JWT y authorizer para responder al escenario de seguridad. Aún son negociables la configuración, políticas de grupos y detalles de aprovisionamiento. | Cumple | El proveedor administrado y el gateway son decisiones arquitectónicas, no una imposición sobre la UX de los canales. |
+| Valiosa | Evita operaciones humanas sin identidad verificada, impide accesos por rol o titularidad indebidos y habilita con seguridad los recorridos de portal y app. | Cumple | Responde a EC-S03 y protege las HUs consumidoras. |
+| Estimable | La mezcla de registro KYC, biometría, expiración móvil y autorización ampliaba el alcance más allá de 5 SP. Con el alcance acotado, el equipo puede estimar authorizer, claims, grupos y pruebas de acceso. | Por ajustar | Ajuste aplicado: se retiraron dependencias funcionales móviles; 5 SP queda reservado para la base transversal de autenticación y autorización. |
+| Pequeña | La historia inicial cubría varios flujos de producto futuros. El corte actual termina en la plataforma de identidad y el control de acceso; las experiencias KYC y biométrica se implementan después como historias independientes. | Por ajustar | Ajuste aplicado: criterios reducidos a rutas humanas, roles, titularidad, aprovisionamiento y separación máquina a máquina. |
+| Comprobable | Los criterios ahora definen resultados binarios y observables: 401 para credenciales ausentes, inválidas, vencidas o revocadas; 403 para rol o titularidad insuficientes; y acceso separado para integraciones. | Cumple | Pruebas automatizadas contra el catálogo de rutas humanas con JWT y credenciales de API de prueba. |
 
 ## HU-W1.1-01 — Generación de cotización asistida por asesor
 
