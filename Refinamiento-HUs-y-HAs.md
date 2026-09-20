@@ -17,24 +17,24 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 **Criterios de aceptación.**
 
 - Cuando el cliente llega al paso de consentimiento, el sistema debe mostrarle de forma clara qué datos se consultarán, de qué fuentes, con qué propósito y por cuánto tiempo, antes de permitirle continuar.
-- Cuando el cliente otorga el consentimiento, este debe quedar registrado con el titular, el alcance, la fecha y hora y el canal, y esa evidencia debe poder consultarse posteriormente desde el portal y la app del asegurado y desde el portal de cumplimiento.
+- Cuando el cliente otorga el consentimiento, este debe quedar registrado con el titular, el alcance, la fecha y hora y el canal, y esa evidencia debe poder consultarse posteriormente por los canales autorizados.
 - Cuando el cliente no otorga el consentimiento, el sistema no debe consultar ninguna fuente de Open Finance ni de Open Data; el recorrido continúa con la oferta basada en el perfil actuarial base.
 - El registro del consentimiento debe ser inmutable: no debe poder modificarse ni eliminarse una vez creado; la revocación se registra como un evento nuevo, no como una edición.
-- El cliente debe poder revocar el consentimiento en cualquier momento desde el portal o la app, y la revocación debe ser efectiva en un máximo de 5 minutos.
+- El cliente debe poder revocar el consentimiento en cualquier momento desde un canal autenticado que la plataforma ponga a su disposición, y la revocación debe ser efectiva en un máximo de 5 minutos.
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Maycol Avendaño |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | La versión inicial obligaba a tener simultáneamente portal y app para revocar, aunque esos canales no hacen parte del recorrido embebido de esta historia. | Por ajustar | Ajuste aplicado: la revocación se solicita desde un canal autenticado y la evidencia queda disponible para canales autorizados; se prueba sin construir portal ni app. |
+| Negociable | Define el resultado de consentimiento, negativa y revocación, sin imponer proveedor, base de datos ni mecanismo de inmutabilidad. | Cumple | La vigencia y el máximo de 5 minutos son reglas de negocio verificables. |
+| Valiosa | Protege la decisión informada del cliente y habilita el perfilamiento con información financiera real de forma legal. | Cumple | La negativa conserva un recorrido alterno con perfil actuarial base. |
+| Estimable | El flujo, datos de evidencia, casos de negativa y plazo de revocación están definidos y el mockup cubre el paso principal. | Cumple | Alcance coherente con 3 SP: captura, evidencia y cambio de estado del consentimiento. |
+| Pequeña | No incluye el perfilamiento ni el cálculo de la oferta; se limita al ciclo de vida del consentimiento. | Cumple | Las consultas de fuentes externas se cubren en HU-W1.2-02. |
+| Comprobable | Los resultados son observables: autorización o negativa, ausencia de consultas sin consentimiento, evidencia inmutable y revocación efectiva en máximo 5 minutos. | Cumple | Casos de prueba positivos, negativos y de revocación con verificación de auditoría. |
 
 ## HA-L01 — Cotización embebida rápida bajo tráfico pico
 
@@ -63,17 +63,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Maycol Avendaño |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Puede construirse y probarse con stubs de las fuentes y una carga sintética, sin esperar la implementación completa de las HUs consumidoras. | Cumple | El escenario se verifica sobre el journey de cotización simulado. |
+| Negociable | En una HA es válido proponer gateway, caché, paralelismo y rate limiting para responder al escenario. Los límites y la configuración pueden ajustarse mediante EXP-L01. | Cumple | La táctica queda justificada por el atributo de latencia, no impuesta a una HU. |
+| Valiosa | Mantiene el recorrido de cotización durante campañas pico, evitando abandono y protegiendo la conversión en el canal del socio. | Cumple | Responde directamente a EC-L01. |
+| Estimable | Alcance definido: presupuesto de dependencias, protección de tráfico, caché y validación de latencia bajo carga. | Cumple | 8 SP es consistente con una base transversal de rendimiento y con el experimento de perfilamiento. |
+| Pequeña | Aunque está en el límite alto, se restringe al camino crítico de cotización bajo carga; la continuidad ante caída de fuentes se atiende en HA-D01. | Cumple | No incluye reglas de rating ni flujos de emisión. |
+| Comprobable | p95 ≤ 400 ms, p99 ≤ 800 ms, 120 ms por dependencia y corte total de 700 ms son medidas objetivas. | Cumple | Prueba de carga con tráfico pico y dependencias con latencia controlada. |
 
 ## HA-D01 — Oferta continua ante caída de la fuente de datos externa
 
@@ -95,24 +95,22 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 - Cuando una fuente externa de datos no responde o supera los 700 ms, el circuit breaker debe aislarla y el recorrido de oferta debe continuar sin error visible para el cliente.
 - Cuando existe un perfil en caché del cliente con consentimiento vigente y antigüedad máxima de 30 días, la oferta debe generarse con ese perfil y quedar marcada como provisional.
-- Cuando no existe perfil en caché (cliente nuevo), la oferta debe generarse con el perfil actuarial base, marcada como provisional, informándole al cliente que el servicio de personalización no está disponible y que, si no la acepta, será recotizada al restablecerse el servicio.
-- Cuando el cliente acepta una oferta provisional, sus condiciones deben respetarse y la oferta no debe recotizarse.
-- Cuando la fuente se restablece, las ofertas provisionales vigentes y no aceptadas deben recotizarse con el perfil de riesgo real y el cliente debe ser notificado por correo y al reingresar al flujo.
+- Cuando no existe perfil en caché (cliente nuevo), la oferta debe generarse con el perfil actuarial base, marcada como provisional e informando al cliente que el servicio de personalización no está disponible.
 - Durante una caída simulada de la fuente, el 100 % de las solicitudes de oferta deben recibir respuesta, normal o degradada, sin perderse ninguna.
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Maycol Avendaño |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | El circuito de tolerancia puede validarse con adaptadores y fuentes simuladas; las HUs consumidoras reciben el resultado normal o degradado mediante un contrato estable. | Cumple | Prueba autónoma: fuente indisponible o superior a 700 ms, con perfil en caché y sin caché. |
+| Negociable | Circuit breaker, adaptadores, caché y perfil base son tácticas propias de una HA para responder a EC-D01; sus parámetros pueden evolucionar sin cambiar el resultado esperado. | Cumple | La respuesta de calidad se mantiene: la cotización continúa sin perder solicitudes. |
+| Valiosa | Evita perder cotizaciones cuando una fuente externa falla y mantiene disponible el recorrido de venta. | Cumple | Protege el 100 % de solicitudes durante la falla, con una respuesta marcada como provisional cuando aplica. |
+| Estimable | Los modos de operación, antigüedad máxima del perfil y condición de falla están delimitados. | Cumple | 8 SP cubre aislamiento, fallback y pruebas de falla, no reglas de recotización. |
+| Pequeña | Los criterios incluían respetar la oferta aceptada, recotizar ofertas no aceptadas y notificar al cliente: reglas funcionales ya cubiertas por HU-W1.2-03 y ajenas al mecanismo de disponibilidad. | Por ajustar | Ajuste aplicado: HA-D01 queda acotada a aislar la fuente, usar caché o perfil base y mantener la respuesta; la recotización y notificación permanecen en HU-W1.2-03. |
+| Comprobable | La falla se activa por caída o más de 700 ms; se valida perfil en caché de máximo 30 días, perfil base para cliente nuevo y 100 % de respuestas. | Cumple | Experimento con fallas inyectadas y conteo de solicitudes normal/degradada. |
 
 ## HU-W1.2-02 — Cálculo del perfil de riesgo individualizado
 
@@ -399,12 +397,12 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Usa la capacidad transversal de rating y perfilamiento, pero puede desarrollarse y verificarse con su contrato y datos de prueba, sin ejecutar el journey embebido completo. | Cumple | Prueba autónoma desde el portal del asesor con cliente nuevo, existente y fuentes simuladas. |
+| Negociable | Define resultados para el asesor —cotización, validación, recuperación y estados— sin fijar proveedor, base de datos ni mecanismo de caché. | Cumple | El uso del mismo motor protege la coherencia de precio sin imponer su implementación. |
+| Valiosa | Permite una venta asistida con precio personalizado y evita que el asesor recurra a una tarifa estándar. | Cumple | Aporta valor al canal comercial y mantiene paridad con el canal embebido. |
+| Estimable | Las entradas, excepciones, vigencia y estados degradados están descritos y cuentan con pantallas de referencia. | Cumple | 5 SP se acota a capturar o recuperar datos y generar una cotización asistida. |
+| Pequeña | No formaliza la compra, cobra ni emite la póliza; termina al dejar la cotización vigente disponible para el siguiente paso. | Cumple | La formalización se realiza en HU-W1.1-03. |
+| Comprobable | Cada criterio tiene un resultado observable: cotización generada, cliente recuperado, error por campo inválido, vigencia de 24 horas y mensajes de degradación o vencimiento. | Cumple | Mockups de datos, resultado, modo degradado y cotización vencida. |
 
 ## HU-W1.1-02 — Bandeja de solicitudes enrutadas a decisión humana
 
