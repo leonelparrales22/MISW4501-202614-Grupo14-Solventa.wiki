@@ -6,6 +6,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Campo | Detalle |
 |---|---|
 | ID | HU-W1.3-02 |
+| Orden de implementación (Sprint 1) | 7 de 13 |
 | Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.3 — Emisión de la póliza tras la aceptación de la oferta |
 | Estimación | 5 SP |
 | Tipo | Necesaria |
@@ -42,6 +43,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Campo | Detalle |
 |---|---|
 | ID | HA-D02 |
+| Orden de implementación (Sprint 1) | 8 de 13 |
 | Atributo de calidad | Disponibilidad |
 | Escenario de calidad | EC-D02 — Cobro de la prima con pasarela de pago caída |
 | HUs relacionadas | HU-W1.3-01, HU-W1.3-02, HU-W1.3-04 |
