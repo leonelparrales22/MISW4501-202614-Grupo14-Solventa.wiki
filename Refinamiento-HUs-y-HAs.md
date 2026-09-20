@@ -259,6 +259,45 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Pequeña |  |  |  |
 | Comprobable |  |  |  |
 
+## HA-D02 — Cobro de la prima sin pérdida ante caída de la pasarela de pago
+
+| Campo | Detalle |
+|---|---|
+| ID | HA-D02 |
+| Orden de implementación (Sprint 1) | 8 de 13 |
+| Atributo de calidad | Disponibilidad |
+| Escenario de calidad | EC-D02 — Cobro de la prima con pasarela de pago caída |
+| HUs relacionadas | HU-W1.3-01, HU-W1.3-02, HU-W1.3-04 |
+| Habilitador técnico | Adaptador de pasarela de pago + cola de reintentos idempotentes |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups |[- Pago pendiente por falta de respuesta de la pasarela](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): Comunicación al cliente, aceptación conservada y ventana de reintentos. <br> [- Monitoreo de emisiones](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=31-2707): Visibilidad operativa de emisiones y excepciones. <br> [- Detalle de excepción](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=31-3141): Gestión y reanudación controlada de un paso fallido.|
+
+**Descripción.** Como cliente que aceptó su oferta, cuando el sistema solicita el cobro de mi prima, dado que el core opera normalmente pero la pasarela de pago no responde, quiero que mi aceptación se conserve y el cobro se reintente de forma controlada hasta completarse o pasar a gestión manual, para obtener mi cobertura sin repetir el trámite ni pagar dos veces. Esto debe ocurrir para el 100 % de las aceptaciones, con exactamente un cobro por aceptación.
+
+**Criterios de aceptación.**
+
+- Cuando el cliente acepta la oferta, la aceptación debe quedar registrada y persistida antes de solicitar el cobro a la pasarela.
+- Cuando la pasarela no responde, el cobro debe reintentarse con esperas crecientes y clave de idempotencia durante una ventana de 24 horas; el cliente debe ver el estado Pago pendiente con la confirmación de que su aceptación está guardada.
+- Cuando la ventana de reintentos vence sin un cobro exitoso, la emisión debe quedar como excepción visible en el monitoreo de emisiones y debe poder reanudarse desde la aceptación registrada.
+- La cobertura debe activarse únicamente cuando el pago está confirmado.
+- El 100 % de las aceptaciones registradas durante la falla deben culminar en exactamente un cobro exitoso al restablecerse la pasarela: ninguna perdida y ninguna duplicada; este resultado debe validarse en un experimento con fallas inyectadas sobre el mock de la pasarela.
+- El mismo mecanismo de reintentos e idempotencia debe aplicar al pago de indemnizaciones de siniestros.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
 ## HU-W1.3-03 — Documento contractual y notificación de emisión
 
 | Campo | Detalle |
@@ -330,46 +369,8 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Pequeña |  |  |  |
 | Comprobable |  |  |  |
 
-# Historias de arquitectura
 
-## HA-D02 — Cobro de la prima sin pérdida ante caída de la pasarela de pago
 
-| Campo | Detalle |
-|---|---|
-| ID | HA-D02 |
-| Orden de implementación (Sprint 1) | 8 de 13 |
-| Atributo de calidad | Disponibilidad |
-| Escenario de calidad | EC-D02 — Cobro de la prima con pasarela de pago caída |
-| HUs relacionadas | HU-W1.3-01, HU-W1.3-02, HU-W1.3-04 |
-| Habilitador técnico | Adaptador de pasarela de pago + cola de reintentos idempotentes |
-| Estimación | 5 SP |
-| Prioridad (MoSCoW) | Must |
-| Mockups |[- Pago pendiente por falta de respuesta de la pasarela](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): Comunicación al cliente, aceptación conservada y ventana de reintentos. <br> [- Monitoreo de emisiones](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=31-2707): Visibilidad operativa de emisiones y excepciones. <br> [- Detalle de excepción](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=31-3141): Gestión y reanudación controlada de un paso fallido.|
-
-**Descripción.** Como cliente que aceptó su oferta, cuando el sistema solicita el cobro de mi prima, dado que el core opera normalmente pero la pasarela de pago no responde, quiero que mi aceptación se conserve y el cobro se reintente de forma controlada hasta completarse o pasar a gestión manual, para obtener mi cobertura sin repetir el trámite ni pagar dos veces. Esto debe ocurrir para el 100 % de las aceptaciones, con exactamente un cobro por aceptación.
-
-**Criterios de aceptación.**
-
-- Cuando el cliente acepta la oferta, la aceptación debe quedar registrada y persistida antes de solicitar el cobro a la pasarela.
-- Cuando la pasarela no responde, el cobro debe reintentarse con esperas crecientes y clave de idempotencia durante una ventana de 24 horas; el cliente debe ver el estado Pago pendiente con la confirmación de que su aceptación está guardada.
-- Cuando la ventana de reintentos vence sin un cobro exitoso, la emisión debe quedar como excepción visible en el monitoreo de emisiones y debe poder reanudarse desde la aceptación registrada.
-- La cobertura debe activarse únicamente cuando el pago está confirmado.
-- El 100 % de las aceptaciones registradas durante la falla deben culminar en exactamente un cobro exitoso al restablecerse la pasarela: ninguna perdida y ninguna duplicada; este resultado debe validarse en un experimento con fallas inyectadas sobre el mock de la pasarela.
-- El mismo mecanismo de reintentos e idempotencia debe aplicar al pago de indemnizaciones de siniestros.
-
-### Revisión por pares — INVEST y rúbrica del curso
-
-| Responsable de la revisión | Nombre: Nicolás Jaramillo |
-|---|---|
-
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
 
 
 ## HA-S01 — Autenticación y autorización por roles
