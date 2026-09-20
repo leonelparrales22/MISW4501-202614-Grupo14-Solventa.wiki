@@ -10,9 +10,9 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Épica / feature | Épica 1 Web — F1.2 — Generación de oferta personalizada de vida hipotecario |
 | Estimación | 3 SP |
 | Prioridad (MoSCoW) | Must |
-| Mockups | [- Consentimiento dentro del flujo del crédito](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=9-169): Pantalla del Consentimineto a firmar, previó a la consulta de las fuentes externas (Open Finance, Open Data, KYC), se informa de la vigencia de la información obtenida, finalidad, responsable del tratamiento, casilla de autorización y aviso de registro. |
+| Mockups | [- Consentimiento dentro del flujo del crédito](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=9-169): Pantalla del Consentimiento a firmar, previó a la consulta de las fuentes externas (Open Finance, Open Data, KYC), se informa de la vigencia de la información obtenida, finalidad, responsable del tratamiento, casilla de autorización y aviso de registro. |
 
-**Descripción.** Como cliente que solic un crédito de vivienda con un banco aliado, quiero autorizar de forma explícita e informada la consulta de mis datos de Open Finance y Open Data, para que Solventa calcule mi oferta con mi información financiera real. El consentimiento es el primer paso del recorrido de cotización embebida y la condición legal (Ley 1581 de 2012, RN-02) para ejecutar el perfilamiento.
+**Descripción.** Como cliente que solicita un crédito de vivienda con un banco aliado, quiero autorizar de forma explícita e informada la consulta de mis datos de Open Finance y Open Data, para que Solventa calcule mi oferta con mi información financiera real. El consentimiento es el primer paso del recorrido de cotización embebida y la condición legal (Ley 1581 de 2012, RN-02) para ejecutar el perfilamiento.
 
 **Criterios de aceptación.**
 
@@ -48,7 +48,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Habilitador técnico | API Gateway con rate limiting y caché + consulta concurrente de las fuentes externas con presupuesto por dependencia |
 | Estimación | 8 SP |
 | Prioridad (MoSCoW) | Must |
-| Mockups | [- Cálculo del perfil de riesgo](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-231): Construcción del perfil mientras las fuentes se consultan en paralelo; cada fuente con su tiempo de respuesta y estado, y el aviso de qué ocurre si una fuente supera su limite de tiempo. <br> [- Oferta personalizada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-434): Pantalla de oferta presentada al usuario según su perfil generado. |
+| Mockups | [- Cálculo del perfil de riesgo](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-231): Construcción del perfil mientras las fuentes se consultan en paralelo; cada fuente con su tiempo de respuesta y estado, y el aviso de qué ocurre si una fuente supera su límite de tiempo. <br> [- Oferta personalizada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-434): Pantalla de oferta presentada al usuario según su perfil generado. |
 
 **Descripción.** Como cliente que origina un crédito de vivienda con el banco aliado, cuando solicito la cotización de mi seguro dentro del flujo del crédito, dado que el sistema opera con el tráfico de una campaña pico, quiero recibir mi oferta personalizada de inmediato, para continuar el trámite sin abandonar la compra. Esto debe ocurrir con un p95 menor o igual a 400 ms y un p99 menor o igual a 800 ms.
 
