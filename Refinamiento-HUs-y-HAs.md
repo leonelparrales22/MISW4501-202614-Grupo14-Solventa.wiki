@@ -212,8 +212,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Los usuarios internos (asesor comercial, analista de operaciones) y los usuarios del portal del socio deben aprovisionarse por administración con su grupo asignado; ningún usuario puede autoasignarse ni cambiar su propio rol.
 - Cuando la sesión expira o el usuario cierra sesión, el acceso debe requerir una nueva autenticación (en móvil, expiración a los 5 minutos de inactividad según HU-M1.1-02; en el portal, cierre de sesión disponible desde toda pantalla).
 - Los socios embebidos (integración máquina a máquina) deben seguir autenticando con credenciales de API y usage plans del gateway (HU-W3.1-01), sin pasar por el proveedor de identidad: la autenticación humana y la de máquina permanecen como mecanismos separados.
-- La capacidad debe resolverse con el servicio administrado configurado por infraestructura como código, sin construir un componente propio de identidad, y operar dentro de la capa gratuita del servicio (≤ 10.000 usuarios activos por mes).
-- La validación debe incluir una matriz de pruebas rol × módulo (cada rol accede solo a sus rutas; una petición sin token o con rol ajeno recibe rechazo) y la verificación con k6 de que el camino crítico de cotización embebida conserva su p95 ≤ 400 ms con el authorizer activo.
+
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
