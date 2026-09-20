@@ -333,46 +333,6 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Pequeña |  |  |  |
 | Comprobable |  |  |  |
 
-## HU-W1.1-01 — Generación de cotización asistida por asesor
-
-| Campo | Detalle |
-|---|---|
-| ID | HU-W1.1-01 |
-| Orden de implementación (Sprint 1) | 11 de 14 |
-| Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.1 — Cotización y venta asistida por asesor |
-| Estimación | 5 SP |
-| Prioridad (MoSCoW) | Must |
-| Mockups | [- Datos del cliente](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=26-1509): Registro o recuperación de los datos del cliente antes de cotizar. <br> [- Cotización asistida · Resultado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=26-2176): Prima, coberturas y vigencia calculadas con el motor de rating. <br> [- Resultado en modo degradado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=27-1916): Cotización generada con el último perfil en caché cuando las fuentes externas no responden. <br> [- Cotización vencida](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=29-2213): Vigencia expirada; no se puede formalizar y se ofrece generar una nueva. |
-
-**Descripción.** Como asesor de Solventa, quiero registrar los datos de un cliente y generar su cotización con el mismo motor de rating y perfilamiento de los canales embebidos, para ofrecerle en una venta asistida un precio tan personalizado como el de cualquier otro canal, sin recurrir a una tarifa estándar por edad y monto.
-
-**Criterios de aceptación.**
-
-- Cuando el asesor registra los datos mínimos requeridos del cliente y solicita la cotización, el sistema debe calcular la prima y las coberturas con el motor de rating y perfilamiento —el mismo que usan los canales embebidos— y mostrárselas al asesor dentro del portal.
-- Cuando el cliente ya existe en el sistema, el asesor debe poder recuperarlo (por ejemplo, por su documento de identidad) sin volver a digitar sus datos.
-- Cuando falta un dato obligatorio o un dato tiene un formato inválido, el sistema debe señalar el campo con el error específico y no debe generar la cotización.
-- Cuando la cotización se genera, debe quedar persistida con su identificador y su vigencia de 24 horas, de modo que pueda consultarse después para formalizar la compra (HU-W1.1-03).
-- Cuando las fuentes externas del motor no están disponibles, la cotización debe generarse en modo degradado con el último perfil disponible en caché —o el perfil actuarial base si el cliente no tiene perfil previo— y el sistema debe informárselo al asesor en la propia pantalla de resultado.
-- Cuando la vigencia de la cotización expira, el asesor no debe poder formalizarla: el sistema debe informar el motivo y ofrecer generar una nueva.
-
-### Revisión por pares — INVEST y rúbrica del curso
-
-| Responsable de la revisión | Nombre: Cristhian Contreras |
-|---|---|
-
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
-
-
-
-
-
 ## HA-S01 — Autenticación y autorización por roles
 
 | Campo | Detalle |
@@ -402,6 +362,43 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 ### Revisión por pares — INVEST y rúbrica del curso
 
 | Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+
+## HU-W1.1-01 — Generación de cotización asistida por asesor
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W1.1-01 |
+| Orden de implementación (Sprint 1) | 11 de 14 |
+| Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.1 — Cotización y venta asistida por asesor |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Datos del cliente](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=26-1509): Registro o recuperación de los datos del cliente antes de cotizar. <br> [- Cotización asistida · Resultado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=26-2176): Prima, coberturas y vigencia calculadas con el motor de rating. <br> [- Resultado en modo degradado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=27-1916): Cotización generada con el último perfil en caché cuando las fuentes externas no responden. <br> [- Cotización vencida](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=29-2213): Vigencia expirada; no se puede formalizar y se ofrece generar una nueva. |
+
+**Descripción.** Como asesor de Solventa, quiero registrar los datos de un cliente y generar su cotización con el mismo motor de rating y perfilamiento de los canales embebidos, para ofrecerle en una venta asistida un precio tan personalizado como el de cualquier otro canal, sin recurrir a una tarifa estándar por edad y monto.
+
+**Criterios de aceptación.**
+
+- Cuando el asesor registra los datos mínimos requeridos del cliente y solicita la cotización, el sistema debe calcular la prima y las coberturas con el motor de rating y perfilamiento —el mismo que usan los canales embebidos— y mostrárselas al asesor dentro del portal.
+- Cuando el cliente ya existe en el sistema, el asesor debe poder recuperarlo (por ejemplo, por su documento de identidad) sin volver a digitar sus datos.
+- Cuando falta un dato obligatorio o un dato tiene un formato inválido, el sistema debe señalar el campo con el error específico y no debe generar la cotización.
+- Cuando la cotización se genera, debe quedar persistida con su identificador y su vigencia de 24 horas, de modo que pueda consultarse después para formalizar la compra (HU-W1.1-03).
+- Cuando las fuentes externas del motor no están disponibles, la cotización debe generarse en modo degradado con el último perfil disponible en caché —o el perfil actuarial base si el cliente no tiene perfil previo— y el sistema debe informárselo al asesor en la propia pantalla de resultado.
+- Cuando la vigencia de la cotización expira, el asesor no debe poder formalizarla: el sistema debe informar el motivo y ofrecer generar una nueva.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: Cristhian Contreras |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
