@@ -250,11 +250,11 @@ El modelo se organiza mediante el estilo de N-Niveles: N4 Clientes, N3 Gateway, 
 
 ### Descripción
 
-El modelo de despliegue muestra dónde se ejecutan los componentes de Solventa en AWS: clientes, Amazon API Gateway, servicios de negocio en ECS Fargate, bases de datos y middleware Multi-AZ, dentro de una región con dos zonas de disponibilidad.
+El modelo de despliegue muestra dónde se ejecutan los componentes de Solventa en AWS: clientes, Amazon API Gateway, el proveedor de identidad (Amazon Cognito), servicios de negocio en ECS Fargate, bases de datos y middleware Multi-AZ, dentro de una región con dos zonas de disponibilidad.
 
 ### Diagrama
 
-<img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/f960c2b0-3498-4c16-bc35-29c077b1f2e9" />
+<img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/e2e64636-2651-4a95-a36c-9f5a3c2bf33c" />
 
 ### Convenciones utilizadas
 
@@ -262,7 +262,7 @@ El modelo de despliegue muestra dónde se ejecutan los componentes de Solventa e
 |---|---|---|
 | `«device»` | Dispositivo de ejecución | Representa los dispositivos desde los que acceden los clientes o socios. |
 | `«executionEnvironment»` | Entorno de ejecución | Representa ECS Fargate y los componentes que ejecutan los servicios. |
-| `«managed service»` | Servicio administrado de infraestructura | Representa API Gateway, RDS, ElastiCache, S3, Secrets Manager y servicios de observabilidad. |
+| `«managed service»` | Servicio administrado de infraestructura | Representa API Gateway, Cognito, RDS, ElastiCache, S3, Secrets Manager y servicios de observabilidad. |
 | `«artifact»` | Artefacto desplegado | Representa servicios, clientes y aplicaciones desplegadas. |
 | Línea de comunicación etiquetada | Ruta de comunicación | Indica la conexión entre nodos y el protocolo utilizado. |
 | Dos zonas de disponibilidad | Distribución Multi-AZ | Representa redundancia y continuidad ante la caída de una zona. |
@@ -280,6 +280,7 @@ En el diagrama, la asignación se lee por **contención**: un «artifact» dibuj
 | Cliente móvil (Kotlin + Compose) | «executionEnvironment» Android Runtime, en el «device» Teléfono Android | Una instancia por dispositivo |
 | Integración embebida (API pública) | «device» Canal del socio B2B | Operada por cada socio en su propia infraestructura |
 | API Gateway (HA-01) | «managed service» Amazon API Gateway, tipo REST | Regional, administrado por AWS; API keys y usage plans por socio; timeout de integración de 5 s en las rutas de cotización (ADR-02) |
+| Proveedor de identidad (HA-S01) | «managed service» Amazon Cognito User Pool | Regional, administrado por AWS; un user pool con grupos por rol (asegurado, asesor comercial, analista de operaciones, socio); authorizer nativo de Cognito en las rutas humanas del API Gateway, de modo que la validación del JWT ocurre en el propio gateway sin salto de red por petición; tier Essentials dentro de la capa gratuita (≤ 10 000 usuarios activos al mes). Los socios embebidos no pasan por el proveedor de identidad: autentican con API keys y usage plans del gateway |
 | Monitor of Health | Health checks del «managed service» Application Load Balancer interno, en subredes privadas de ambas AZ, alcanzable solo desde el VPC Link V2 | El componente de la vista funcional se materializa en la infraestructura del balanceador con los parámetros fijados por EXP-D03 (ADR-02): health check superficial sobre `GET /health`, intervalo 5 s, timeout 3 s, umbral unhealthy 2, umbral healthy 2, deregistration delay 30 s, idle timeout 10 s. Ventana de error medida: 17 a 19 s ante la falla de una tarea |
 | Servicio de originación (Go) | «executionEnvironment» clúster ECS Fargate, subredes privadas de la VPC | 3 tareas repartidas entre las dos zonas de disponibilidad, por ser el camino crítico de cotización (ADR-02); autoescalado por CPU del servicio, target tracking al 60 % con reacción ≤ 60 s |
 | Servicio de siniestros (Go) | «executionEnvironment» clúster ECS Fargate | 2 tareas, una por zona de disponibilidad; autoescalado por CPU del servicio, target tracking al 60 % con reacción ≤ 60 s (ADR-02) |
@@ -302,6 +303,8 @@ En el diagrama, la asignación se lee por **contención**: un «artifact» dibuj
 | Conector (vista funcional) | Ruta en el despliegue (protocolo) | Extremos | Naturaleza |
 |---|---|---|---|
 | Acceso de clientes y socios | HTTPS/TLS | Navegador, Android y canal del socio → Amazon API Gateway | Síncrona, petición-respuesta |
+| Emisión y refresco de tokens | HTTPS/TLS (OIDC) | Navegador y Android → Amazon Cognito User Pool | Síncrona; fuera del camino de las peticiones de negocio (solo al iniciar sesión o refrescar el token) |
+| Validación de identidad y rol | Authorizer nativo de Cognito en la API REST (verificación de firma y vigencia del JWT contra las claves públicas del pool) | API Gateway → User Pool (claves JWKS, cacheadas por el gateway) | En el gateway, sin salto de red por petición; las claims (usuario y rol) viajan a los servicios dentro de la petición enrutada |
 | Enrutamiento interno de la API | VPC Link V2 de la API REST hacia el ALB interno y de ahí HTTP a las tareas | API Gateway → ALB → servicios en Fargate | Síncrona; el security group del ALB admite únicamente las interfaces del VPC Link |
 | Invocación de adaptadores | HTTP interno, timeout de 700 ms | Servicio de originación → adaptadores | Síncrona, protegida por circuit breaker |
 | Integración con el ecosistema externo | HTTPS (en staging, a través de Toxiproxy) | Adaptadores → stubs de Open Finance, KYC y pasarela | Síncrona, con degradación elegante |
