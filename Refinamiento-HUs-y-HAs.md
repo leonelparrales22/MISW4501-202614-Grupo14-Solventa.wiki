@@ -421,23 +421,23 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 - Cuando la suscripción automática enruta una solicitud a decisión humana, la solicitud debe aparecer en la bandeja con los datos del solicitante, la oferta implicada, el motivo del enrutamiento, la fecha de llegada y el estado pendiente.
 - Cuando el asesor abre un caso pendiente, debe poder registrar una de tres decisiones: aceptar, ajustar o rechazar el riesgo. Al ajustar o rechazar, las observaciones deben ser obligatorias.
-- Cuando el asesor registra una decisión, el flujo de origen debe continuar automáticamente según lo decidido; por ejemplo, la aceptación del riesgo permite continuar con la emisión. El caso debe salir de la lista de pendientes y quedar en estado decidido.
+- Cuando el asesor registra una decisión, el flujo de origen debe continuar automáticamente según el tipo: la aceptación permite continuar con la emisión (HU-W1.3-01); el ajuste genera una nueva oferta con las condiciones definidas por el asesor, que el cliente debe aceptar por el mismo flujo de aceptación de la oferta; el rechazo notifica al cliente que el riesgo no fue aceptado y cierra el caso. En los tres casos, el caso debe salir de la lista de pendientes y quedar en estado decidido.
 - Cada decisión debe quedar registrada con el asesor que la tomó, la fecha y hora, el tipo de decisión y las observaciones o motivo, de modo que pueda auditarse posteriormente.
 - La bandeja debe poder filtrarse por estado (pendiente o decidido) y ordenar las solicitudes por fecha de llegada.
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Consume los casos que enruta la suscripción automática (HU-W1.3-01), pero puede desarrollarse y probarse con casos de enrutamiento simulados, sin ejecutar el flujo de suscripción completo. | Cumple | Prueba autónoma: bandeja poblada con fixtures de casos enrutados. |
+| Negociable | Describe el resultado (bandeja, tres tipos de decisión, auditoría, filtro y orden) sin fijar tecnología ni diseño de pantalla. | Cumple | Los mockups ilustran el estado del cliente, no la implementación de la bandeja. |
+| Valiosa | Destraba las ventas que el motor automático no resuelve por sí solo, protegiendo la conversión (ON-01) en los casos enrutados a decisión humana. | Cumple |  |
+| Estimable | El criterio original solo definía el resultado de "aceptar", dejando sin especificar qué ocurre con "ajustar" y "rechazar", lo que impedía estimar esas dos rutas con la misma certeza. | Por ajustar | Ajuste aplicado: el criterio 3 ahora define el resultado de las tres decisiones. |
+| Pequeña | Con el ajuste, la historia no crece: el ajuste reutiliza el flujo de aceptación de la oferta y el rechazo solo notifica y cierra el caso, sin construir un motor de recotización nuevo. | Cumple | El ajuste reutiliza HU-W1.3-01 en vez de abrir un flujo propio. |
+| Comprobable | Antes del ajuste, la ruta de "ajustar"/"rechazar" no tenía un resultado verificable. Además, el mockup dedicado de la bandeja (con filtros y acciones) sigue pendiente en el prototipo, según lo señala la propia fila de Mockups. | Por ajustar | Ajuste aplicado al criterio 3. Pendiente de diseño: frame de la bandeja del asesor con filtros y acciones de decisión. |
 
 ## HU-M1.1-01 — Registrarse en Solventa con verificación de identidad biométrica (KYC)
 
@@ -459,20 +459,21 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cuando la verificación falla porque el documento no es legible, la identidad no puede verificarse o la persona figura en listas restrictivas, el sistema debe informar que no fue posible completar el registro sin revelar el motivo técnico exacto y debe ofrecer un canal de soporte.
 - Cuando la calidad de la imagen es insuficiente por condiciones de iluminación baja u otra causa observable, la aplicación debe indicarlo durante la captura e instruir al usuario para mejorar las condiciones antes de continuar.
 - Mientras la verificación no sea exitosa, la cuenta no debe quedar activa ni permitir el acceso a los servicios autenticados de la aplicación.
+- Mientras la verificación KYC está en proceso, la aplicación debe mostrar un estado de "Verificando identidad" sin bloquear al usuario indefinidamente; si supera 30 segundos sin resultado, debe informarle que recibirá el resultado por notificación en lugar de mantenerlo en espera.
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Es el primer paso del onboarding móvil; no depende de otra HU del sprint y puede probarse de forma aislada con un proveedor KYC simulado. | Cumple | Prueba autónoma con respuestas simuladas de éxito, fallo y calidad insuficiente. |
+| Negociable | Define el resultado esperado por caso (éxito, fallo sin revelar el motivo técnico, calidad insuficiente) sin fijar el proveedor de verificación ni el algoritmo de extracción de datos. | Cumple | El proveedor KYC queda como decisión de implementación. |
+| Valiosa | Permite el onboarding remoto sin acudir a una oficina y es prerrequisito de HA-S01 (aprovisionamiento del usuario en el user pool) y del resto de servicios autenticados de la app. | Cumple | HA-S01 referencia explícitamente HU-M1.1-01 como su disparador de aprovisionamiento. |
+| Estimable | Con los estados de éxito, fallo (documento ilegible, identidad no verificable, lista restrictiva) y calidad de imagen ya definidos, el equipo puede estimar captura, extracción y verificación. | Cumple | 8 SP es comparable a HU-W1.2-02, de complejidad de integración similar. |
+| Pequeña | No cubre configuración de biometría de acceso ni inicio de sesión posterior; termina al activar la cuenta, dejando el inicio de sesión biométrico para HU-M1.1-02. | Cumple |  |
+| Comprobable | La verificación KYC contra un proveedor externo no es instantánea, y la versión original no definía qué ve el usuario mientras espera el resultado, dejando ese tramo sin criterio verificable. Además, sigue pendiente el mockup dedicado del onboarding, como ya lo señala la propia fila de Mockups. | Por ajustar | Ajuste aplicado: nuevo criterio de estado "Verificando identidad" con tope de 30 segundos. Pendiente de diseño: frames de captura, confirmación y resultado de la verificación. |
 
 ## HU-M1.1-02 — Autenticarse en la aplicación móvil usando la biometría del dispositivo
 
@@ -490,21 +491,21 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 **Criterios de aceptación.**
 
 - Cuando el usuario abre la aplicación y tiene habilitada para Solventa la biometría configurada en su dispositivo, la pantalla de inicio debe mostrar automáticamente el prompt de autenticación biométrica del sistema operativo.
-- Cuando la autenticación biométrica es exitosa, el usuario debe quedar autenticado y ver la pantalla de inicio de la aplicación.
+- Cuando la autenticación biométrica es exitosa, la aplicación debe desbloquear localmente la sesión guardada —sin una nueva solicitud de autenticación completa contra el proveedor de identidad, según el mecanismo definido en HA-S01— y el usuario debe ver la pantalla de inicio.
 - Cuando la autenticación biométrica falla, el sistema debe permitir hasta tres intentos antes de presentar la opción de autenticarse con usuario y contraseña.
 - Cuando el dispositivo no tiene biometría configurada o el usuario no la ha habilitado para Solventa, la aplicación debe presentar directamente el formulario de usuario y contraseña.
 - Cuando transcurren cinco minutos de inactividad de la sesión, la aplicación debe solicitar una nueva autenticación antes de permitir el acceso a sus servicios.
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Requiere una cuenta ya registrada (HU-M1.1-01) y biometría habilitada, pero el inicio de sesión en sí se prueba con una cuenta fixture y respuestas simuladas del prompt biométrico del sistema operativo. | Cumple | Prueba autónoma con `BiometricPrompt`/CameraX simulados. |
+| Negociable | Define el comportamiento por caso (biometría habilitada, fallida, no configurada, sesión expirada) sin fijar el API biométrico del dispositivo. | Cumple |  |
+| Valiosa | Acceso rápido y seguro sin reingresar la contraseña en cada sesión; es el mecanismo de "desbloqueo local" que referencia HA-S01. | Cumple |  |
+| Estimable | Alcance acotado a un flujo de login con estados conocidos; 3 SP es coherente frente al ancla (HU-W1.5-01 = 2 SP) dada la integración con el API biométrico nativo. | Cumple |  |
+| Pequeña | No cubre registro, KYC (HU-M1.1-01) ni la administración de qué dispositivos quedan vinculados; se limita al inicio de sesión. | Cumple |  |
+| Comprobable | La versión original no distinguía si el éxito biométrico dispara una reautenticación completa contra el proveedor de identidad o solo desbloquea localmente los tokens ya emitidos, lo cual cambia qué debía observarse en la prueba (tráfico de red o no) y era inconsistente con la descripción de HA-S01. | Por ajustar | Ajuste aplicado: el criterio de éxito ahora especifica el desbloqueo local de la sesión guardada, alineado con HA-S01. |
