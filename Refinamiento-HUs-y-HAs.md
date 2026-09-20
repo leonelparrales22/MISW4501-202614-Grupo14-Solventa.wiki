@@ -9,6 +9,8 @@
 | Estimación | 5 SP |
 | Prioridad | Must |
 | Tipo | Necesaria |
+| Mockups | [- Pago de la primera prima](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=14-337): Ingreso y confirmación del medio de pago dentro del flujo embebidon <br> [- Pago pendiente por falta de respuesta de la pasarela](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): Aceptación persistida, estado de pago pendiente y reintento automático. <br> [- Pago rechazado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-783): Alternativa de pago y conservación de la aceptación. <br> [- Póliza emitida y cobertura activa](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=14-556): Confirmación posterior al pago exitoso. |
+
 
 **Descripción.** Como cliente, quiero pagar la prima en el mismo flujo a través de la pasarela de pago, para que mi cobertura quede activa inmediatamente después del pago.
 
@@ -18,13 +20,6 @@
 - Cuando el pago se confirma, la cobertura debe activarse y el nuevo estado contractual debe reflejarse tanto para el equipo interno como en los canales de autoservicio del cliente.
 - Cuando el pago es rechazado, la emisión debe quedar en estado de excepción visible para operaciones, sin perder la aceptación del cliente.
 - Cuando la pasarela de pago no responde, el cobro debe reintentarse de forma controlada y la emisión debe quedar diferida como excepción, sin afectar el resto de la plataforma.
-
-**Mockups relacionados en Figma.**
-
-- [Pago de la primera prima](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=14-337): Ingreso y confirmación del medio de pago dentro del flujo embebido.
-- [Pago pendiente por falta de respuesta de la pasarela](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): Aceptación persistida, estado de pago pendiente y reintento automático.
-- [Pago rechazado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-783): Alternativa de pago y conservación de la aceptación.
-- [Póliza emitida y cobertura activa](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=14-556): Confirmación posterior al pago exitoso.
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
