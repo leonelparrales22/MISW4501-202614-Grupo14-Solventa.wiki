@@ -186,3 +186,45 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Estimable |  |  |  |
 | Pequeña |  |  |  |
 | Comprobable |  |  |  |
+
+
+## HA-S01 — Autenticación y autorización por roles
+
+| Campo | Detalle |
+|---|---|
+| ID | HA-S01 |
+| Orden de implementación (Sprint 1) | 10 de 14 |
+| Atributo de calidad | Seguridad |
+| Escenario de calidad | EC-S03 — Acceso autenticado y autorizado por rol a los canales web y móvil |
+| HUs relacionadas | HU-W1.1-01, HU-W1.1-02, HU-M1.1-01, HU-M1.1-02, HU-W1.4-01, HU-W4.2-02 y, en general, toda historia con un usuario autenticado del portal o de la app |
+| Habilitador técnico | Proveedor de identidad administrado (Amazon Cognito User Pool, tier Essentials) + authorizer JWT en el API Gateway + verificación de claims (rol y titularidad) en los servicios |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Inicio de sesión del portal](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=17-174): Autenticación con correo y contraseña para los cuatro roles humanos del portal. <br> [- Inicio de sesión con biometría](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=13-250): Desbloqueo local de la sesión móvil con la biometría del dispositivo. <br> [- Inicio de sesión con contraseña (móvil)](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=23-489): Alternativa cuando la biometría no está disponible. <br> [- Sesión expirada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=23-631): Cierre automático por inactividad y nueva autenticación. <br> [- Inicio del asegurado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=69-5915): La autorización se evidencia en la navegación por rol — cada rol (asegurado, asesor, operaciones, socio) accede únicamente a sus módulos, con inicios y menús propios y cierre de sesión en todos. |
+
+**Descripción.** Como usuario humano de Solventa (asegurado, asesor comercial, analista de operaciones o socio comercial en el portal), cuando accedo por el portal web o la aplicación móvil, dado que la plataforma expone capacidades distintas por rol, quiero autenticarme y que el sistema reconozca mi identidad y mi rol en cada petición, para acceder únicamente a las capacidades que me corresponden y que ninguna operación de negocio quede expuesta sin identidad verificada. Esto debe cumplirse en el 100 % de las peticiones de los canales humanos, sin añadir saltos de red al camino crítico de cotización.
+
+**Criterios de aceptación.**
+
+- Cuando un usuario accede a cualquier ruta humana del portal o de la app, el API Gateway debe validar el token JWT con el authorizer del proveedor de identidad (firma y vigencia) dentro del propio gateway, sin salto de red adicional por petición; toda petición sin token válido debe rechazarse antes de llegar a los servicios de negocio.
+- Cuando el token es válido, las claims (identificador del usuario y grupo/rol) deben llegar a los servicios, y cada servicio debe autorizar por rol y por titularidad: solo el titular autenticado de la póliza puede operar sobre ella (HU-W1.4-01) y solo el rol de cumplimiento puede revocar consentimientos (HU-W4.2-02).
+- Cuando un asegurado completa el registro con verificación KYC en la app (HU-M1.1-01), su usuario debe quedar creado en el user pool con el grupo de asegurado; la biometría del dispositivo actúa como desbloqueo local de los tokens guardados, sin exponer credenciales (HU-M1.1-02).
+- Los usuarios internos (asesor comercial, analista de operaciones) y los usuarios del portal del socio deben aprovisionarse por administración con su grupo asignado; ningún usuario puede autoasignarse ni cambiar su propio rol.
+- Cuando la sesión expira o el usuario cierra sesión, el acceso debe requerir una nueva autenticación (en móvil, expiración a los 5 minutos de inactividad según HU-M1.1-02; en el portal, cierre de sesión disponible desde toda pantalla).
+- Los socios embebidos (integración máquina a máquina) deben seguir autenticando con credenciales de API y usage plans del gateway (HU-W3.1-01), sin pasar por el proveedor de identidad: la autenticación humana y la de máquina permanecen como mecanismos separados.
+- La capacidad debe resolverse con el servicio administrado configurado por infraestructura como código, sin construir un componente propio de identidad, y operar dentro de la capa gratuita del servicio (≤ 10.000 usuarios activos por mes).
+- La validación debe incluir una matriz de pruebas rol × módulo (cada rol accede solo a sus rutas; una petición sin token o con rol ajeno recibe rechazo) y la verificación con k6 de que el camino crítico de cotización embebida conserva su p95 ≤ 400 ms con el authorizer activo.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
