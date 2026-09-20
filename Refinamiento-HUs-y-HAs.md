@@ -1,4 +1,5 @@
 # Historias de usuario
+Las historias se presentan con su **orden de implementación dentro del Sprint 1** (posición X de 13), tomado del orden global de la [priorización](Priorización-Historias-de-usuario) y de la conformación de sprints. Ese campo — no la posición en esta página — indica qué se construye antes de qué: las historias de arquitectura se intercalan entre las funcionales (por ejemplo, HA-D02 va en la posición 7, entre la aceptación y el cobro que habilita).
 
 ## HU-W1.3-02 — Cobro de la prima y activación de la cobertura
 
