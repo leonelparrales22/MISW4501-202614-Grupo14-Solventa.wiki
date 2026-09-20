@@ -405,3 +405,108 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Estimable |  |  |  |
 | Pequeña |  |  |  |
 | Comprobable |  |  |  |
+
+## HU-W1.1-02 — Bandeja de solicitudes enrutadas a decisión humana
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W1.1-02 |
+| Orden de implementación (Sprint 1) | 12 de 14 |
+| Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.1 — Cotización y venta asistida por asesor |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Solicitud en revisión](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=15-691): Estado visible para el cliente cuando la suscripción automática remite su solicitud a una decisión humana. El prototipo aún requiere un frame específico de la bandeja del asesor con filtros y las acciones de decisión. |
+
+**Descripción.** Como asesor de Solventa, quiero consultar en una bandeja las solicitudes que la suscripción automática enruta a decisión humana y registrar mi decisión —aceptar, ajustar o rechazar el riesgo—, para destrabar las ventas que el motor no resuelve por sí solo.
+
+**Criterios de aceptación.**
+
+- Cuando la suscripción automática enruta una solicitud a decisión humana, la solicitud debe aparecer en la bandeja con los datos del solicitante, la oferta implicada, el motivo del enrutamiento, la fecha de llegada y el estado pendiente.
+- Cuando el asesor abre un caso pendiente, debe poder registrar una de tres decisiones: aceptar, ajustar o rechazar el riesgo. Al ajustar o rechazar, las observaciones deben ser obligatorias.
+- Cuando el asesor registra una decisión, el flujo de origen debe continuar automáticamente según lo decidido; por ejemplo, la aceptación del riesgo permite continuar con la emisión. El caso debe salir de la lista de pendientes y quedar en estado decidido.
+- Cada decisión debe quedar registrada con el asesor que la tomó, la fecha y hora, el tipo de decisión y las observaciones o motivo, de modo que pueda auditarse posteriormente.
+- La bandeja debe poder filtrarse por estado (pendiente o decidido) y ordenar las solicitudes por fecha de llegada.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-M1.1-01 — Registrarse en Solventa con verificación de identidad biométrica (KYC)
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-M1.1-01 |
+| Orden de implementación (Sprint 1) | 13 de 14 |
+| Épica / feature | Épica 1 Móvil — Identidad y autoservicio del asegurado en movilidad / F1.1 — Identidad digital del asegurado con biometría |
+| Estimación | 8 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | Pendiente — el prototipo actual no contiene un frame dedicado del onboarding KYC: captura de frente y reverso del documento, confirmación de datos extraídos, estado de calidad insuficiente y resultado de la verificación. Debe añadirse antes de la revisión final de la rúbrica. |
+
+**Descripción.** Como nuevo asegurado de Solventa, quiero registrarme en la aplicación móvil mediante la captura de mi documento de identidad, para verificar mi identidad de forma segura durante el proceso de onboarding y acceder a los servicios de la plataforma sin desplazarme a una oficina.
+
+**Criterios de aceptación.**
+
+- Cuando el usuario inicia el registro, la aplicación debe guiarlo paso a paso para capturar el frente y el reverso de su documento de identidad y confirmar los datos personales extraídos del documento antes de enviarlos a verificación.
+- Cuando la verificación KYC es exitosa, el sistema debe activar la cuenta del usuario y redirigirlo automáticamente a la pantalla de inicio de la aplicación.
+- Cuando la verificación falla porque el documento no es legible, la identidad no puede verificarse o la persona figura en listas restrictivas, el sistema debe informar que no fue posible completar el registro sin revelar el motivo técnico exacto y debe ofrecer un canal de soporte.
+- Cuando la calidad de la imagen es insuficiente por condiciones de iluminación baja u otra causa observable, la aplicación debe indicarlo durante la captura e instruir al usuario para mejorar las condiciones antes de continuar.
+- Mientras la verificación no sea exitosa, la cuenta no debe quedar activa ni permitir el acceso a los servicios autenticados de la aplicación.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-M1.1-02 — Autenticarse en la aplicación móvil usando la biometría del dispositivo
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-M1.1-02 |
+| Orden de implementación (Sprint 1) | 14 de 14 |
+| Épica / feature | Épica 1 Móvil — Identidad y autoservicio del asegurado en movilidad / F1.1 — Identidad digital del asegurado con biometría |
+| Estimación | 3 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Inicio de sesión con biometría](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=13-250): Desbloqueo de la sesión mediante la biometría del dispositivo. <br> [- Inicio de sesión con contraseña](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=23-489): Alternativa cuando la biometría no está habilitada o no puede validarse. <br> [- Sesión expirada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=23-631): Solicitud de una nueva autenticación después de cinco minutos de inactividad. |
+
+**Descripción.** Como asegurado de Solventa registrado en la aplicación móvil, quiero iniciar sesión usando la huella dactilar o la biometría disponible en mi dispositivo, para acceder de forma rápida y segura sin ingresar mi contraseña cada vez.
+
+**Criterios de aceptación.**
+
+- Cuando el usuario abre la aplicación y tiene habilitada para Solventa la biometría configurada en su dispositivo, la pantalla de inicio debe mostrar automáticamente el prompt de autenticación biométrica del sistema operativo.
+- Cuando la autenticación biométrica es exitosa, el usuario debe quedar autenticado y ver la pantalla de inicio de la aplicación.
+- Cuando la autenticación biométrica falla, el sistema debe permitir hasta tres intentos antes de presentar la opción de autenticarse con usuario y contraseña.
+- Cuando el dispositivo no tiene biometría configurada o el usuario no la ha habilitado para Solventa, la aplicación debe presentar directamente el formulario de usuario y contraseña.
+- Cuando transcurren cinco minutos de inactividad de la sesión, la aplicación debe solicitar una nueva autenticación antes de permitir el acceso a sus servicios.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
