@@ -1,5 +1,3 @@
-# Plan de trabajo por sprints
-
 **Grupo 14 — Solventa** · Alcance comprometido: historias **Must** y **Should** de la [priorización](Priorización-Historias-de-usuario) — **51 ítems · 221 SP** (27 Must · 138 SP + 24 Should · 83 SP). Las 8 historias **Could** (18 SP) quedan fuera del alcance de las tres iteraciones (ver [alcance excluido](#alcance-excluido-las-could)).
 
 **Reglas de conformación.**
