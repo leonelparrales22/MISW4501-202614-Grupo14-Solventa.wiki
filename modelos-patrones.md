@@ -29,7 +29,8 @@ El modelo de componentes describe cómo se distribuyen las responsabilidades int
 
 ### Diagrama
 
-<img width="100%" height="100%" alt="Modelo de componentes de Solventa" src="https://github.com/user-attachments/assets/d56031e3-1060-4bb1-8390-10b7596f1f3e" />
+
+<img width="100%" height="100%" alt="Diagrama en Compopnentes  -  Solventa  - Página 1 SOLVENTA (3)" src="https://github.com/user-attachments/assets/3a403cb8-6b3a-4782-90ed-468d208ca941" />
 
 ### Convenciones utilizadas
 
