@@ -120,7 +120,7 @@ El modelo de concurrencia representa los procesos activos de Solventa y sus inte
 
 ### Diagrama
 
-<img width="100%" height="100%" alt="Captura de pantalla 2026-08-30 a la(s) 4 24 32 p m" src="https://github.com/user-attachments/assets/b25073d7-fb87-418a-93d4-ee121ff461ac" />
+<img width="100%" height="100%" alt="Captura de pantalla 2026-09-20 a la(s) 12 00 54 p m" src="https://github.com/user-attachments/assets/a161e0ac-f1c3-48d5-8228-d4c16c989ef4" />
 
 ### Convenciones utilizadas
 
