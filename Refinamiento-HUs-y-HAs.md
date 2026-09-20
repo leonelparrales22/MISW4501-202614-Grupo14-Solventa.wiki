@@ -6,7 +6,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Campo | Detalle |
 |---|---|
 | ID | HU-W1.2-01 |
-| Orden de implementación (Sprint 1) | 1 de 13 |
+| Orden de implementación (Sprint 1) | 1 de 14 |
 | Épica / feature | Épica 1 Web — F1.2 — Generación de oferta personalizada de vida hipotecario |
 | Estimación | 3 SP |
 | Prioridad (MoSCoW) | Must |
@@ -41,7 +41,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Campo | Detalle |
 |---|---|
 | ID | HA-L01 |
-| Orden de implementación (Sprint 1) | 2 de 13 |
+| Orden de implementación (Sprint 1) | 2 de 14 |
 | Atributo de calidad | Latencia |
 | Escenario de calidad | EC-L01 — Cotización embebida en horario pico |
 | HUs relacionadas | HU-W1.2-02, HU-W1.2-03 |
@@ -80,7 +80,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Campo | Detalle |
 |---|---|
 | ID | HA-D01 |
-| Orden de implementación (Sprint 1) | 3 de 13 |
+| Orden de implementación (Sprint 1) | 3 de 14 |
 | Atributo de calidad | Disponibilidad |
 | Escenario de calidad | EC-D01 — Continuidad de la oferta y suscripción con fuente de datos caída |
 | HUs relacionadas | HU-W1.2-02, HU-W1.2-03, HU-W1.1-01 |
@@ -119,7 +119,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Campo | Detalle |
 |---|---|
 | ID | HU-W1.2-02 |
-| Orden de implementación (Sprint 1) | 4 de 13 |
+| Orden de implementación (Sprint 1) | 4 de 14 |
 | Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.2 — Generación de oferta personalizada de vida hipotecario |
 | Estimación | 8 SP |
 | Prioridad (MoSCoW) | Must |
@@ -155,7 +155,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Campo | Detalle |
 |---|---|
 | ID | HU-W1.2-03 |
-| Orden de implementación (Sprint 1) | 5 de 13 |
+| Orden de implementación (Sprint 1) | 5 de 14 |
 | Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.2 — Generación de oferta personalizada de vida hipotecario |
 | Estimación | 5 SP |
 | Prioridad (MoSCoW) | Must |
@@ -190,7 +190,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Campo | Detalle |
 |---|---|
 | ID | HU-W1.3-01 |
-| Orden de implementación (Sprint 1) | 6 de 13 |
+| Orden de implementación (Sprint 1) | 6 de 14 |
 | Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.3 — Emisión de la póliza tras la aceptación de la oferta |
 | Estimación | 5 SP |
 | Prioridad (MoSCoW) | Must |
@@ -224,54 +224,19 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 
 
-## HU-W1.3-02 — Cobro de la prima y activación de la cobertura
-
-| Campo | Detalle |
-|---|---|
-| ID | HU-W1.3-02 |
-| Orden de implementación (Sprint 1) | 7 de 13 |
-| Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.3 — Emisión de la póliza tras la aceptación de la oferta |
-| Estimación | 5 SP |
-| Prioridad (MoSCoW) | Must |
-| Mockups | [- Pago de la primera prima](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=14-337): Ingreso y confirmación del medio de pago dentro del flujo embebidon <br> [- Pago pendiente por falta de respuesta de la pasarela](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): Aceptación persistida, estado de pago pendiente y reintento automático. <br> [- Pago rechazado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-783): Alternativa de pago y conservación de la aceptación. <br> [- Póliza emitida y cobertura activa](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=14-556): Confirmación posterior al pago exitoso. |
-
-
-**Descripción.** Como cliente, quiero pagar la prima en el mismo flujo a través de la pasarela de pago, para que mi cobertura quede activa en un máximo de 60 segundos después de la confirmación del pago.
-
-**Criterios de aceptación.**
-
-- Cuando la suscripción queda aprobada, el sistema debe solicitar el cobro de la prima a través de la pasarela de pago, dentro del mismo flujo.
-- Cuando el pago se confirma, la cobertura debe activarse en un máximo de 60 segundos y el nuevo estado contractual debe reflejarse tanto para el equipo interno como en los canales de autoservicio del cliente.
-- Cuando el pago es rechazado, la emisión debe quedar en estado de excepción visible para operaciones, sin perder la aceptación del cliente.
-- Cuando la pasarela de pago no responde, el cliente debe ver el estado "Pago pendiente", su aceptación debe conservarse y el trámite debe continuar sin que tenga que iniciarlo de nuevo.
-
-### Revisión por pares — INVEST y rúbrica del curso
-
-| Responsable de la revisión | Nombre: Nicolás Jaramillo |
-|---|---|
-
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
-
 ## HA-D02 — Cobro de la prima sin pérdida ante caída de la pasarela de pago
 
 | Campo | Detalle |
 |---|---|
 | ID | HA-D02 |
-| Orden de implementación (Sprint 1) | 8 de 13 |
+| Orden de implementación (Sprint 1) | 7 de 14 |
 | Atributo de calidad | Disponibilidad |
 | Escenario de calidad | EC-D02 — Cobro de la prima con pasarela de pago caída |
 | HUs relacionadas | HU-W1.3-01, HU-W1.3-02, HU-W1.3-04 |
 | Habilitador técnico | Adaptador de pasarela de pago + cola de reintentos idempotentes |
 | Estimación | 5 SP |
 | Prioridad (MoSCoW) | Must |
-| Mockups |[- Pago pendiente por falta de respuesta de la pasarela](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): Comunicación al cliente, aceptación conservada y ventana de reintentos. <br> [- Monitoreo de emisiones](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=31-2707): Visibilidad operativa de emisiones y excepciones. <br> [- Detalle de excepción](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=31-3141): Gestión y reanudación controlada de un paso fallido.|
+| Mockups | [- Pago pendiente por falta de respuesta de la pasarela](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): Comunicación al cliente, aceptación conservada y ventana de reintentos. <br> [- Monitoreo de emisiones](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=31-2707): Visibilidad operativa de emisiones y excepciones. <br> [- Detalle de excepción](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=31-3141): Gestión y reanudación controlada de un paso fallido. |
 
 **Descripción.** Como cliente que aceptó su oferta, cuando el sistema solicita el cobro de mi prima, dado que el core opera normalmente pero la pasarela de pago no responde, quiero que mi aceptación se conserve y el cobro se reintente de forma controlada hasta completarse o pasar a gestión manual, para obtener mi cobertura sin repetir el trámite ni pagar dos veces. Esto debe ocurrir para el 100 % de las aceptaciones, con exactamente un cobro por aceptación.
 
@@ -282,7 +247,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cuando la ventana de reintentos vence sin un cobro exitoso, la emisión debe quedar como excepción visible en el monitoreo de emisiones y debe poder reanudarse desde la aceptación registrada.
 - La cobertura debe activarse únicamente cuando el pago está confirmado.
 - El 100 % de las aceptaciones registradas durante la falla deben culminar en exactamente un cobro exitoso al restablecerse la pasarela: ninguna perdida y ninguna duplicada; este resultado debe validarse en un experimento con fallas inyectadas sobre el mock de la pasarela.
-- El mismo mecanismo de reintentos e idempotencia debe aplicar al pago de indemnizaciones de siniestros.
+- El mecanismo de reintentos e idempotencia debe diseñarse de forma reutilizable para el pago de indemnizaciones de siniestros; su adopción se verifica al implementar la evaluación y pago del siniestro (HU-W2.2-03).
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
@@ -291,12 +256,46 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Es habilitadora de HU-W1.3-01/02 por definición, pero se desarrolla y prueba de forma aislada con el mock de la pasarela y fallas inyectadas, sin esperar a las historias funcionales. | Cumple | El propio quinto criterio define un experimento autónomo de verificación. |
+| Negociable | Fija la táctica (esperas crecientes, clave de idempotencia, ventana de 24 h) — más prescriptiva que una HU funcional, pero es lo esperable en una historia de arquitectura que responde a EC-D02; los parámetros (ventana, backoff, umbral de paso a gestión manual) siguen siendo negociables. | Cumple |  |
+| Valiosa | "Ninguna aceptación perdida y ningún cobro duplicado" protege el ingreso y la confianza del cliente; soporta RC-02 y la medida de respuesta de EC-D02. | Cumple |  |
+| Estimable | Alcance acotado (adaptador de pasarela + cola de reintentos + validación con fallas); la mecánica ya se validó en el experimento de cobro idempotente, lo que reduce la incertidumbre de los 5 SP. | Cumple | Página del experimento EC-D02 en la wiki. |
+| Pequeña | El criterio sobre las indemnizaciones de siniestros extendía el alcance a un flujo que no existe en el sprint 1: la evaluación y pago del siniestro (HU-W2.2-03) llega en el sprint 2, así que no podía cerrarse dentro de esta historia. | Por ajustar | Ajuste aplicado: el criterio quedó como restricción de diseño (mecanismo reutilizable) que se verifica al implementar HU-W2.2-03. |
+| Comprobable | Los criterios centrales son medibles y binarios (100 % de aceptaciones → exactamente un cobro; cobertura activa solo con pago confirmado) y el método de verificación está definido (fallas inyectadas sobre el mock). | Cumple | Métrica de respuesta de EC-D02. |
+
+## HU-W1.3-02 — Cobro de la prima y activación de la cobertura
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W1.3-02 |
+| Orden de implementación (Sprint 1) | 8 de 14 |
+| Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.3 — Emisión de la póliza tras la aceptación de la oferta |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Pago de la primera prima](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=14-337): Ingreso y confirmación del medio de pago dentro del flujo embebido. <br> [- Pago pendiente por falta de respuesta de la pasarela](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): Aceptación persistida, estado de pago pendiente y reintento automático. <br> [- Pago rechazado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-783): Alternativa de pago y conservación de la aceptación. <br> [- Póliza emitida y cobertura activa](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=14-556): Confirmación posterior al pago exitoso. |
+
+**Descripción.** Como cliente, quiero pagar la prima en el mismo flujo a través de la pasarela de pago, para que mi cobertura quede activa en un máximo de 60 segundos después de la confirmación del pago.
+
+**Criterios de aceptación.**
+
+- Cuando la suscripción queda aprobada, el sistema debe solicitar el cobro de la prima a través de la pasarela de pago, dentro del mismo flujo.
+- Cuando el pago se confirma, la cobertura debe activarse en un máximo de 60 segundos y el nuevo estado contractual debe reflejarse para el equipo interno y exponerse en la consulta de estado de la póliza, de la que se sirven los canales de autoservicio del cliente; este criterio se verifica sobre esa consulta y el portal del asegurado (la billetera móvil la consumirá al implementarse HU-M1.2-01).
+- Cuando el pago es rechazado, la emisión debe quedar en estado de excepción visible para operaciones, sin perder la aceptación del cliente.
+- Cuando la pasarela de pago no responde, el cliente debe ver el estado "Pago pendiente", su aceptación debe conservarse y el trámite debe continuar sin que tenga que iniciarlo de nuevo; la mecánica de reintentos e idempotencia que lo hace posible es la definida en HA-D02.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente | Depende de HU-W1.3-01 (la aceptación registrada es su entrada) y de HA-D02, pero la dependencia es secuencial y está declarada en el orden de implementación del sprint; dentro del sprint se construye y prueba con una aceptación como precondición. | Cumple | Frontera con HA-D02 hecha explícita: el criterio de pasarela sin respuesta describe solo el comportamiento visible y referencia la mecánica de reintentos de HA-D02. |
+| Negociable | Describe el qué (cobro, activación ≤ 60 s, estados de excepción) sin imponer la solución técnica; el medio de pago y la pantalla quedan abiertos. | Cumple | Los mockups ilustran el flujo sin fijar implementación. |
+| Valiosa | Cierra la venta: sin cobro no hay cobertura activa. Aporta directo a ON-01 y a los recorridos 1, 2 y 5 del enunciado. | Cumple | Es el penúltimo eslabón del recorrido insignia de originación. |
+| Estimable | Alcance claro con el mock de pasarela ya definido en la estrategia de pruebas; 5 SP es coherente frente al ancla (HU-W1.5-01 = 2 SP). | Cumple | Comparable con HU-W1.3-01, también de 5 SP y de complejidad similar. |
+| Pequeña | Cabe en el sprint; si hubiera que partirla, cobro y reflejo del estado contractual serían las mitades naturales, pero a 5 SP no es necesario. | Cumple |  |
+| Comprobable | Tres de los cuatro criterios se verifican de forma directa (confirmación → activación ≤ 60 s; rechazo → excepción visible; sin respuesta → "Pago pendiente"). El segundo pedía reflejar el estado "en los canales de autoservicio del cliente", pero la billetera móvil (HU-M1.2-01) llega en el sprint 2. | Por ajustar | Ajuste aplicado: el criterio precisa que el estado se verifica sobre la consulta de estado de la póliza y el portal del asegurado, sin depender de la billetera móvil. |
 
 ## HU-W1.3-03 — Documento contractual y notificación de emisión
 
