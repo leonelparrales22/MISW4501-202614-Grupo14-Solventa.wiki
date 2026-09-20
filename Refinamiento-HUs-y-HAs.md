@@ -28,7 +28,7 @@
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: ____________________ |
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
@@ -76,7 +76,7 @@
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: ____________________ |
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
