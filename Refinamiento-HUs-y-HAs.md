@@ -33,8 +33,6 @@
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Completa |  |  |  |
-| Consistente |  |  |  |
 | Independiente |  |  |  |
 | Negociable |  |  |  |
 | Valiosa |  |  |  |
@@ -81,8 +79,6 @@
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Completa |  |  |  |
-| Consistente |  |  |  |
 | Independiente |  |  |  |
 | Negociable |  |  |  |
 | Valiosa |  |  |  |
