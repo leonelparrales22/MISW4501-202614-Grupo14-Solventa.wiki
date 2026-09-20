@@ -1,6 +1,116 @@
 # Historias de usuario
 Las historias se presentan con su **orden de implementación dentro del Sprint 1** (posición X de 13), tomado del orden global de la [priorización](Priorización-Historias-de-usuario) y de la conformación de sprints. Ese campo — no la posición en esta página — indica qué se construye antes de qué: las historias de arquitectura se intercalan entre las funcionales (por ejemplo, HA-D02 va en la posición 7, entre la aceptación y el cobro que habilita).
 
+## HU-W1.2-02 — Cálculo del perfil de riesgo individualizado
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W1.2-02 |
+| Orden de implementación (Sprint 1) | 4 de 13 |
+| Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.2 — Generación de oferta personalizada de vida hipotecario |
+| Estimación | 8 SP |
+| Tipo | Necesaria |
+| Mockups | [- Cálculo del perfil de riesgo](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-231): Estado de la consulta por cada fuente (Open Finance, Open Data, KYC) durante el cálculo, dentro del flujo del crédito. <br> [- Continuidad con perfil en caché](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=15-478): El cálculo continúa con el último perfil disponible cuando una fuente falla o supera su corte; la fuente afectada queda identificada. <br> [- Perfil actuarial base para cliente nuevo](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=433-745): Caso del cliente sin perfil previo en caché, resuelto con el perfil base y advertido en pantalla. |
+
+**Descripción.** Como cliente que origina un crédito de vivienda, quiero que mi perfil de riesgo se calcule combinando señales de mi vida financiera (Open Finance) y fuentes públicas (Open Data), para recibir un precio ajustado a mi realidad y no una tarifa estándar por edad y monto. El cálculo hace parte del recorrido de cotización embebida, cuyo presupuesto de extremo a extremo es p95 ≤ 400 ms y p99 ≤ 800 ms.
+
+**Criterios de aceptación.**
+
+- Cuando existe un consentimiento vigente del cliente, el servicio de perfilamiento debe consultar primero la caché de perfiles (Redis, TTL de 30 días); si hay un perfil vigente, el cálculo se resuelve con ese perfil y no se emite ninguna consulta al ecosistema externo.
+- Cuando no hay perfil en caché, la capa de adaptadores debe consultar Open Finance, Open Data y KYC de forma concurrente, con un presupuesto de 120 ms por dependencia y un corte total de 700 ms sobre el conjunto.
+- Cuando una fuente no responde dentro de su corte o su circuit breaker está abierto, el cálculo no debe abortar: el perfil se arma con las respuestas que sí llegaron —o con el último perfil en caché o el perfil actuarial base si no llegó ninguna—, queda marcado como degradado y el flujo del crédito continúa sin error visible para el cliente.
+- Cuando el perfil se calcula, debe persistirse en la caché (con invalidación al recotizar) y su linaje —fuentes consultadas con el valor devuelto por cada una, reglas aplicadas en orden y versión del motor— debe registrarse en el servicio de auditoría (almacenamiento append-only), de modo que el resultado pueda reconstruirse posteriormente.
+- Cuando no existe un consentimiento vigente, el cálculo con fuentes externas no debe ejecutarse en ningún caso.
+- El cumplimiento del presupuesto de latencia del journey (p95 ≤ 400 ms) debe validarse con pruebas de carga k6 contra los stubs del ecosistema externo con latencia inyectada vía Toxiproxy.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W1.2-03 — Entrega de la oferta personalizada en el flujo de originación
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W1.2-03 |
+| Orden de implementación (Sprint 1) | 5 de 13 |
+| Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.2 — Generación de oferta personalizada de vida hipotecario |
+| Estimación | 5 SP |
+| Tipo | Necesaria |
+| Mockups | [- Oferta personalizada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-434): Prima, coberturas, condiciones, vigencia y perfil aplicado, dentro del mismo recorrido del crédito. <br> [- Oferta provisional con perfil en caché](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=15-478): Marca de modo degradado con la fecha del perfil aplicado y las condiciones de recotización. <br> [- Oferta provisional con perfil base](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=433-745): Cliente nuevo sin perfil previo, con prima estimada sobre el perfil actuarial base. <br> [- Oferta vencida](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-1002): Vigencia expirada, motivo informado y generación de una nueva oferta. |
+
+**Descripción.** Como cliente que origina un crédito de vivienda, quiero recibir la oferta personalizada de seguro de vida hipotecario en el mismo flujo de originación del crédito, para contratar la cobertura sin salir del trámite del banco. La oferta se genera con el motor de rating y tiene una vigencia de 24 horas.
+
+**Criterios de aceptación.**
+
+- Cuando el perfil de riesgo está calculado, el motor de rating (módulo del servicio de originación, invocado en proceso y sin salto de red) debe generar la oferta con prima, coberturas, condiciones y vigencia de 24 horas, y presentarla dentro del mismo recorrido de originación del socio embebido.
+- Cuando la oferta se genera, debe quedar persistida ligada al perfil que la sustenta, a las reglas aplicadas y a la versión del motor de rating, de modo que el precio y la decisión puedan explicarse y auditarse después desde el registro de auditoría.
+- Cuando la oferta se generó en modo degradado, debe quedar marcada como provisional distinguiendo el caso de perfil en caché (con la fecha del perfil aplicado) del caso de perfil actuarial base (cliente sin perfil previo), y esa condición debe informarse al cliente en la propia oferta.
+- Cuando el cliente acepta una oferta provisional, sus condiciones se respetan y no se recotiza; cuando la fuente externa se restablece, las ofertas provisionales vigentes y no aceptadas deben recotizarse con el perfil real y el cliente debe ser notificado por correo y al reingresar al flujo.
+- Cuando la vigencia de la oferta expira, la oferta no debe poder aceptarse: el sistema debe informar el motivo y ofrecer generar una nueva.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W1.3-01 — Aceptación de la oferta y disparo de la emisión
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W1.3-01 |
+| Orden de implementación (Sprint 1) | 6 de 13 |
+| Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.3 — Emisión de la póliza tras la aceptación de la oferta |
+| Estimación | 5 SP |
+| Tipo | Necesaria |
+| Mockups | [- Aceptación de la oferta](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-434): Aceptación de condiciones y disparo de la suscripción desde la oferta vigente. <br> [- Solicitud en revisión](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=15-691): Caso enrutado a decisión humana, con el estado visible para el cliente. <br> [- Oferta vencida](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-1002): Aceptación rechazada con motivo y opción de nueva oferta. <br> [- Aceptación conservada ante falla posterior](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): El trámite se reanuda desde la aceptación registrada, sin repetir el proceso. |
+
+**Descripción.** Como cliente, quiero aceptar la oferta vigente que recibí, para que la suscripción se ejecute y la emisión de mi póliza comience de inmediato, sin trámites adicionales. La aceptación es el punto de no pérdida del recorrido: queda persistida antes de cualquier paso posterior.
+
+**Criterios de aceptación.**
+
+- Cuando el cliente acepta una oferta vigente, la aceptación debe registrarse y persistirse en una transacción ACID (oferta, fecha y hora, canal) antes de invocar cualquier dependencia posterior, y en ese momento debe generarse la clave de idempotencia que gobernará el cobro para garantizar exactamente un cobro por aceptación.
+- Cuando la suscripción automática acepta el riesgo, el flujo de emisión debe iniciar de inmediato, sin intervención manual.
+- Cuando la suscripción enruta el caso a decisión humana, la solicitud debe quedar disponible en la bandeja del asesor (HU-W1.1-02) con los datos del solicitante, la oferta implicada y el motivo del enrutamiento, y el cliente debe ver su solicitud en estado de revisión dentro del mismo flujo.
+- Cuando la oferta está vencida, la aceptación debe rechazarse informándole al cliente el motivo y ofreciendo generar una nueva oferta.
+- La aceptación registrada no debe perderse ante fallas de dependencias posteriores ni ante un failover de la base de datos: la réplica Multi-AZ debe asumir sin intervención manual (recuperación de extremo a extremo medida en EXP-D03: 21 a 32 segundos, con reconexión automática del pool) y el flujo debe poder reanudarse desde la aceptación registrada.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+
+
+
+
 ## HU-W1.3-02 — Cobro de la prima y activación de la cobertura
 
 | Campo | Detalle |
