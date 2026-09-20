@@ -138,17 +138,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: |
-|---|---|
+| Responsable de la revisión | Nombre: Carlos Rios |
+| -------------------------- | ------- |
 
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Criterio      | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+| ------------- | -------------------- | ------------------------------------------- | ---------------------------- |
+| Independiente | Depende de HU-W1.2-01 y de HA-L01 / HA-D01, que se implementan antes en el sprint.  | Cumple |  |
+| Negociable | Los criterios fijan tecnología: Redis, TTL de 30 días, k6, Toxiproxy. | Por ajustar | Dejar en la historia el comportamiento, la tecnología se detalla en las Historias de Arquitectura|
+| Valiosa | Entrega un precio ajustado al cliente en vez de una tarifa estándar por edad y monto; sostiene la conversión de ON-01. | Cumple |  |
+| Estimable | 8 SP. La incertidumbre técnica quedó resuelta con EXP-L01. | Cumple |  |
+| Pequeña | El criterio 4 (registrar qué fuentes, valores, reglas y versión del motor produjeron el perfil) hace referencia a trazabilidad. | Por ajustar | Se recomienda mover el criterio 4 a HU-W4.1-01 (registro de auditoría) |
+| Comprobable | Umbrales medibles: 120 ms por fuente, 700 ms total, p95 ≤ 400 ms, TTL 30 días. | Cumple |  |
 
 ## HU-W1.2-03 — Entrega de la oferta personalizada en el flujo de originación
 
@@ -173,17 +173,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: |
-|---|---|
+| Responsable de la revisión | Nombre: Carlos Rios |
+| -------------------------- | ------- |
 
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Criterio      | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+| ------------- | -------------------- | ------------------------------------------- | ---------------------------- |
+| Independiente | Depende solo de HU-W1.2-02, que va antes (posición 4). | Cumple |  |
+| Negociable | El criterio 1 fija cómo se invoca el motor de rating ("módulo en proceso, sin salto de red"), que es una decisión de arquitectura. | Por ajustar | Quitar la forma de invocación del criterio; es una decisión de HA-L01. |
+| Valiosa | Es el momento de conversión del recorrido embebido: el cliente ve prima y coberturas sin salir del banco. | Cumple |  |
+| Estimable | 5 SP es coherente con los 8 SP de HU-W1.2-02. | Cumple |  |
+| Pequeña | Cinco criterios claros. | Cumple |  |
+| Comprobable | Vigencia de 24 horas, marca de provisional, oferta vencida. Cada criterio tiene pantalla: E3, E3b, E7. | Cumple |  |
 
 ## HU-W1.3-01 — Aceptación de la oferta y disparo de la emisión
 
@@ -208,17 +208,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 ### Revisión por pares — INVEST y rúbrica del curso
 
-| Responsable de la revisión | Nombre: |
-|---|---|
+| Responsable de la revisión | Nombre: Carlos Rios |
+| -------------------------- | ------- |
 
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Criterio      | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+| ------------- | -------------------- | ------------------------------------------- | ---------------------------- |
+| Independiente | El criterio 1 exige generar la clave de idempotencia del cobro, que es el mecanismo de HA-D02, y HA-D02 que se implementará después (posición 8). | Por ajustar | Subir HA-D02 antes de HU-W1.3-01, o dejar aquí solo "registrar y persistir la aceptación" y que la clave la introduzca HA-D02. |
+| Negociable | El criterio 5 describe cómo debe estar montada la base de datos (réplica en otra zona de AWS que toma el control si la principal falla) y cuánto tarda en recuperarse (21 a 32 segundos, medido en el experimento EXP-D03). Eso es una decisión de infraestructura, no un comportamiento que el cliente pueda pedir o negociar. | Por ajustar | En la historia dejar solo lo que el cliente necesita: "si algo falla después de aceptar, mi aceptación no se pierde y el trámite continúa desde ahí". El cómo (réplica, zonas, tiempo de recuperación) va en la historia de arquitectura de disponibilidad. |
+| Valiosa | Es el punto de no pérdida del pipeline. | Cumple |  |
+| Estimable | 5 SP. | Cumple |  |
+| Pequeña | El nivel de esfuerzo es razonable. | Cumple |  |
+| Comprobable | Persistir antes de invocar dependencias, rechazar la oferta vencida, reanudar tras la falla. | Cumple |  |
 
 
 
