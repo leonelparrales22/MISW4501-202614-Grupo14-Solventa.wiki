@@ -54,3 +54,4 @@ Integrantes:
 ## Entrega 7
 - [[Guía estilo - Solventa|Guía_estilo_Solventa]]
 - [[Refinamiento HUs y HAs - Sprint #1|Refinamiento HUs y HAs]]
+- [[Plan de trabajo por sprints |Plan-de-trabajo-por-sprints]]
