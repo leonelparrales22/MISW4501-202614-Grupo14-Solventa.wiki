@@ -9,7 +9,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Orden de implementación (Sprint 1) | 4 de 13 |
 | Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.2 — Generación de oferta personalizada de vida hipotecario |
 | Estimación | 8 SP |
-| Tipo | Necesaria |
+| Prioridad (MoSCoW) | Must |
 | Mockups | [- Cálculo del perfil de riesgo](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-231): Estado de la consulta por cada fuente (Open Finance, Open Data, KYC) durante el cálculo, dentro del flujo del crédito. <br> [- Continuidad con perfil en caché](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=15-478): El cálculo continúa con el último perfil disponible cuando una fuente falla o supera su corte; la fuente afectada queda identificada. <br> [- Perfil actuarial base para cliente nuevo](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=433-745): Caso del cliente sin perfil previo en caché, resuelto con el perfil base y advertido en pantalla. |
 
 **Descripción.** Como cliente que origina un crédito de vivienda, quiero que mi perfil de riesgo se calcule combinando señales de mi vida financiera (Open Finance) y fuentes públicas (Open Data), para recibir un precio ajustado a mi realidad y no una tarifa estándar por edad y monto. El cálculo hace parte del recorrido de cotización embebida, cuyo presupuesto de extremo a extremo es p95 ≤ 400 ms y p99 ≤ 800 ms.
@@ -45,7 +45,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Orden de implementación (Sprint 1) | 5 de 13 |
 | Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.2 — Generación de oferta personalizada de vida hipotecario |
 | Estimación | 5 SP |
-| Tipo | Necesaria |
+| Prioridad (MoSCoW) | Must |
 | Mockups | [- Oferta personalizada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-434): Prima, coberturas, condiciones, vigencia y perfil aplicado, dentro del mismo recorrido del crédito. <br> [- Oferta provisional con perfil en caché](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=15-478): Marca de modo degradado con la fecha del perfil aplicado y las condiciones de recotización. <br> [- Oferta provisional con perfil base](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=433-745): Cliente nuevo sin perfil previo, con prima estimada sobre el perfil actuarial base. <br> [- Oferta vencida](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-1002): Vigencia expirada, motivo informado y generación de una nueva oferta. |
 
 **Descripción.** Como cliente que origina un crédito de vivienda, quiero recibir la oferta personalizada de seguro de vida hipotecario en el mismo flujo de originación del crédito, para contratar la cobertura sin salir del trámite del banco. La oferta se genera con el motor de rating y tiene una vigencia de 24 horas.
@@ -80,7 +80,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Orden de implementación (Sprint 1) | 6 de 13 |
 | Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.3 — Emisión de la póliza tras la aceptación de la oferta |
 | Estimación | 5 SP |
-| Tipo | Necesaria |
+| Prioridad (MoSCoW) | Must |
 | Mockups | [- Aceptación de la oferta](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-434): Aceptación de condiciones y disparo de la suscripción desde la oferta vigente. <br> [- Solicitud en revisión](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=15-691): Caso enrutado a decisión humana, con el estado visible para el cliente. <br> [- Oferta vencida](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-1002): Aceptación rechazada con motivo y opción de nueva oferta. <br> [- Aceptación conservada ante falla posterior](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): El trámite se reanuda desde la aceptación registrada, sin repetir el proceso. |
 
 **Descripción.** Como cliente, quiero aceptar la oferta vigente que recibí, para que la suscripción se ejecute y la emisión de mi póliza comience de inmediato, sin trámites adicionales. La aceptación es el punto de no pérdida del recorrido: queda persistida antes de cualquier paso posterior.
@@ -119,7 +119,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Orden de implementación (Sprint 1) | 7 de 13 |
 | Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.3 — Emisión de la póliza tras la aceptación de la oferta |
 | Estimación | 5 SP |
-| Tipo | Necesaria |
+| Prioridad (MoSCoW) | Must |
 | Mockups | [- Pago de la primera prima](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=14-337): Ingreso y confirmación del medio de pago dentro del flujo embebidon <br> [- Pago pendiente por falta de respuesta de la pasarela](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): Aceptación persistida, estado de pago pendiente y reintento automático. <br> [- Pago rechazado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-783): Alternativa de pago y conservación de la aceptación. <br> [- Póliza emitida y cobertura activa](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=14-556): Confirmación posterior al pago exitoso. |
 
 
@@ -159,7 +159,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | HUs relacionadas | HU-W1.3-01, HU-W1.3-02, HU-W1.3-04 |
 | Habilitador técnico | Adaptador de pasarela de pago + cola de reintentos idempotentes |
 | Estimación | 5 SP |
-| Tipo | Necesaria |
+| Prioridad (MoSCoW) | Must |
 | Mockups |[- Pago pendiente por falta de respuesta de la pasarela](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=16-578): Comunicación al cliente, aceptación conservada y ventana de reintentos. <br> [- Monitoreo de emisiones](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=31-2707): Visibilidad operativa de emisiones y excepciones. <br> [- Detalle de excepción](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=31-3141): Gestión y reanudación controlada de un paso fallido.|
 
 **Descripción.** Como cliente que aceptó su oferta, cuando el sistema solicita el cobro de mi prima, dado que el core opera normalmente pero la pasarela de pago no responde, quiero que mi aceptación se conserve y el cobro se reintente de forma controlada hasta completarse o pasar a gestión manual, para obtener mi cobertura sin repetir el trámite ni pagar dos veces. Esto debe ocurrir para el 100 % de las aceptaciones, con exactamente un cobro por aceptación.
