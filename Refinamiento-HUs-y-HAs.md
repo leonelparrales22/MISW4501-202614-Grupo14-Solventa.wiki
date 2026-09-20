@@ -1,6 +1,119 @@
 # Historias de usuario
 Las historias se presentan con su **orden de implementación dentro del Sprint 1** (posición X de 13), tomado del orden global de la [priorización](Priorización-Historias-de-usuario) y de la conformación de sprints. Ese campo — no la posición en esta página — indica qué se construye antes de qué: las historias de arquitectura se intercalan entre las funcionales (por ejemplo, HA-D02 va en la posición 7, entre la aceptación y el cobro que habilita).
 
+## HU-W1.2-01 — Consentimiento explícito dentro del flujo del crédito
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W1.2-01 |
+| Orden de implementación (Sprint 1) | 1 de 13 |
+| Épica / feature | Épica 1 Web — F1.2 — Generación de oferta personalizada de vida hipotecario |
+| Estimación | 3 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Consentimiento dentro del flujo del crédito](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=9-169): Pantalla del Consentimineto a firmar, previó a la consulta de las fuentes externas (Open Finance, Open Data, KYC), se informa de la vigencia de la información obtenida, finalidad, responsable del tratamiento, casilla de autorización y aviso de registro. |
+
+**Descripción.** Como cliente que solic un crédito de vivienda con un banco aliado, quiero autorizar de forma explícita e informada la consulta de mis datos de Open Finance y Open Data, para que Solventa calcule mi oferta con mi información financiera real. El consentimiento es el primer paso del recorrido de cotización embebida y la condición legal (Ley 1581 de 2012, RN-02) para ejecutar el perfilamiento.
+
+**Criterios de aceptación.**
+
+- Cuando el cliente llega al paso de consentimiento, el sistema debe mostrarle de forma clara qué datos se consultarán, de qué fuentes, con qué propósito y por cuánto tiempo, antes de permitirle continuar.
+- Cuando el cliente otorga el consentimiento, este debe quedar registrado con el titular, el alcance, la fecha y hora y el canal, y esa evidencia debe poder consultarse posteriormente desde el portal y la app del asegurado y desde el portal de cumplimiento.
+- Cuando el cliente no otorga el consentimiento, el sistema no debe consultar ninguna fuente de Open Finance ni de Open Data; el recorrido continúa con la oferta basada en el perfil actuarial base.
+- El registro del consentimiento debe ser inmutable: no debe poder modificarse ni eliminarse una vez creado; la revocación se registra como un evento nuevo, no como una edición.
+- El cliente debe poder revocar el consentimiento en cualquier momento desde el portal o la app, y la revocación debe ser efectiva en un máximo de 5 minutos.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HA-L01 — Cotización embebida rápida bajo tráfico pico
+
+| Campo | Detalle |
+|---|---|
+| ID | HA-L01 |
+| Orden de implementación (Sprint 1) | 2 de 13 |
+| Atributo de calidad | Latencia |
+| Escenario de calidad | EC-L01 — Cotización embebida en horario pico |
+| HUs relacionadas | HU-W1.2-02, HU-W1.2-03 |
+| Habilitador técnico | API Gateway con rate limiting y caché + consulta concurrente de las fuentes externas con presupuesto por dependencia |
+| Estimación | 8 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Cálculo del perfil de riesgo](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-231): Construcción del perfil mientras las fuentes se consultan en paralelo; cada fuente con su tiempo de respuesta y estado, y el aviso de qué ocurre si una fuente supera su limite de tiempo. <br> [- Oferta personalizada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-434): Pantalla de oferta presentada al usuario según su perfil generado. |
+
+**Descripción.** Como cliente que origina un crédito de vivienda con el banco aliado, cuando solicito la cotización de mi seguro dentro del flujo del crédito, dado que el sistema opera con el tráfico de una campaña pico, quiero recibir mi oferta personalizada de inmediato, para continuar el trámite sin abandonar la compra. Esto debe ocurrir con un p95 menor o igual a 400 ms y un p99 menor o igual a 800 ms.
+
+**Criterios de aceptación.**
+
+- Cuando el sistema opera bajo carga pico, el percentil 95 del recorrido de cotización y oferta debe mantenerse en 400 ms o menos, extremo a extremo.
+- Cuando el motor consulta una dependencia externa, cada llamada debe respetar un presupuesto de latencia de 120 ms o menos, con corte total de 700 ms sobre el conjunto de consultas.
+- Cuando una fuente no responde dentro de su presupuesto, su consulta se cancela y el perfil se calcula con las señales que sí llegaron, marcado como parcial; el cliente no espera a la fuente lenta.
+- Cuando una respuesta puede servirse desde la caché del gateway, debe servirse sin recalcular, conservando el aislamiento de datos por socio.
+- Cuando la carga crece durante la campaña, el rate limiting del gateway debe proteger el p95 del recorrido sin afectar a los demás consumidores.
+
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HA-D01 — Oferta continua ante caída de la fuente de datos externa
+
+| Campo | Detalle |
+|---|---|
+| ID | HA-D01 |
+| Orden de implementación (Sprint 1) | 3 de 13 |
+| Atributo de calidad | Disponibilidad |
+| Escenario de calidad | EC-D01 — Continuidad de la oferta y suscripción con fuente de datos caída |
+| HUs relacionadas | HU-W1.2-02, HU-W1.2-03, HU-W1.1-01 |
+| Habilitador técnico | Circuit breaker por fuente + adaptadores de fuentes externas + caché de perfiles de riesgo + perfil actuarial base |
+| Estimación | 8 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Oferta provisional con perfil en caché](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=15-478): Open Finance caído (circuito abierto), oferta calculada con el último perfil disponible, marcada como provisional, con la fecha del perfil aplicado, la fuente no disponible y las condiciones de recotización. <br> [- Oferta provisional con perfil base](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=433-745): Cliente nuevo sin perfil previo en caché, resuelto con el perfil actuarial base y advertido en pantalla. <br> [- Aviso durante el cálculo](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=12-231): Mensaje *Si una fuente no responde* que anticipa al cliente la continuidad del recorrido con el último perfil o el perfil base. |
+
+**Descripción.** Como cliente que origina un crédito de vivienda, cuando solicito mi oferta personalizada, dado que el core opera normalmente pero Open Finance está caído o responde en más de 700 ms, quiero recibir de todas formas una oferta —con mi último perfil en caché o con el perfil base, advertida como provisional— para contratar mi seguro sin salir del flujo del crédito. Esto debe ocurrir en el 100 % de las solicitudes durante la falla.
+
+**Criterios de aceptación.**
+
+- Cuando una fuente externa de datos no responde o supera los 700 ms, el circuit breaker debe aislarla y el recorrido de oferta debe continuar sin error visible para el cliente.
+- Cuando existe un perfil en caché del cliente con consentimiento vigente y antigüedad máxima de 30 días, la oferta debe generarse con ese perfil y quedar marcada como provisional.
+- Cuando no existe perfil en caché (cliente nuevo), la oferta debe generarse con el perfil actuarial base, marcada como provisional, informándole al cliente que el servicio de personalización no está disponible y que, si no la acepta, será recotizada al restablecerse el servicio.
+- Cuando el cliente acepta una oferta provisional, sus condiciones deben respetarse y la oferta no debe recotizarse.
+- Cuando la fuente se restablece, las ofertas provisionales vigentes y no aceptadas deben recotizarse con el perfil de riesgo real y el cliente debe ser notificado por correo y al reingresar al flujo.
+- Durante una caída simulada de la fuente, el 100 % de las solicitudes de oferta deben recibir respuesta, normal o degradada, sin perderse ninguna.
+
+### Revisión por pares — INVEST y rúbrica del curso
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
 ## HU-W1.2-02 — Cálculo del perfil de riesgo individualizado
 
 | Campo | Detalle |
