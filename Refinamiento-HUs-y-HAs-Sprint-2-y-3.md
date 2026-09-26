@@ -28,7 +28,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cuando no hay pólizas en el rango seleccionado, el listado debe mostrarse vacío sin errores.
 - Desde el listado, el asesor debe poder iniciar la renovación asistida de una póliza (HU-W1.5-03).
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: |
 |---|---|
@@ -63,7 +63,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - La renovación debe quedar registrada con el asesor que la gestionó, la fecha, la aceptación del cliente y las condiciones aplicadas.
 - Cuando la recotización opera en modo degradado (fuentes externas no disponibles), debe usarse el último perfil disponible en caché y el sistema debe informárselo al asesor.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: |
 |---|---|
@@ -97,7 +97,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cuando la información capturada es inválida o está incompleta, el sistema debe señalarlo antes de permitir radicar la solicitud.
 - Solo el titular autenticado de la póliza debe poder solicitar cambios sobre ella; en ningún caso debe poder hacerlo sobre pólizas de otros asegurados.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: |
 |---|---|
@@ -132,7 +132,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cada endoso aplicado debe quedar registrado con su autor, la fecha y el detalle del cambio (valor anterior y valor nuevo).
 - Cuando el analista decide (aplicar o rechazar), el asegurado debe ver el estado actualizado de su solicitud.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: |
 |---|---|
@@ -166,7 +166,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cuando el cliente solicita la cancelación de una póliza activa, el sistema debe calcular el prorrateo de la prima según el tiempo de cobertura no utilizado y mostrar el monto a reembolsar antes de confirmar.
 - Cuando el cliente confirma la cancelación, la póliza debe cambiar a estado "Cancelada" y el reembolso debe quedar registrado con su monto, fecha y método de pago asociado.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: |
 |---|---|
@@ -198,7 +198,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cuando se supera el periodo de gracia sin pago, el sistema debe cancelar la póliza automáticamente.
 - Cuando la cancelación es por incumplimiento de pago, el sistema no debe generar reembolso y debe notificar al cliente el motivo.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: |
 |---|---|
@@ -230,7 +230,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cuando el cliente consulta un siniestro radicado, debe ver el estado actual y la fecha del último cambio.
 - Cuando el estado cambia, el cambio debe quedar reflejado en el portal sin un retraso mayor a unos minutos.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: |
 |---|---|
@@ -263,7 +263,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cuando el asesor aprueba la radicación, el caso debe pasar a estado "En evaluación" y entrar a la cola de triage.
 - Cuando el asesor devuelve la radicación, debe registrar el motivo y los soportes faltantes, y el caso debe pasar a estado "Devuelto al cliente".
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: |
 |---|---|
@@ -299,7 +299,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cuando el backend de consulta responde en modo degradado —*fallback* a la caché de lectura según el mecanismo de HA-L02—, la línea de tiempo debe mostrarse marcada como desactualizada (`stale`), sin que la latencia percibida supere el presupuesto p95 ≤ 2 s validado en el experimento EC-L02.
 - Cuando el dispositivo no tiene conexión a internet, la app debe mostrar la última versión sincronizada localmente de la línea de tiempo junto con un indicador de "última actualización", distinguiendo este caso del anterior (degradación del backend con conectividad presente).
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Cristhian Contreras |
 |---|---|
@@ -334,7 +334,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cuando la aplicación está cerrada o en segundo plano, el sistema operativo debe mostrar la notificación push igualmente, respetando los permisos otorgados, y la notificación debe quedar disponible en el centro de notificaciones al reingresar.
 - La etapa comunicada en la notificación debe coincidir siempre con la etapa mostrada en la línea de tiempo del siniestro (HU-M2.4-01), sin desincronización.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Cristhian Contreras |
 |---|---|
@@ -368,7 +368,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cuando el cliente ya renovó su póliza antes del vencimiento, el sistema no debe enviar nuevas alertas de vencimiento para esa póliza.
 - Cuando la aplicación está cerrada o en segundo plano, el sistema operativo debe mostrar la notificación push igualmente, respetando los permisos otorgados, y la alerta debe quedar disponible en el centro de notificaciones al reingresar.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Cristhian Contreras |
 |---|---|
@@ -402,7 +402,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cuando el rango de fechas seleccionado no tiene datos, el sistema debe mostrar el valor "0" en las métricas, sin mostrar errores.
 - Los datos mostrados deben corresponder únicamente al socio autenticado —identificado por las claims de titularidad verificadas por HA-S01—; en ningún caso se deben exponer datos de otros socios.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Cristhian Contreras |
 |---|---|
@@ -437,7 +437,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 - Cuando no se han registrado incidentes en el período seleccionado, el sistema debe mostrar un mensaje indicando que la integración operó sin interrupciones.
 - Las métricas mostradas deben derivarse de los mismos indicadores de disponibilidad y latencia que Solventa monitorea internamente sobre el canal embebido (HA-L01), de modo que lo que ve el socio sea consistente con el SLO comprometido para su integración.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Cristhian Contreras |
 |---|---|
