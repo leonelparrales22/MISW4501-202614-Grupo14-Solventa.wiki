@@ -55,3 +55,4 @@ Integrantes:
 - [[Guía estilo - Solventa|Guía_estilo_Solventa]]
 - [[Refinamiento HUs y HAs - Sprint #1|Refinamiento HUs y HAs]]
 - [[Plan de trabajo por sprints |Plan-de-trabajo-por-sprints]]
+- [[Refinamiento HUs y HAs - Sprint #2 y #3|Refinamiento-HUs-y-HAs-Sprint-2-y-3]]
