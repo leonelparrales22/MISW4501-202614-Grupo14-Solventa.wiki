@@ -1,9 +1,9 @@
-Grupo 14 — Solventa · 58 ítems (54 historias de usuario + 4 historias de arquitectura) · 234 SP (estimación acordada por el equipo; ancla: HU-W1.5-01 = 2 SP, escala Fibonacci).
+Grupo 14 — Solventa · 59 ítems (54 historias de usuario + 5 historias de arquitectura) · 239 SP (estimación acordada por el equipo; ancla: HU-W1.5-01 = 2 SP, escala Fibonacci).
 
 
 # Historias de arquitectura — Latencia y Disponibilidad
 
-**Propósito:** Detallar como historias de arquitectura los escenarios de calidad seleccionados en el árbol de utilidad (atributos dominantes: latencia y disponibilidad). Cada historia narra su escenario en el formato del curso, incluye criterios de aceptación verificables, se estima en puntos de historia y se prioriza con criterios de negocio y de tecnología.
+**Propósito:** Detallar como historias de arquitectura los escenarios de calidad seleccionados en el árbol de utilidad (atributos dominantes: latencia y disponibilidad, más seguridad como atributo transversal). Cada historia narra su escenario en el formato del curso, incluye criterios de aceptación verificables, se estima en puntos de historia y se prioriza con criterios de negocio y de tecnología.
 
 ## Arquitectura — Latencia
 
@@ -101,6 +101,34 @@ Grupo 14 — Solventa · 58 ítems (54 historias de usuario + 4 historias de arq
 - La cobertura debe activarse únicamente cuando el pago está confirmado.
 - El 100 % de las aceptaciones registradas durante la falla deben culminar en exactamente un cobro exitoso al restablecerse la pasarela: ninguna perdida y ninguna duplicada, validado en el experimento con fallas inyectadas sobre el mock de la pasarela.
 - El mismo mecanismo de reintentos e idempotencia debe aplicar al pago de indemnizaciones de siniestros (HU-W2.2-03).
+
+## Arquitectura — Seguridad
+
+### HA-S01: Autenticación y autorización por roles
+
+| Campo | Detalle |
+|---|---|
+| ID | HA-S01 |
+| Nombre | Autenticación y autorización por roles |
+| Atributo de calidad | Seguridad |
+| Escenario de calidad | EC-S03 — Acceso autenticado y autorizado por rol a los canales web y móvil |
+| HU relacionadas | HU-W1.1-01, HU-W1.1-02, HU-M1.1-01, HU-M1.1-02, HU-W1.4-01, HU-W4.2-02 y, en general, toda historia con un usuario autenticado del portal o de la app |
+| Habilitador técnico | Proveedor de identidad administrado (Amazon Cognito User Pool) + authorizer JWT en el API Gateway + verificación de claims (rol y titularidad) en los servicios |
+| Estimación | 5 SP |
+| Prioridad | Must · Negocio: Alta · Tecnología: Alta |
+
+**Descripción:** Como usuario humano de Solventa (asegurado, asesor comercial, analista de operaciones o socio comercial en el portal), cuando accedo por el portal web o la aplicación móvil, dado que la plataforma expone capacidades distintas por rol, quiero autenticarme y que el sistema reconozca mi identidad y mi rol en cada petición, para acceder únicamente a las capacidades que me corresponden y que ninguna operación de negocio quede expuesta sin identidad verificada. Esto debe cumplirse en el 100 % de las peticiones de los canales de usuarios humanos, sin añadir saltos de red al camino crítico de cotización.
+
+**Criterios de aceptación:**
+
+- Para cada ruta de usuario humano, registrada en el catálogo de la API, el API Gateway debe validar firma y vigencia del JWT con el authorizer del proveedor de identidad antes de llegar a los servicios; una petición sin token, con token inválido o vencido debe responder 401.
+- Cuando un token válido llega a un servicio, las claims de usuario y rol deben utilizarse para autorizar por rol y titularidad; una petición con rol insuficiente o sobre un recurso ajeno debe responder 403 y no ejecutar la operación de negocio.
+- Los usuarios internos y los usuarios del portal del socio deben aprovisionarse mediante una función administrativa con su grupo asignado; ningún usuario puede autoasignarse ni cambiar su propio rol.
+- Cuando un token expira, se revoca o el usuario cierra sesión, una petición posterior debe requerir una nueva autenticación y no debe conservar acceso con las claims anteriores.
+- Las integraciones máquina a máquina de los socios deben autenticarse con credenciales de API y usage plans del gateway, sin pasar por el proveedor de identidad de usuarios humanos; ambos mecanismos deben permanecer separados.
+
+---
+
 
 # Historias de usuario
 
