@@ -56,3 +56,6 @@ Integrantes:
 - [[Refinamiento HUs y HAs - Sprint #1|Refinamiento HUs y HAs]]
 - [[Plan de trabajo por sprints |Plan-de-trabajo-por-sprints]]
 - [[Refinamiento HUs y HAs - Sprint #2 y #3|Refinamiento-HUs-y-HAs-Sprint-2-y-3]]
+
+## Entrega 8
+- [[Refinamiento HUs y HAs - Sprint #2 y #3|Refinamiento-HUs-y-HAs-Sprint-2-y-3]]
