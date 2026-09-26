@@ -22,7 +22,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - El registro del consentimiento debe ser inmutable: no debe poder modificarse ni eliminarse una vez creado; la revocación se registra como un evento nuevo, no como una edición.
 - El cliente debe poder revocar el consentimiento en cualquier momento desde un canal autenticado que la plataforma ponga a su disposición, y la revocación debe ser efectiva en un máximo de 5 minutos.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Maycol Avendaño |
 |---|---|
@@ -61,7 +61,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cuando la carga crece durante la campaña, el rate limiting del gateway debe proteger el p95 del recorrido sin afectar a los demás consumidores.
 
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Maycol Avendaño |
 |---|---|
@@ -98,7 +98,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cuando no existe perfil en caché (cliente nuevo), la oferta debe generarse con el perfil actuarial base, marcada como provisional e informando al cliente que el servicio de personalización no está disponible.
 - Durante una caída simulada de la fuente, el 100 % de las solicitudes de oferta deben recibir respuesta, normal o degradada, sin perderse ninguna.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Maycol Avendaño |
 |---|---|
@@ -134,7 +134,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cuando no existe un consentimiento vigente, el cálculo con fuentes externas no debe ejecutarse en ningún caso.
 - El cumplimiento del presupuesto de latencia del journey (p95 ≤ 400 ms) debe validarse con pruebas de carga k6 contra los stubs del ecosistema externo con latencia inyectada vía Toxiproxy.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Carlos Rios |
 | -------------------------- | ------- |
@@ -169,7 +169,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cuando el cliente acepta una oferta provisional, sus condiciones se respetan y no se recotiza; cuando la fuente externa se restablece, las ofertas provisionales vigentes y no aceptadas deben recotizarse con el perfil real y el cliente debe ser notificado por correo y al reingresar al flujo.
 - Cuando la vigencia de la oferta expira, la oferta no debe poder aceptarse: el sistema debe informar el motivo y ofrecer generar una nueva.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Carlos Rios |
 | -------------------------- | ------- |
@@ -204,7 +204,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cuando la oferta está vencida, la aceptación debe rechazarse informándole al cliente el motivo y ofreciendo generar una nueva oferta.
 - La aceptación registrada no debe perderse ante fallas de dependencias posteriores ni ante un failover de la base de datos: la réplica Multi-AZ debe asumir sin intervención manual (recuperación de extremo a extremo medida en EXP-D03: 21 a 32 segundos, con reconexión automática del pool) y el flujo debe poder reanudarse desde la aceptación registrada.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Carlos Rios |
 | -------------------------- | ------- |
@@ -247,7 +247,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - El 100 % de las aceptaciones registradas durante la falla deben culminar en exactamente un cobro exitoso al restablecerse la pasarela: ninguna perdida y ninguna duplicada; este resultado debe validarse en un experimento con fallas inyectadas sobre el mock de la pasarela.
 - El mecanismo de reintentos e idempotencia debe diseñarse de forma reutilizable para el pago de indemnizaciones de siniestros; su adopción se verifica al implementar la evaluación y pago del siniestro (HU-W2.2-03).
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
@@ -281,7 +281,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cuando el pago es rechazado, la emisión debe quedar en estado de excepción visible para operaciones, sin perder la aceptación del cliente.
 - Cuando la pasarela de pago no responde, el cliente debe ver el estado "Pago pendiente", su aceptación debe conservarse y el trámite debe continuar sin que tenga que iniciarlo de nuevo; la mecánica de reintentos e idempotencia que lo hace posible es la definida en HA-D02.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
@@ -316,7 +316,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - El evento de generación y envío debe registrar la fecha y hora, la versión del documento y el resultado de la entrega, de modo que la emisión pueda reconstruirse y demostrarse ante una reclamación o una revisión regulatoria.
 - Cuando no se presentan excepciones, el recorrido desde la activación de la cobertura hasta la disponibilidad del documento y la notificación debe completarse sin intervención manual.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Cristhian Contreras |
 |---|---|
@@ -354,7 +354,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cuando un token expira, se revoca o el usuario cierra sesión, una petición posterior debe requerir una nueva autenticación y no debe conservar acceso con las claims anteriores.
 - Las integraciones máquina a máquina de los socios deben autenticarse con credenciales de API y usage plans del gateway, sin pasar por el proveedor de identidad de usuarios humanos; ambos mecanismos deben permanecer separados.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Cristhian Contreras |
 |---|---|
@@ -390,7 +390,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cuando las fuentes externas del motor no están disponibles, la cotización debe generarse en modo degradado con el último perfil disponible en caché —o el perfil actuarial base si el cliente no tiene perfil previo— y el sistema debe informárselo al asesor en la propia pantalla de resultado.
 - Cuando la vigencia de la cotización expira, el asesor no debe poder formalizarla: el sistema debe informar el motivo y ofrecer generar una nueva.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Cristhian Contreras |
 |---|---|
@@ -425,7 +425,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cada decisión debe quedar registrada con el asesor que la tomó, la fecha y hora, el tipo de decisión y las observaciones o motivo, de modo que pueda auditarse posteriormente.
 - La bandeja debe poder filtrarse por estado (pendiente o decidido) y ordenar las solicitudes por fecha de llegada.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
@@ -461,7 +461,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Mientras la verificación no sea exitosa, la cuenta no debe quedar activa ni permitir el acceso a los servicios autenticados de la aplicación.
 - Mientras la verificación KYC está en proceso, la aplicación debe mostrar un estado de "Verificando identidad" sin bloquear al usuario indefinidamente; si supera 30 segundos sin resultado, debe informarle que recibirá el resultado por notificación en lugar de mantenerlo en espera.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
@@ -496,7 +496,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 - Cuando el dispositivo no tiene biometría configurada o el usuario no la ha habilitado para Solventa, la aplicación debe presentar directamente el formulario de usuario y contraseña.
 - Cuando transcurren cinco minutos de inactividad de la sesión, la aplicación debe solicitar una nueva autenticación antes de permitir el acceso a sus servicios.
 
-### Revisión por pares — INVEST y rúbrica del curso
+### Revisión INVEST
 
 | Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
