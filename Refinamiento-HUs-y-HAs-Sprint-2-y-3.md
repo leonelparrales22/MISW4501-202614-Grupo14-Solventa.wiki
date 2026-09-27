@@ -828,17 +828,17 @@ Comprobable | El primer criterio es verificable sin ambigüedad. El segundo intr
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Maycol Avendaño|
 |---|---|
 
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+|Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto
+-- | -- | -- | --
+Independiente | Consume las radicaciones creadas por HU-W2.1-01 (Sprint 2, ya construida) y entrega al triage de HU-W2.2-01 (Sprint 2, ya construido). Ambos habilitadores están disponibles antes de esta historia según el orden global del plan, por lo que la dependencia no es un bloqueo real en el Sprint 3. | Cumple | Ninguno.
+Negociable | La descripción plantea el objetivo (filtrar radicaciones completas y válidas) sin fijar el mecanismo de revisión; el mockup ilustra la pantalla pero no cierra la solución de captura del motivo o soportes faltantes. | Cumple | Ninguno.
+Valiosa | Valor claro: evita que casos incompletos avancen al triage y evaluación, protegiendo la calidad del proceso de siniestros y reduciendo reprocesos, alineado con el interés de "Operaciones y siniestros" del caso Solventa. | Cumple | Ninguno.
+Estimable | 3 SP es razonable para una revisión con dos caminos de decisión (aprobar/devolver) y cambio de estado, comparable en complejidad a otras historias de 3 SP del mismo sprint. | Cumple | Ninguno.
+Pequeña | El alcance cubre visualización de datos y soportes, aprobación con paso a evaluación, y devolución con motivo y soportes faltantes — cohesivo en torno a una sola acción de negocio (decidir sobre la radicación) y acotado para 3 SP. | Cumple | Ninguno.
+Comprobable | Los tres criterios son verificables sin ambigüedad: visualización de datos/soportes, aprobación con cambio de estado a "En evaluación", y devolución con motivo/soportes faltantes y cambio de estado a "Devuelto al cliente". | Cumple | Ninguno.|
 
 ## HU-W2.1-04 — Edición de la radicación devuelta
 
