@@ -794,17 +794,17 @@ Comprobable | Los dos criterios son verificables: cancelación automática al su
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Maycol Avendaño |
 |---|---|
 
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+|Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto
+-- | -- | -- | --
+Independiente | La consulta depende de que existan siniestros radicados con cambios de estado, lo cual ya está cubierto por historias del Sprint 2 (HU-W2.1-01 radicación, HU-W2.2-01 triage, HU-W2.2-03 evaluación/pago). Esas historias ya están construidas al llegar al Sprint 3, por lo que la dependencia de datos no es un bloqueo para esta HU. | Cumple | Ninguno.
+Negociable | La descripción plantea el objetivo (consultar sin depender de llamadas) sin fijar mecanismo técnico (polling, push, websocket); el mockup ilustra una línea de tiempo pero no cierra la solución. | Cumple | Ninguno.
+Valiosa | Valor claro: reduce la carga operativa del canal telefónico y mejora la transparencia y confianza del cliente en el proceso de siniestros, alineado con la expectativa de "inmediatez y transparencia 24/7" del stakeholder cliente asegurado. | Cumple | Ninguno.
+Estimable | 2 SP es razonable para una consulta de estado con listado y línea de tiempo, comparable en complejidad a otras historias de 2 SP del mismo sprint (p. ej. HU-W1.5-01). | Cumple | Ninguno.
+Pequeña | El alcance cubre listado de siniestros con estado y fecha, y detalle con línea de tiempo — cohesivo en torno a una sola acción de negocio (consultar) y acotado para 2 SP. | Cumple | Ninguno.
+Comprobable | El primer criterio es verificable sin ambigüedad. El segundo introduce el término "sin un retraso mayor a unos minutos", que no es una magnitud medible ni objetiva, dejando abierto el umbral real de actualización que debe cumplir el sistema. | Por ajustar | Reemplazar "unos minutos" por un valor numérico concreto (p. ej. "≤ 5 min"), siguiendo el estilo de los escenarios de calidad medibles del caso Solventa (p. ej. revocación de consentimiento ≤ 5 min), para que el criterio tenga un umbral verificable en pruebas.|
 
 ## HU-W2.1-03 — Intervención del asesor en la aprobación de la radicación
 
