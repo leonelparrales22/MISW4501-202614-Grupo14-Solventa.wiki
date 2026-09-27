@@ -345,6 +345,8 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 - Cuando la aplicación está cerrada o en segundo plano, el sistema operativo debe mostrar la notificación push igualmente, respetando los permisos de notificación otorgados.
 - Cuando el usuario selecciona la notificación push, la aplicación debe abrir directamente el detalle del siniestro o pago correspondiente, sin requerir pasos intermedios de navegación.
 - Cuando el usuario no ha otorgado permisos de notificaciones push, el sistema debe registrar el evento y mostrarlo en el centro de notificaciones dentro de la app en su próximo ingreso.
+- Cuando el usuario tenga múltiples pagos paramétricos automáticos en un período corto (ej. varios vuelos retrasados en el mismo día), el sistema debe agrupar o priorizar las notificaciones de forma que ninguna se pierda ni se sobrescriba en el centro de notificaciones.
+- Si el envío de la notificación push falla (por ejemplo, error del proveedor de notificaciones), el sistema debe reintentar el envío y garantizar que el evento quede registrado en el centro de notificaciones de la app aunque el push nunca llegue al dispositivo.
 
 ### Revisión INVEST
 
@@ -378,6 +380,9 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 - Cuando un socio es aprobado, el sistema debe generar credenciales únicas con una cuota de transacciones asignada y recursos aislados de los demás socios.
 - Cuando el socio excede su cuota asignada, sus peticiones deben limitarse (HTTP 429 con mensaje estándar) sin afectar el consumo de los demás socios activos.
 - Las credenciales generadas deben quedar registradas en el registro de auditoría de suscripción (HU-W4.1-01), con la fecha de generación y el analista o proceso que las emitió.
+-Cuando se generen las credenciales del socio, el sistema debe mostrar el secreto (client secret o API key) una única vez en pantalla y no debe permitir consultarlo nuevamente después de esa visualización, solo su regeneración.
+- Si un socio necesita rotar sus credenciales, el sistema debe permitir generar unas nuevas sin interrumpir las transacciones en curso, manteniendo las credenciales anteriores vigentes durante un período de transición configurable antes de revocarlas.
+
 
 ### Revisión INVEST
 
@@ -412,6 +417,8 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 - Cuando el usuario selecciona una póliza en modo sin conexión, debe poder ver: número de póliza, tipo de seguro, vigencia (fecha de inicio y fin), coberturas incluidas con sus montos asegurados, y datos del asegurado principal.
 - Cuando el dispositivo recupera conexión a internet mientras la aplicación está en uso, la sincronización de datos debe iniciarse automáticamente en segundo plano sin interrumpir la experiencia del usuario; al completarse, debe actualizarse el indicador de "Última sincronización".
 - Cuando la sincronización automática detecta cambios en alguna póliza (modificaciones, renovaciones, cancelaciones), la aplicación debe mostrar una notificación dentro de la app informando al usuario sobre los cambios.
+- Cuando la información almacenada localmente supere un tiempo máximo sin sincronizar (por ejemplo, 30 días), la aplicación debe advertir al usuario que los datos mostrados podrían estar desactualizados, sin impedirle consultarlos.
+- Los datos de pólizas y coberturas almacenados en el dispositivo para consulta sin conexión deben guardarse cifrados en el almacenamiento local, de modo que no queden expuestos si el dispositivo es perdido, robado o accedido sin autorización.
 
 ### Revisión INVEST
 
@@ -447,6 +454,8 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 - El registro de auditoría debe incluir, como mínimo: fecha y hora de la solicitud de suscripción (con zona horaria), versión del motor de rating utilizado, lista de fuentes de datos consultadas (Open Finance, Open Data, KYC) con el valor devuelto por cada fuente, reglas de rating aplicadas con su orden de ejecución y el valor de salida de cada regla, prima calculada y decisión final (aceptado / rechazado / diferido con motivo).
 - Cuando se calcula un perfil de riesgo y cuando se genera una oferta, el registro de auditoría debe conservar su linaje: fuentes consultadas con el valor devuelto por cada una, reglas de rating aplicadas en su orden de ejecución con el valor de salida de cada una y versión del motor, de modo que el precio y la decisión puedan reconstruirse después desde el registro.
 - El registro de auditoría debe ser de solo lectura; el sistema no debe permitir modificación de ningún campo.
+-El acceso al registro de auditoría debe quedar restringido a roles autorizados (por ejemplo, analista de operaciones, actuaría, cumplimiento), y cada consulta realizada debe quedarse registrada a su vez (quién consultó, qué póliza y cuándo), como evidencia de trazabilidad sobre el propio proceso de auditoría.
+-El registro de auditoría debe conservarse íntegro durante todo el período exigido por la regulación aplicable (habeas data y normas del sector asegurador), sin posibilidad de eliminación aunque la póliza asociada sea cancelada o el cliente ya no esté activo.
 
 ### Revisión INVEST
 
@@ -482,6 +491,8 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 - Cuando el analista lo indica, el sistema debe permitir reintentar el paso fallido o gestionar el caso manualmente, y la acción debe quedar registrada con su autor y fecha.
 - La vista debe permitir filtrar por estado y por rango de fechas; cuando no hay emisiones en el filtro, debe mostrarse vacía sin errores.
 - Las emisiones que fluyen sin excepciones no deben requerir ninguna acción del analista.
+- Cuando una excepción supere un tiempo máximo sin ser atendida por un analista (por ejemplo, 30 minutos), el sistema debe escalarla automáticamente (alerta, cambio de prioridad o notificación a un responsable) para evitar que quede indefinidamente sin resolver.
+- Cuando el analista reintenta el paso fallido de una emisión, el sistema debe garantizar que la operación sea idempotente, de modo que no se genere una emisión duplicada, un doble cobro o una notificación repetida al cliente si el reintento coincide con un proceso automático que ya se estaba ejecutando.
 
 ### Revisión INVEST
 
@@ -516,6 +527,8 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 - Cuando la cotización está vencida, el sistema no debe permitir formalizar la compra y debe ofrecer generar una nueva cotización.
 - Cuando la compra se formaliza, debe dispararse el flujo de emisión (F1.3, HU-W1.3-04) sin pasos manuales adicionales.
 - La formalización debe quedar registrada con el asesor que la realizó, la fecha y la cotización de origen.
+- Cuando el asesor formaliza la compra en nombre del cliente, el sistema debe registrar el consentimiento explícito del cliente para la contratación (por ejemplo, aceptación verbal grabada, firma remota o código de confirmación enviado al cliente), de modo que la compra quede respaldada y no dependa únicamente de la palabra del asesor.
+- Si dos asesores intentan formalizar la misma cotización simultáneamente, el sistema debe garantizar que solo una formalización se complete exitosamente y bloquear o rechazar la segunda, evitando la doble emisión de una misma póliza.
 
 ### Revisión INVEST
 
@@ -550,6 +563,8 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 - Cuando el asegurado acepta, deben ejecutarse el cobro y la emisión del certificado renovado reutilizando el flujo de emisión (F1.3, HU-W1.3-04), y la vigencia debe extenderse sin interrupción de la cobertura.
 - Cuando la póliza no está dentro de la ventana de renovación, la opción de renovar no debe estar disponible.
 - Cuando el pago falla, la renovación debe quedar como excepción visible para operaciones (HU-W1.3-04), sin perder la solicitud del asegurado.
+- Cuando el asegurado no responde antes del cierre de la ventana de renovación, el sistema debe registrar la póliza como no renovada y notificarle (por ejemplo, por correo o push) que su cobertura ha finalizado, indicando si aplica algún período de gracia.
+- Cuando el pago de la renovación falla, el sistema debe permitir al asegurado reintentarlo con otro medio de pago dentro de un plazo definido antes de dar la póliza por no renovada, sin generar una nueva solicitud ni duplicar el registro ya creado.
 
 ### Revisión INVEST
 
