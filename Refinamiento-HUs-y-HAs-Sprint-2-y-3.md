@@ -664,14 +664,18 @@ Comprobable | Los cinco criterios son verificables: los cuatro primeros de forma
 | Responsable de la revisión | Nombre: |
 |---|---|
 
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+
+| Responsable de la revisión | Nombre: Maycol Avendaño |
+|---|---|
+
+|Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto
+-- | -- | -- | --
+Independiente | La historia captura y radica la solicitud de forma autocontenible; no requiere que la aplicación del endoso (HU-W1.4-02, ítem 4 de 21) esté construida para poder cerrarse, ya que el flujo termina en "radicada" y deja el procesamiento a la siguiente historia. | Cumple | Ninguno.
+Negociable | La descripción plantea el objetivo de autogestión sin fijar mecanismos de UI; el mockup ilustra el flujo pero no cierra la solución de captura por tipo de cambio. | Cumple | Ninguno.
+Valiosa | Valor claro: reduce dependencia del asesor para cambios simples y mejora la experiencia de autoservicio del asegurado, alineado con la propuesta de valor de autogestión del caso. | Cumple | Ninguno.
+Estimable | 3 SP es razonable para un formulario con selección de tipo de cambio, captura, validación y consulta de estado, siendo comparable en complejidad a otras historias de 3 SP del mismo sprint. | Cumple | Ninguno.
+Pequeña | El alcance cubre selección del tipo de cambio, captura, radicación, validación y consulta de estado — cohesivo en torno a una sola acción de negocio (solicitar un cambio) y acotado para 3 SP. | Cumple | Ninguno.
+Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por tipo de cambio, confirmación con identificador y estados, validación de datos incompletos, y restricción de acceso solo al titular. | Cumple | Ninguno.|
 
 ## HU-W1.4-02 — Aplicación controlada del endoso
 
