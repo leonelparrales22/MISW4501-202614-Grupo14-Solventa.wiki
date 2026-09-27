@@ -1139,7 +1139,7 @@ Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por
 | ID | HU-M2.4-01 |
 | Orden de implementación (Sprint 3) | 17 de 21 |
 | Épica / feature | Épica 2 Móvil — Reporte y seguimiento de siniestros en campo / F2.4 — Consulta del estado del siniestro |
-| Estimación | 3 SP |
+| Estimación | 5 SP |
 | Prioridad (MoSCoW) | Should |
 | Mockups | [- Línea de tiempo](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=42-1936): Etapas del siniestro, etapa actual y fechas. <br> [- Siniestro paramétrico resuelto automáticamente](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=42-2079): Parámetro objetivo y valor que generó el pago. <br> [- Detalle del siniestro sin conexión](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=42-2213): Última versión sincronizada localmente, con indicador de última actualización. |
 
@@ -1150,7 +1150,7 @@ Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por
 - Cuando el cliente autenticado con un siniestro radicado ingresa a "Mis siniestros" y lo selecciona, la app debe mostrar una línea de tiempo con las etapas del siniestro, las etapas cumplidas resaltadas, la etapa actual identificada y la fecha y hora de cada una.
 - Cuando el siniestro se encuentra en la etapa "en evaluación", el sistema debe mostrar la fecha de inicio de la evaluación y el tiempo estimado de resolución, si está disponible.
 - Cuando un siniestro paramétrico es resuelto automáticamente por un evento externo, la línea de tiempo debe identificar la resolución como automática —distinguiéndola con un rótulo o ícono específico de un siniestro evaluado manualmente— y mostrar el parámetro objetivo y el valor que generó el pago.
-- Cuando el backend de consulta responde en modo degradado —*fallback* a la caché de lectura según el mecanismo de HA-L02—, la línea de tiempo debe mostrarse marcada como desactualizada (`stale`), sin que la latencia percibida supere el presupuesto p95 ≤ 2 s validado en el experimento EC-L02.
+- Cuando la consulta presenta información potencialmente desactualizada, la línea de tiempo debe indicarlo de forma visible e incluir la fecha y hora de su última actualización.
 - Cuando el dispositivo no tiene conexión a internet, la app debe mostrar la última versión sincronizada localmente de la línea de tiempo junto con un indicador de "última actualización", distinguiendo este caso del anterior (degradación del backend con conectividad presente).
 
 ### Revisión INVEST
@@ -1160,14 +1160,12 @@ Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
-
-## HU-M3.3-01 — Notificación por cambio de etapa del siniestro
+| Independiente | Consume datos de siniestros y puede validarse con casos de prueba y respuestas simuladas, sin ejecutar el recorrido completo de radicación o pago. | Cumple | Prueba autónoma con siniestro manual, paramétrico, actualizado y potencialmente desactualizado. |
+| Negociable | El criterio de modo degradado imponía una táctica de caché y un presupuesto propio de la historia de arquitectura. | Por ajustar | Ajuste aplicado: el criterio describe solo la señal visible de información potencialmente desactualizada y su hora de actualización; la táctica y la latencia se mantienen en HA-L02. |
+| Valiosa | Permite al asegurado conocer el avance y resultado de su siniestro sin llamadas, incluso con información no actualizada o sin red. | Cumple | Cubre la consulta de línea de tiempo, resolución paramétrica y última versión disponible. |
+| Estimable | La estimación original de 3 SP era baja para los estados normal, paramétrico, potencialmente desactualizado y sin conexión. | Por ajustar | Ajuste aplicado: estimación actualizada a 5 SP. |
+| Pequeña | Se limita a presentar una línea de tiempo y sus estados; no construye la caché, el servicio de consulta ni la sincronización de los datos de origen. | Cumple | La arquitectura de lectura queda fuera del alcance funcional. |
+| Comprobable | La información potencialmente desactualizada no tenía hora de referencia y mezclaba una medida de arquitectura con un resultado visual. | Por ajustar | Ajuste aplicado: se verifica indicador visible y fecha/hora de última actualización, además de los casos normal, paramétrico y sin conexión. |## HU-M3.3-01 — Notificación por cambio de etapa del siniestro
 
 | Campo | Detalle |
 |---|---|
@@ -1182,11 +1180,11 @@ Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por
 
 **Criterios de aceptación.**
 
-- Cuando un siniestro radicado pasa a la etapa "en evaluación", el cliente debe recibir una notificación push indicando dicho cambio.
-- Cuando un siniestro es aprobado, el cliente debe recibir una notificación push indicando la aprobación y, si aplica, el monto aprobado.
-- Cuando se ejecuta el desembolso de la indemnización, el cliente debe recibir una notificación push confirmando el pago, con el monto y la fecha de desembolso.
+- Cuando un siniestro radicado pasa a la etapa "en evaluación", el cliente debe recibir una notificación push que indique dicho cambio y quedar disponible en el centro de notificaciones en un máximo de 60 segundos desde la transición.
+- Cuando un siniestro es aprobado, el cliente debe recibir una notificación push indicando la aprobación y, si aplica, el monto aprobado, disponible en el centro de notificaciones en un máximo de 60 segundos desde la transición.
+- Cuando se ejecuta el desembolso de la indemnización, el cliente debe recibir una notificación push confirmando el pago, con el monto y la fecha de desembolso, disponible en el centro de notificaciones en un máximo de 60 segundos desde la transición.
 - Cuando la aplicación está cerrada o en segundo plano, el sistema operativo debe mostrar la notificación push igualmente, respetando los permisos otorgados, y la notificación debe quedar disponible en el centro de notificaciones al reingresar.
-- La etapa comunicada en la notificación debe coincidir siempre con la etapa mostrada en la línea de tiempo del siniestro (HU-M2.4-01), sin desincronización.
+- Cada notificación debe indicar la etapa y la fecha y hora de la transición que la originó; al abrirla, debe llevar a la línea de tiempo actual del siniestro.
 
 ### Revisión INVEST
 
@@ -1195,14 +1193,12 @@ Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
-
-## HU-M3.2-01 — Alertas anticipadas de vencimiento de póliza
+| Independiente | Consume eventos de cambio de etapa, pero se desarrolla y prueba con eventos simulados sin depender de la ejecución completa de evaluación o pago. | Cumple | Pruebas con transiciones a En evaluación, Aprobado y Pagado. |
+| Negociable | Define el resultado para el cliente y no impone proveedor de notificaciones ni mecanismo de entrega. | Cumple | El canal push y el centro de notificaciones son resultados visibles, no decisiones de infraestructura. |
+| Valiosa | Mantiene informado al asegurado de forma proactiva y reduce la necesidad de consultar manualmente o llamar. | Cumple | Cada etapa relevante queda comunicada con acceso al detalle actual. |
+| Estimable | Los tres eventos, el centro de notificaciones y el acceso a la línea de tiempo delimitan un alcance coherente con 3 SP. | Cumple | No incluye la evaluación ni el desembolso que producen los eventos. |
+| Pequeña | Se restringe a notificar cambios de etapa; no incorpora reglas de negocio del siniestro ni cálculo de pagos. | Cumple | Las historias de evaluación y pago permanecen separadas. |
+| Comprobable | Faltaban un tiempo máximo de entrega y una definición estable para una notificación histórica cuando el estado cambia nuevamente. | Por ajustar | Ajuste aplicado: máximo de 60 segundos y registro de la etapa con fecha/hora de la transición que originó cada notificación. |## HU-M3.2-01 — Alertas anticipadas de vencimiento de póliza
 
 | Campo | Detalle |
 |---|---|
@@ -1229,14 +1225,12 @@ Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
-
-## HU-W3.2-01 — Resumen del tablero para socios
+| Independiente | Se prueba con pólizas activas y fechas simuladas; no requiere construir el flujo de renovación en la misma historia. | Cumple | Pruebas con pólizas en los hitos de 30, 15 y 5 días. |
+| Negociable | Fija hitos y resultados de negocio sin imponer proveedor de push, tarea programada ni mecanismo de deduplicación. | Cumple | La solución técnica permanece abierta. |
+| Valiosa | Da al asegurado tiempo suficiente para decidir una renovación o ajuste de cobertura antes del vencimiento. | Cumple | Las alertas anticipadas reducen el riesgo de pérdida de cobertura. |
+| Estimable | Los tres hitos, la no repetición y la suspensión tras la renovación definen los escenarios necesarios. | Cumple | 3 SP son coherentes con una notificación programada y persistida. |
+| Pequeña | Se limita a alertas de vencimiento; no renueva la póliza ni modifica sus condiciones. | Cumple | La renovación queda fuera de esta historia. |
+| Comprobable | Los hitos temporales, la deduplicación, la renovación previa y la disponibilidad en segundo plano se pueden verificar con reloj y pólizas de prueba. | Cumple | Casos de prueba para 30, 15 y 5 días, repetición y póliza renovada. |## HU-W3.2-01 — Resumen del tablero para socios
 
 | Campo | Detalle |
 |---|---|
@@ -1251,8 +1245,8 @@ Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por
 
 **Criterios de aceptación.**
 
-- Cuando el socio accede al tablero, debe ver tarjetas de resumen con: total de cotizaciones solicitadas, total de pólizas emitidas y tasa de conversión (pólizas / cotizaciones × 100), correspondientes al rango de fechas seleccionado.
-- Cuando el socio cambia el rango de fechas (hoy, últimos 7 días, últimos 30 días, rango personalizado), las métricas deben actualizarse.
+- Cuando el socio accede al tablero, debe ver tarjetas de resumen con: total de cotizaciones solicitadas, total de pólizas emitidas y tasa de conversión (pólizas emitidas / cotizaciones solicitadas × 100), correspondientes al rango de fechas seleccionado; cuando no existan cotizaciones, la tasa debe mostrarse como 0 %.
+- Cuando el socio cambia el rango de fechas (hoy, últimos 7 días, últimos 30 días o rango personalizado), las métricas deben actualizarse; el rango personalizado debe incluir la fecha inicial y la fecha final y no permitir una fecha inicial posterior a la final.
 - Cuando el rango de fechas seleccionado no tiene datos, el sistema debe mostrar el valor "0" en las métricas, sin mostrar errores.
 - Los datos mostrados deben corresponder únicamente al socio autenticado —identificado por las claims de titularidad verificadas por HA-S01—; en ningún caso se deben exponer datos de otros socios.
 
@@ -1263,14 +1257,12 @@ Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
-
-## HU-W3.2-03 — Disponibilidad y tiempos de respuesta de la API
+| Independiente | Puede construirse y probarse con datos agregados de un socio de prueba, sin depender del tablero técnico ni de otros socios. | Cumple | Prueba autónoma con métricas de un único socio y distintos rangos. |
+| Negociable | Define las métricas y el aislamiento de datos sin fijar base de datos, motor analítico ni implementación del tablero. | Cumple | La fórmula y los filtros son reglas observables de negocio. |
+| Valiosa | Permite al socio entender el rendimiento de su integración y tomar decisiones basadas en cotizaciones, pólizas y conversión. | Cumple | Aporta valor directo al canal B2B. |
+| Estimable | El rango personalizado y el caso sin cotizaciones no definían sus límites ni el resultado de la conversión. | Por ajustar | Ajuste aplicado: el rango incluye fecha inicial y final, valida su orden y la conversión es 0 % cuando no hay cotizaciones. |
+| Pequeña | Solo presenta un resumen agregado por rango; no implementa el detalle técnico ni gestión de credenciales del socio. | Cumple | 3 SP son coherentes con tarjetas, filtros y estado sin datos. |
+| Comprobable | La fórmula tenía una división indefinida con cero cotizaciones y el rango personalizado era ambiguo. | Por ajustar | Ajuste aplicado: criterios verificables para 0 % y para fecha inicial/final válidas. |## HU-W3.2-03 — Disponibilidad y tiempos de respuesta de la API
 
 | Campo | Detalle |
 |---|---|
@@ -1285,11 +1277,11 @@ Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por
 
 **Criterios de aceptación.**
 
-- Cuando el socio accede a la sección de desempeño técnico del tablero, debe ver el estado actual de disponibilidad de la API (operativo / degradado / no disponible) y el tiempo de respuesta promedio del período seleccionado.
+- Cuando el socio accede a la sección de desempeño técnico del tablero, debe ver el estado actual de disponibilidad de la API (operativo cuando no hay incidentes activos, degradado cuando un incidente afecta el SLO y no disponible cuando impide atender la API), el porcentaje de disponibilidad y la latencia p95 del período seleccionado.
 - Cuando el estado de disponibilidad es "degradado" o "no disponible", el indicador debe resaltarse visualmente de forma diferenciada respecto al estado normal, para que el socio lo identifique de inmediato.
 - Cuando el socio selecciona un período en el tablero, debe poder ver el historial de incidentes de disponibilidad ocurridos en ese período, con fecha, hora de inicio, duración y estado de resolución de cada uno.
 - Cuando no se han registrado incidentes en el período seleccionado, el sistema debe mostrar un mensaje indicando que la integración operó sin interrupciones.
-- Las métricas mostradas deben derivarse de los mismos indicadores de disponibilidad y latencia que Solventa monitorea internamente sobre el canal embebido (HA-L01), de modo que lo que ve el socio sea consistente con el SLO comprometido para su integración.
+- Las métricas mostradas deben usar las mismas definiciones de medición y fuente de datos del SLO comprometido para la integración, de modo que lo que ve el socio sea consistente con ese SLO.
 
 ### Revisión INVEST
 
@@ -1298,9 +1290,9 @@ Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Consume telemetría de la integración, pero la vista puede validarse con métricas e incidentes de prueba sin construir el recorrido de cotización. | Cumple | Prueba autónoma con datos de disponibilidad, latencia e incidentes del socio. |
+| Negociable | Describe lo que el socio debe observar y no obliga una herramienta específica de monitoreo ni un proveedor de métricas. | Cumple | La fuente e instrumentación técnica quedan abiertas. |
+| Valiosa | Da al socio visibilidad de degradaciones y de los incidentes que afectan su integración, reduciendo diagnósticos a ciegas. | Cumple | Alinea la información del tablero con el servicio comprometido. |
+| Estimable | El tiempo promedio y los estados no tenían una definición común con el SLO, lo que dejaba incierto qué datos consumir y mostrar. | Por ajustar | Ajuste aplicado: porcentaje de disponibilidad, latencia p95 y estados definidos por incidente activo y afectación del SLO. |
+| Pequeña | Se limita a una vista de estado, métricas e historial; no implementa el monitoreo ni resuelve los incidentes. | Cumple | 5 SP cubren la integración y visualización de telemetría existente. |
+| Comprobable | No era posible validar de forma consistente un promedio no alineado al SLO ni el significado de cada estado. | Por ajustar | Ajuste aplicado: pruebas con incidente ausente, incidente que afecta el SLO e indisponibilidad, además de porcentaje de disponibilidad y p95 por período. |
