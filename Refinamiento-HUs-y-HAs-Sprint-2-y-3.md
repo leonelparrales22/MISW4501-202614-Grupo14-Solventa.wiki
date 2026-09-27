@@ -566,6 +566,290 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Comprobable |  |  |  |
 
 
+## HU-W2.1-04 — Edición de la radicación devuelta
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W2.1-04 |
+| Orden de implementación (Sprint 3) | 9 de 21 |
+| Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.1 — Radicación y seguimiento de siniestros por el asegurado |
+| Estimación | 3 SP |
+| Prioridad (MoSCoW) | Should |
+| Mockups | [- Edición de la radicación devuelta](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=24-1340): muestra el motivo de devolución, los soportes solicitados y el reenvío de la radicación. <br> [- Detalle y estado del siniestro](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=25-1591): refleja la etapa y el historial del caso. |
+
+**Descripción.** Como cliente con una radicación devuelta, quiero corregir sus datos y completar los soportes solicitados sin perder lo que ya reporté, para reenviarla a revisión sin tener que crear otro siniestro.
+
+**Criterios de aceptación.**
+
+- Cuando el cliente abre uno de sus casos en estado **Devuelto al cliente**, debe ver el motivo de la devolución, los datos previamente diligenciados, los soportes ya adjuntos y los soportes o datos solicitados por el asesor.
+- El cliente debe poder modificar los datos habilitados y adjuntar o reemplazar los soportes solicitados; la información y los archivos que no cambie deben conservarse.
+- Antes de reenviar, el sistema debe validar los datos requeridos y los soportes obligatorios del tipo de siniestro, e identificar concretamente lo que aún falta.
+- Cuando el cliente reenvía una radicación válida, el caso debe pasar a estado **Activo** para una nueva revisión del asesor, conservando el mismo número de radicado.
+- Cada reenvío debe registrar fecha y hora, el cliente que lo realizó y los campos o soportes modificados; el cliente solo puede editar sus propios casos devueltos.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W2.2-02 — Cola de trabajo ordenada por prioridad
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W2.2-02 |
+| Orden de implementación (Sprint 3) | 10 de 21 |
+| Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.2 — Priorización automática de siniestros entrantes (triage) |
+| Estimación | 2 SP |
+| Prioridad (MoSCoW) | Should |
+| Mockups | [- Cola de siniestros por prioridad](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=35-3351): lista de casos con nivel de triage, monto estimado, estado, tiempo de espera e indicadores por nivel. |
+
+**Descripción.** Como analista de operaciones, quiero consultar la cola de siniestros en evaluación ordenada automáticamente por prioridad, para atender primero los casos más urgentes sin reorganizar la lista manualmente.
+
+**Criterios de aceptación.**
+
+- Cuando el analista autorizado abre la cola, debe ver únicamente los siniestros en estado **En evaluación**, con su nivel de triage, fecha y hora de radicación, monto estimado, estado y tiempo de espera.
+- La cola debe ordenar los casos por **Triage 1**, luego **Triage 2** y finalmente **Triage 3**; dentro de un mismo nivel, debe aparecer primero el caso con mayor tiempo de espera desde su radicación.
+- Cuando un caso recibe o cambia su nivel de triage, su posición debe actualizarse en la siguiente consulta de la cola, sin requerir una reordenación manual del analista.
+- Cuando no existan casos en evaluación, la cola debe mostrar un estado vacío sin errores y sin indicadores con datos ficticios.
+- Solo los analistas de operaciones autorizados pueden consultar la cola; un usuario sin ese rol no debe acceder a los datos de los casos.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W2.3-01 — Asignación de prestador más cercano
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W2.3-01 |
+| Orden de implementación (Sprint 3) | 11 de 21 |
+| Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.3 — Asignación y seguimiento de peritos y talleres |
+| Estimación | 8 SP |
+| Prioridad (MoSCoW) | Should |
+| Mockups | Pendiente — el prototipo actual no contiene una pantalla de selección de prestador, mapa de cobertura ni excepción de prestadores indisponibles. |
+
+**Descripción.** Como analista de operaciones, quiero que los siniestros que requieren atención en sitio se asignen al prestador disponible más cercano con la especialidad requerida, para iniciar la intervención oportunamente.
+
+**Criterios de aceptación.**
+
+- Cuando un siniestro requiere evaluación en sitio, el sistema debe usar las coordenadas del incidente; si estas no están disponibles, el analista debe poder registrar la dirección del incidente como alternativa antes de buscar prestadores.
+- La búsqueda debe considerar únicamente prestadores disponibles y con la especialidad requerida para el tipo de siniestro.
+- Cuando existen varios prestadores elegibles, el sistema debe proponer el de menor distancia al incidente, calculada desde la ubicación del caso hasta la ubicación registrada del prestador.
+- Cuando no existe un prestador elegible dentro del radio inicial configurado, el sistema debe ampliar el radio de búsqueda de forma progresiva y conservar el registro de cada intento.
+- Cuando se confirma la asignación, el caso debe registrar el prestador, la fecha y hora, la distancia calculada y la ubicación del incidente que se compartió; el prestador debe recibir la información necesaria para desplazarse al sitio.
+- Si no se encuentra un prestador disponible después de agotar el radio configurado, el caso debe quedar **Pendiente de asignación** y el analista debe ver el motivo, sin asignar un prestador que no cumpla los criterios.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-M2.3-01 — Solicitud de asistencia (GPS + llamada)
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-M2.3-01 |
+| Orden de implementación (Sprint 3) | 12 de 21 |
+| Épica / feature | Épica 2 Móvil — Reporte y seguimiento de siniestros en campo / F2.3 — Solicitud de asistencia con prestadores cercanos |
+| Estimación | 2 SP |
+| Prioridad (MoSCoW) | Should |
+| Mockups | Parcial — [- Permisos de cámara y ubicación](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=48-2293) cubre la explicación del permiso de ubicación. Faltan las pantallas específicas de solicitud de asistencia, confirmación de ubicación y apertura de llamada. |
+
+**Descripción.** Como asegurado que sufre un percance en sitio, quiero solicitar asistencia desde la aplicación enviando mi ubicación e iniciando una llamada con Solventa, para recibir atención por voz mientras se gestiona la ayuda.
+
+**Criterios de aceptación.**
+
+- Cuando el asegurado selecciona **Solicitar asistencia**, la aplicación debe verificar el permiso de ubicación y el servicio de localización; si falta alguno, debe explicar por qué se requiere y solicitarlo mediante el flujo del sistema operativo.
+- Cuando obtiene una ubicación, la aplicación debe registrar una solicitud con la póliza seleccionada, fecha y hora UTC, latitud, longitud y precisión, y mostrar al asegurado que la ubicación fue enviada.
+- Al crear la solicitud, la aplicación debe abrir el marcador nativo del dispositivo con la línea de atención de Solventa para que el asegurado pueda iniciar la llamada sin buscar el número.
+- Si el asegurado rechaza el permiso, el GPS está apagado o no se obtiene una ubicación, la aplicación debe informar que no fue posible compartirla y aun así debe permitir abrir el marcador para no bloquear la atención.
+- El asegurado solo puede solicitar asistencia para una de sus pólizas activas; cada solicitud debe quedar registrada con su resultado de ubicación (enviada o no disponible).
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W2.3-03 — Atención de solicitudes de asistencia entrantes
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W2.3-03 |
+| Orden de implementación (Sprint 3) | 13 de 21 |
+| Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.3 — Asignación y seguimiento de peritos y talleres |
+| Estimación | 3 SP |
+| Prioridad (MoSCoW) | Should |
+| Mockups | Pendiente — el prototipo actual no contiene la bandeja de solicitudes de asistencia, el mapa del asegurado ni el estado de despacho. |
+
+**Descripción.** Como analista de operaciones, quiero atender las solicitudes de asistencia entrantes con la ubicación del asegurado y una sugerencia de prestador, para despachar la ayuda mientras se brinda atención telefónica.
+
+**Criterios de aceptación.**
+
+- Cuando se registra una solicitud de asistencia desde la aplicación, debe aparecer en la bandeja de solicitudes entrantes en un máximo de 60 segundos, con póliza, fecha y hora, estado de ubicación y un mapa cuando existan coordenadas.
+- Al abrir una solicitud, el analista debe ver la información necesaria para atenderla y la sugerencia de prestador resultante de distancia, disponibilidad y especialidad.
+- Cuando el analista confirma el despacho, el prestador debe recibir el caso con la ubicación disponible y la solicitud debe pasar a estado **Despachada**, registrando la fecha y hora y el prestador seleccionado.
+- Cuando la solicitud se resuelve por otro medio durante la atención, el analista debe poder cerrarla con un motivo obligatorio, sin despachar un prestador.
+- Cada solicitud atendida debe conservar el analista que la gestionó, las decisiones tomadas y sus fechas y horas para trazabilidad.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W2.3-02 — Seguimiento y cierre del caso
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W2.3-02 |
+| Orden de implementación (Sprint 3) | 14 de 21 |
+| Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.3 — Asignación y seguimiento de peritos y talleres |
+| Estimación | 3 SP |
+| Prioridad (MoSCoW) | Should |
+| Mockups | Pendiente — el prototipo actual no contiene una línea de seguimiento de la intervención del prestador ni la confirmación de cierre del caso. |
+
+**Descripción.** Como analista de operaciones, quiero hacer seguimiento a la intervención del prestador y cerrar el caso cuando termine, para asegurar que la atención en sitio quede resuelta y trazable.
+
+**Criterios de aceptación.**
+
+- Cuando el prestador informa un cambio de estado de su intervención, el caso debe reflejar el nuevo estado, la fecha y hora y la observación o resultado reportado.
+- El analista debe poder consultar el historial cronológico de la asignación, los avances y los soportes o comentarios disponibles de la intervención.
+- Cuando el prestador reporta la intervención finalizada, el analista debe poder cerrar el caso registrando un resultado de cierre obligatorio y la fecha y hora de cierre.
+- Un caso no debe cerrarse si no tiene una intervención finalizada o si el analista no registra el resultado de cierre; debe indicarse qué condición falta.
+- El cierre no aprueba, rechaza ni ejecuta pagos de indemnización: esas decisiones permanecen fuera de esta historia. Cada cierre debe registrar al analista responsable.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-M2.2-02 — Borrador local y sincronización offline
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-M2.2-02 |
+| Orden de implementación (Sprint 3) | 15 de 21 |
+| Épica / feature | Épica 2 Móvil — Reporte y seguimiento de siniestros en campo / F2.2 — Reporte guiado del siniestro paso a paso |
+| Estimación | 8 SP |
+| Prioridad (MoSCoW) | Should |
+| Mockups | Parcial — [- Radicación · Paso 3 Evidencias](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=43-2208) muestra las evidencias del reporte. Faltan los estados de borrador local, sincronización, error y reintento. |
+
+**Descripción.** Como asegurado que reporta un siniestro en una zona con poca o ninguna señal, quiero que la aplicación conserve localmente el formulario y las evidencias y los sincronice al recuperar conexión, para no perder el reporte ni tener que diligenciarlo otra vez.
+
+**Criterios de aceptación.**
+
+- Cuando el dispositivo no tiene conexión, la aplicación debe guardar automáticamente el avance del formulario y las evidencias capturadas como un **Borrador local**, indicando su última actualización.
+- Si la aplicación se cierra o se interrumpe durante el reporte, al abrirla de nuevo el asegurado debe poder continuar desde el último paso guardado, con los datos y evidencias ya registrados.
+- Cuando se recupera la conexión, la aplicación debe iniciar la sincronización en segundo plano, sin bloquear el uso normal de la aplicación, y mostrar el estado de envío del borrador.
+- Cuando el backend confirma la recepción completa, la aplicación debe conservar el número de radicado asignado, mostrar la confirmación y eliminar el estado de borrador local solo después de esa confirmación.
+- Si la sincronización falla, la aplicación debe mantener el borrador, reintentar con esperas crecientes y permitir al asegurado reintentar manualmente; los reintentos no deben crear radicados duplicados.
+- Los borradores y evidencias locales solo deben estar disponibles para el asegurado autenticado que los creó en ese dispositivo.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HA-L02 — Consulta ágil del estado del siniestro en la app móvil
+
+| Campo | Detalle |
+|---|---|
+| ID | HA-L02 |
+| Orden de implementación (Sprint 3) | 16 de 21 |
+| Atributo de calidad | Latencia |
+| Escenario de calidad | [EC-L02 — Consulta de estado de siniestro desde la app móvil](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/EC-L02-%E2%80%94-Consulta-%C3%A1gil-del-estado-del-siniestro) |
+| Habilitador técnico | Caché de lectura del servicio de consulta de siniestros |
+| Estimación | 2 SP |
+| Prioridad | Should · Negocio: Media · Tecnología: Media |
+| Mockups | No aplica — es una historia de arquitectura; su evidencia de interfaz se valida en el escenario EC-L02. |
+
+**Descripción.** Como asegurado autenticado en la aplicación móvil, cuando consulto la línea de tiempo de mi siniestro en operación normal, quiero ver su estado actual y etapas de inmediato, para hacer seguimiento sin depender de llamadas. La consulta debe cumplir una latencia p95 de **2 segundos o menos**.
+
+**Criterios de aceptación.**
+
+- La consulta de la línea de tiempo (estado actual, etapas y fechas) debe completar con una latencia p95 de 2 segundos o menos, medida de extremo a extremo en el recorrido móvil definido en EC-L02.
+- Cuando el servicio de consulta supera su presupuesto de latencia o no responde, debe entregar la última versión disponible en la caché de lectura y marcarla como potencialmente desactualizada.
+- Cada respuesta proveniente de caché debe conservar la fecha y hora de la última actualización para que el cliente pueda distinguirla de una respuesta actual.
+- Cuando el estado del siniestro cambia, la caché debe reflejar el cambio en un máximo de 5 minutos, sin exponer la información de un asegurado a otro.
+- El cumplimiento debe comprobarse mediante una prueba de carga sobre el endpoint de consulta y una prueba instrumentada en el cliente móvil, incluyendo los casos de respuesta normal y de recuperación desde caché.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
 ## HU-M2.4-01 — Consulta y seguimiento del siniestro (móvil)
 
 | Campo | Detalle |
