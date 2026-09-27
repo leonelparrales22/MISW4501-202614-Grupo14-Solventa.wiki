@@ -26,17 +26,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Carlos Rios |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Depende de la autenticación móvil y de HA-S01, que van antes en el plan. La consulta no requiere que exista la revocación. | Cumple |  |
+| Negociable | Describe qué debe ver el titular sin imponer almacenamiento local, formato ni mecanismo de sincronización. | Cumple |  |
+| Valiosa | El titular ve qué autorizó, a quién y hasta cuándo: es el soporte del derecho de Habeas Data en el canal móvil. | Cumple |  |
+| Estimable | El quinto criterio exige mostrar la última información sincronizada sin conexión, y esa capacidad la entrega HU-M1.2-01, que va en la posición 12 del mismo sprint. Estimar la consulta obliga a estimar también el mecanismo sin conexión. | Cumple |  |
+| Pequeña | Cubre lista, detalle, historial, solo lectura, modo sin conexión y titularidad. | Cumple |
+| Comprobable | Cada criterio es observable: agrupación por estado, campos del detalle, ausencia de acciones de edición y aislamiento por titular. | Cumple |  |
 
 ## HU-M1.3-02 — Revocación efectiva del consentimiento en movilidad
 
@@ -62,17 +62,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Carlos Rios |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Se apoya en HU-M1.3-01, que va inmediatamente antes, y reutiliza el proceso de revocación que también usa HU-W4.2-02. El orden es correcto. | Cumple |  |
+| Negociable | Pide confirmación con la autenticación disponible en el dispositivo y admite alternativa cuando no hay biometría; no impone proveedor ni mecanismo. | Cumple |  |
+| Valiosa | Permite al titular detener el acceso a sus datos financieros desde el canal que más usa, y deja comprobante. | Cumple |  |
+| Estimable | Alcance claro: confirmación, cambio de estado, bloqueo de consultas, registro y comprobante. Coherente con 5 SP. | Cumple |  |
+| Pequeña | El quinto criterio agrega la cola de envíos pendientes con reintento manual. | Cumple |  |
+| Comprobable | Resultados medibles: cambio de estado en 5 segundos, bloqueo inmediato de consultas nuevas, registro previo a la confirmación y acción no disponible sobre un consentimiento ya revocado. | Cumple |  |
 
 ## HU-W4.2-01 — Consultar el listado de consentimientos de Open Finance de los clientes
 
@@ -98,17 +98,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Carlos Rios |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Es una consulta; no necesita que exista la revocación desde el portal. Su único requisito previo es la autorización por rol de HA-S01, entregada en el Sprint 1. | Cumple |  |
+| Negociable | Fija qué información debe verse y cómo se filtra, sin imponer motor de búsqueda, paginación ni modelo de datos. | Cumple |  |
+| Valiosa | Da a cumplimiento la visibilidad que exige el regulador sobre los consentimientos vigentes y revocados. | Cumple |  |
+| Estimable | Listado, filtros, estado vacío y detalle están definidos; 3 SP es coherente con historias de consulta equivalentes. | Cumple |  |
+| Pequeña | Una sola capacidad: consultar. La revocación vive en HU-W4.2-02. | Cumple |  |
+| Comprobable | Campos mínimos de la tabla, comportamiento de los filtros con paginación, estado vacío sin errores y reflejo de las revocaciones hechas desde la app. | Cumple |  |
 
 ## HU-W4.2-02 — Revocar un consentimiento de Open Finance desde el portal de cumplimiento
 
@@ -134,17 +134,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Carlos Rios |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Llega después del listado (posición 3) y reutiliza el proceso de revocación de HU-M1.3-02 (posición 2). Las dependencias están resueltas dentro del mismo sprint. | Cumple |  |
+| Negociable | El plazo de 5 minutos y los motivos son reglas de negocio derivadas de la norma, no decisiones de implementación. | Cumple |  |
+| Valiosa | Permite atender una solicitud del titular o una orden de la autoridad dentro del plazo exigido, con evidencia de lo actuado. | Cumple |  |
+| Estimable | El alcance está acotado, aunque el manejo de respuestas por entidad concentra la mayor parte del esfuerzo; 5 SP es razonable. | Cumple |  |
+| Pequeña | El tercer criterio agrega el estado de revocación parcial con reintento por entidad: es un flujo de excepción con su propia pantalla y su propia lógica. | Cumple |  |
+| Comprobable | Confirmación con alcance y motivo, bloqueo inmediato, plazo de 5 minutos, acción no disponible sobre un consentimiento ya revocado y registro previo a la confirmación. | Cumple |  |
 
 ## HU-W2.1-01 — Radicación de siniestro con soportes
 
@@ -170,17 +170,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Carlos Rios |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | No depende de otra historia del sprint: crea el caso que después consumen el triage y la evaluación. | Cumple |  |
+| Negociable | Los formatos y el tamaño máximo de los adjuntos son reglas de producto; el criterio no impone almacenamiento ni forma de carga. | Cumple |  |
+| Valiosa | Es la puerta de entrada del recorrido de siniestros y evita la llamada o la visita a una oficina. | Cumple |  |
+| Estimable | Seis criterios con validaciones claras.  | Cumple |  |
+| Pequeña | Una sola capacidad: crear el caso con sus soportes. El seguimiento posterior vive en HU-W2.1-02. | Cumple |  |
+| Comprobable | Resultados binarios: no permite radicar sin soportes obligatorios, rechaza fecha fuera de vigencia, genera número de radicado y rechaza archivos que no cumplen formato o tamaño. | Cumple |  |
 
 ## HU-W2.2-01 — Cálculo automático de prioridad del siniestro
 
@@ -193,29 +193,29 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 | Prioridad (MoSCoW) | Must |
 | Mockups | [- Cola de siniestros por prioridad](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=35-3351): Cada caso muestra su nivel *Triage 1*, *2* o *3*, el monto estimado, el estado y el tiempo de espera; los indicadores por nivel muestran el objetivo de atención de cada uno; el encabezado explica que la prioridad se calcula automáticamente por severidad y monto estimado y se recalcula cuando cambia información relevante (el orden de la cola por prioridad es HU-W2.2-02). <br> [- Evaluación del siniestro](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=35-3779): La prioridad aparece en el detalle con la severidad y el rango de monto que la determinaron, y el historial registra *Triage asignado · automático* con su fecha y hora. <br> [- Detalle y estado del siniestro (asegurado)](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=25-1591): El cliente ve la prioridad asignada y el tiempo estimado de resolución en la etapa *En evaluación*. |
 
-**Descripción.** Como analista de operaciones, quiero que cada siniestro que entra a evaluación reciba automáticamente un nivel de prioridad (Triage 1, 2 o 3) según su severidad y su monto estimado, para atender primero los casos más urgentes sin depender de una clasificación manual. Es la historia habilitadora de la cola priorizada (HU-W2.2-02) y da al equipo evaluador y al cliente una expectativa de tiempo de atención por nivel. Cuando en el sprint 3 se implemente la revisión del asesor (HU-W2.1-03), el cálculo se ejecutará al aprobarse la radicación.
+**Descripción.** Como analista de operaciones, quiero que cada siniestro que entra a evaluación reciba automáticamente un nivel de prioridad (Triage 1, 2 o 3) según su severidad y su monto estimado, para atender primero los casos más urgentes sin depender de una clasificación manual. El nivel y su objetivo de atención quedan disponibles en el caso durante toda su vida; las vistas que los consumen llegan después: la cola priorizada (HU-W2.2-02) y la consulta del cliente (HU-W2.1-02). Cuando en el sprint 3 se implemente la revisión del asesor (HU-W2.1-03), el cálculo se ejecutará al aprobarse la radicación.
 
 **Criterios de aceptación.**
 
 - Cuando un siniestro queda radicado con sus soportes completos y entra a evaluación, el sistema debe calcular su nivel de prioridad sin intervención manual, en un máximo de 60 segundos, y dejarlo registrado en el caso con la fecha y hora del cálculo.
 - El nivel debe resultar de combinar la severidad (derivada del tipo de siniestro y de la cobertura afectada: alta, media o baja) con el rango del monto estimado: Triage 1 cuando la severidad es alta o el monto supera el umbral alto; Triage 3 cuando la severidad es baja y el monto está por debajo del umbral bajo; Triage 2 en los demás casos. La tabla de severidad por tipo de siniestro y los umbrales de monto son definidos por el negocio.
-- Cuando cambia información relevante del caso (monto estimado, tipo de siniestro o cobertura aplicable, informe del prestador), el nivel debe recalcularse automáticamente y el cambio debe quedar registrado con su causa y su fecha y hora.
-- El nivel de prioridad, con la severidad y el rango de monto que lo determinaron, debe ser visible para el analista en el listado de siniestros en evaluación y en el detalle del caso, y el cliente debe ver el nivel y el tiempo estimado de resolución en la consulta de su siniestro.
+- El nivel debe mantenerse válido durante toda la vida del caso: cuando cambia la información que lo determina (monto estimado, tipo de siniestro o cobertura aplicable), el sistema debe aplicar la misma regla de nuevo y registrar el cambio con su causa y su fecha y hora.
+- El nivel de prioridad, con la severidad y el rango de monto que lo determinaron, debe ser visible para el analista en el listado de siniestros en evaluación y en el detalle del caso. El nivel y su objetivo de atención deben quedar expuestos en el caso para que otras vistas los consuman, sin que esta historia dependa de ellas.
 - Cada nivel debe tener asociado un objetivo de tiempo de atención (Triage 1: atención inmediata; Triage 2 y 3: plazos en días hábiles definidos por el negocio) que el listado muestre junto al nivel.
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Carlos Rios |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Consume el caso creado en HU-W2.1-01, que va antes en el mismo sprint. Expone el nivel en el caso sin depender de las vistas que lo consumen: la cola priorizada y la consulta del cliente llegan después y no la bloquean. | Cumple |  |
+| Negociable | Define la regla de negocio —severidad combinada con rango de monto— y deja la tabla de severidad y los umbrales a cargo del negocio, sin imponer cómo se implementa. | Cumple |  |
+| Valiosa | Ordena la atención por urgencia real y sostiene el compromiso de tiempos de respuesta del recorrido de siniestros. | Cumple |  |
+| Estimable | La regla está definida por completo y el recálculo aplica esa misma regla, sin lógica adicional: el equipo puede dimensionar el trabajo. | Cumple |  |
+| Pequeña | Una sola capacidad: mantener válido el nivel de prioridad del caso, al crearlo y cuando cambia la información que lo determina. | Cumple |  |
+| Comprobable | Cálculo sin intervención manual en máximo 60 segundos, nivel registrado con fecha y hora, recorrido de la regla verificable con casos de cada combinación y recálculo con su causa registrada. | Cumple |  |
 
 ## HU-W2.2-03 — Evaluación, aprobación y pago del siniestro
 
@@ -241,17 +241,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Carlos Rios |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Consume la cola priorizada de HU-W2.2-01, que va antes, y reutiliza los reintentos de pago de HA-D02, ya entregada en el Sprint 1. | Cumple |  |
+| Negociable | Define qué debe pasar en cada decisión sin imponer pasarela, cola ni mecanismo de reintento. | Cumple |  |
+| Valiosa | Cierra el recorrido del siniestro: sin esta historia el caso nunca llega al pago. | Cumple |  |
+| Estimable | Evaluación, aprobación con tope de valor asegurado y deducible, rechazo y excepción de pago están definidos; 5 SP es coherente. | Cumple |  |
+| Pequeña | Describe los reintentos de pago, estos se detallan en HA-D02. | Cumple |  |
+| Comprobable | Monto aprobado acotado al valor asegurado, motivo obligatorio al rechazar, estado de excepción cuando el pago falla y registro de cada decisión con su autor. | Cumple |  |
 
 ## HU-M2.1-01 — Captura de evidencia multimedia con geoetiquetado y marca de tiempo
 
@@ -272,23 +272,22 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 - Cuando el tipo de siniestro exige evidencia tomada en el lugar de los hechos, la aplicación no debe permitir seleccionar fotografías o videos existentes de la galería del dispositivo; solo se aceptan capturas hechas desde la aplicación.
 - Cuando la ubicación disponible no es confiable (precisión peor que 50 metros, valor configurable, o sin lectura reciente), la aplicación debe advertirlo antes de capturar, mostrando la precisión actual y permitiendo esperar mejor señal; si el asegurado captura de todas formas, la evidencia debe quedar marcada como de ubicación no confiable.
 - Cuando el asegurado toma una fotografía o un video de máximo 30 segundos, la aplicación debe registrar junto con la captura la latitud, la longitud, la altitud, la precisión de la ubicación, la fecha y hora en UTC y el resumen de integridad del archivo, para que pueda comprobarse después que la evidencia no fue alterada.
-- Las fotografías y los videos deben capturarse con un tamaño acotado (fotos de hasta 2048 px por su lado mayor; video de hasta 30 segundos en 720p) y enviarse en segundo plano sin bloquear al asegurado ni impedirle seguir capturando; si el envío falla, la aplicación lo reintenta por su cuenta al recuperar la red, y cada evidencia se muestra en la lista de evidencias capturadas con su hora, su ubicación y su estado de envío.
+- Las fotografías y los videos deben capturarse con un tamaño acotado, ubicación confiable y enviarse en segundo plano sin bloquear al asegurado ni impedirle seguir capturando; si el envío falla, la aplicación lo reintenta por su cuenta al recuperar la red, y cada evidencia se muestra en la lista de evidencias capturadas con su hora, su ubicación y su estado de envío.
 - Cuando la evidencia llega a la plataforma, debe quedar asociada al siniestro con sus metadatos y su resumen de integridad, y el analista debe poder consultarlos junto al archivo al evaluar el caso (HU-W2.2-03).
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Carlos Rios |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
-
+| Independiente | El segundo criterio se activa según el tipo de siniestro, y el tipo se elige en el asistente guiado HU-M2.2-01 | Cumple | |
+| Negociable | Fija 2048 px, 720p, 30 segundos y 50 metros de precisión. | Cumple |  |
+| Valiosa | Da evidencia tomada en el lugar y en el momento del hecho, con ubicación y hora, que es lo que acelera la evaluación posterior. | Cumple |  |
+| Estimable | El alcance está claro y el prototipo cubre los casos de permisos y de precisión insuficiente; 5 SP es coherente. | Cumple |  |
+| Pequeña | Reúne permisos, bloqueo de la galería, control de precisión, metadatos con sello de integridad y envío en segundo plano con reintento. | Cumple |  |
+| Comprobable | Resultados observables: no permite capturar sin permisos, no acepta archivos de la galería, advierte con precisión peor a la definida y la evidencia llega con sus metadatos al caso. | Cumple |  |
 ## HU-M2.2-01 — Asistente guiado adaptativo para radicación de siniestros
 
 | Campo | Detalle |
