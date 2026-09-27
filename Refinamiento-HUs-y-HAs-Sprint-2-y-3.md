@@ -444,6 +444,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 - Cuando el usuario ingresa un identificador de póliza válido y realiza la búsqueda, el sistema debe mostrar el registro de auditoría correspondiente.
 - Cuando el usuario ingresa un identificador de póliza que no existe en el sistema, debe mostrarse un mensaje claro indicando que no se encontraron resultados, sin exponer información interna del sistema.
 - El registro de auditoría debe incluir, como mínimo: fecha y hora de la solicitud de suscripción (con zona horaria), versión del motor de rating utilizado, lista de fuentes de datos consultadas (Open Finance, Open Data, KYC) con el valor devuelto por cada fuente, reglas de rating aplicadas con su orden de ejecución y el valor de salida de cada regla, prima calculada y decisión final (aceptado / rechazado / diferido con motivo).
+- Cuando se calcula un perfil de riesgo y cuando se genera una oferta, el registro de auditoría debe conservar su linaje: fuentes consultadas con el valor devuelto por cada una, reglas de rating aplicadas en su orden de ejecución con el valor de salida de cada una y versión del motor, de modo que el precio y la decisión puedan reconstruirse después desde el registro.
 - El registro de auditoría debe ser de solo lectura; el sistema no debe permitir modificación de ningún campo.
 
 ### Revisión INVEST
