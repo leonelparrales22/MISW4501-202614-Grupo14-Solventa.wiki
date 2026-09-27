@@ -289,6 +289,279 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 | Pequeña |  |  |  |
 | Comprobable |  |  |  |
 
+## HU-M2.2-01 — Asistente guiado adaptativo para radicación de siniestros
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-M2.2-01 |
+| Orden de implementación (Sprint 2) | 9 de 16 |
+| Épica / feature | Épica 2 Móvil — Reporte y seguimiento de siniestros en campo / F2.2 — Reporte guiado del siniestro paso a paso |
+| Estimación | 3 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Paso 1 · Identificación](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=43-1925): Primera etapa del asistente. <br> [- Radicado generado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=51-2519): Código único y resumen del caso al confirmar la declaración. <br> [- Avanzar deshabilitado por faltantes](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=51-2686): Validación de campos y evidencia mínima. |
+
+**Descripción.** Como asegurado que necesita reportar un siniestro, quiero contar con un formulario que me guíe paso a paso y que se adapte al tipo de póliza y al incidente ocurrido, para ingresar toda la información necesaria sin omitir datos importantes y poder generar correctamente mi radicado.
+
+**Criterios de aceptación.**
+
+- Al iniciar el reporte, la aplicación debe mostrar las etapas correspondientes al proceso: Identificación → Hechos → Evidencias → Declaración.
+- Cuando el usuario ingrese información en un campo que condicione el flujo, las siguientes preguntas deben ajustarse automáticamente de acuerdo con la categoría del incidente.
+- Si falta un campo obligatorio o no se ha adjuntado la evidencia mínima requerida, el botón para avanzar debe permanecer deshabilitado y mostrar claramente qué información falta.
+- Al completar todas las etapas y confirmar la declaración bajo gravedad de juramento, el sistema debe generar un código único de radicado y mostrar un resumen completo del caso.
+- La aplicación debe mostrar una barra de progreso que permita al usuario conocer en qué etapa del proceso se encuentra y cuánto le falta para finalizar.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-M3.1-01 — Notificación push del pago paramétrico automático
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-M3.1-01 |
+| Orden de implementación (Sprint 2) | 10 de 16 |
+| Épica / feature | Épica 3 Móvil — Notificaciones y experiencia proactiva / F3.1 — Notificación push del pago paramétrico automático |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | Parcial — el prototipo solo tiene pantallas genéricas de notificación: [- Centro de notificaciones](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=53-2691) y [- Push del sistema (pantalla bloqueada)](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=53-2828), compartidas con HU-M3.2-01/HU-M3.3-01. Falta un estado que muestre el contenido específico de un pago paramétrico automático. |
+
+**Descripción.** Como cliente asegurado con una cobertura paramétrica, quiero recibir una notificación cuando se ejecute automáticamente el pago de mi siniestro, con la información relevante del evento y acceso directo al detalle del pago, para enterarme oportunamente de lo ocurrido y consultar la información sin tener que buscarla manualmente en la aplicación.
+
+**Criterios de aceptación.**
+
+- Cuando un evento externo supera el umbral configurado y se ejecuta el pago automático, el cliente debe recibir una notificación push en un tiempo menor o igual a 60 segundos desde la confirmación del pago, la cual debe permanecer disponible en el centro de notificaciones de la app.
+- Cuando la notificación es generada por un pago paramétrico automático, esta debe incluir el monto pagado, la moneda y una referencia breve al evento que originó el pago, permitiendo al cliente identificar qué ocurrió sin necesidad de ingresar a la aplicación.
+- Cuando la aplicación está cerrada o en segundo plano, el sistema operativo debe mostrar la notificación push igualmente, respetando los permisos de notificación otorgados.
+- Cuando el usuario selecciona la notificación push, la aplicación debe abrir directamente el detalle del siniestro o pago correspondiente, sin requerir pasos intermedios de navegación.
+- Cuando el usuario no ha otorgado permisos de notificaciones push, el sistema debe registrar el evento y mostrarlo en el centro de notificaciones dentro de la app en su próximo ingreso.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W3.1-01 — Generación de credenciales para socio nuevo
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W3.1-01 |
+| Orden de implementación (Sprint 2) | 11 de 16 |
+| Épica / feature | Épica 3 Web — Gestión B2B para socios comerciales / F3.1 — Incorporación de socios y gestión de credenciales |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Socios comerciales (listado)](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=40-4257) <br> [- Detalle del socio y credenciales](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=40-4634): Cuota de transacciones asignada y estado de aislamiento de recursos. |
+
+**Descripción.** Como socio comercial nuevo aprobado, quiero que se generen mis credenciales de acceso, para operar con una cuota de transacciones y un aislamiento de recursos propios que no dependan de otros socios.
+
+**Criterios de aceptación.**
+
+- Cuando un socio es aprobado, el sistema debe generar credenciales únicas con una cuota de transacciones asignada y recursos aislados de los demás socios.
+- Cuando el socio excede su cuota asignada, sus peticiones deben limitarse (HTTP 429 con mensaje estándar) sin afectar el consumo de los demás socios activos.
+- Las credenciales generadas deben quedar registradas en el registro de auditoría de suscripción (HU-W4.1-01), con la fecha de generación y el analista o proceso que las emitió.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-M1.2-01 — Consultar pólizas activas y coberturas sin conexión a internet
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-M1.2-01 |
+| Orden de implementación (Sprint 2) | 12 de 16 |
+| Épica / feature | Épica 1 Móvil — Identidad y autoservicio del asegurado en movilidad / F1.2 — Billetera de pólizas con consulta sin conexión |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Mis pólizas (billetera)](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=28-774) <br> [- Mis pólizas sin conexión](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=28-945): Indicador de última sincronización. <br> [- Cambios detectados tras sincronizar](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=28-1133) |
+
+**Descripción.** Como asegurado de Solventa, quisiera consultar el listado de mis pólizas activas y el detalle de las coberturas de cada una desde mi teléfono sin necesidad de conexión a internet, para poder acceder a esta información en el momento de necesitarla —por ejemplo, al presentar un siniestro en un lugar sin señal— sin depender de la disponibilidad de la red.
+
+**Criterios de aceptación.**
+
+- Cuando el asegurado accede a la sección "Mis pólizas" sin conexión a internet, la aplicación debe mostrar las pólizas y coberturas que fueron sincronizadas durante la última sesión con conexión, indicando claramente la fecha y hora de la última sincronización.
+- Cuando el usuario selecciona una póliza en modo sin conexión, debe poder ver: número de póliza, tipo de seguro, vigencia (fecha de inicio y fin), coberturas incluidas con sus montos asegurados, y datos del asegurado principal.
+- Cuando el dispositivo recupera conexión a internet mientras la aplicación está en uso, la sincronización de datos debe iniciarse automáticamente en segundo plano sin interrumpir la experiencia del usuario; al completarse, debe actualizarse el indicador de "Última sincronización".
+- Cuando la sincronización automática detecta cambios en alguna póliza (modificaciones, renovaciones, cancelaciones), la aplicación debe mostrar una notificación dentro de la app informando al usuario sobre los cambios.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W4.1-01 — Buscar y consultar el registro de auditoría de una póliza
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W4.1-01 |
+| Orden de implementación (Sprint 2) | 13 de 16 |
+| Épica / feature | Épica 4 Web — Analítica, cumplimiento y trazabilidad / F4.1 — Auditoría de decisiones de suscripción y pricing |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Auditoría · búsqueda por identificador](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=41-4627) <br> [- Auditoría sin resultados](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=41-5312) <br> [- Registro de auditoría de la suscripción](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=41-4943): Fuentes consultadas, reglas de rating aplicadas y decisión final. |
+
+**Descripción.** Como analista de operaciones, quisiera buscar una póliza por su identificador y consultar el registro completo de auditoría de su proceso de suscripción, para reconstruir con exactitud qué datos de entrada y qué reglas de rating determinaron el precio y la decisión de aceptación o rechazo del riesgo.
+
+**Criterios de aceptación.**
+
+- Cuando el usuario ingresa un identificador de póliza válido y realiza la búsqueda, el sistema debe mostrar el registro de auditoría correspondiente.
+- Cuando el usuario ingresa un identificador de póliza que no existe en el sistema, debe mostrarse un mensaje claro indicando que no se encontraron resultados, sin exponer información interna del sistema.
+- El registro de auditoría debe incluir, como mínimo: fecha y hora de la solicitud de suscripción (con zona horaria), versión del motor de rating utilizado, lista de fuentes de datos consultadas (Open Finance, Open Data, KYC) con el valor devuelto por cada fuente, reglas de rating aplicadas con su orden de ejecución y el valor de salida de cada regla, prima calculada y decisión final (aceptado / rechazado / diferido con motivo).
+- El registro de auditoría debe ser de solo lectura; el sistema no debe permitir modificación de ningún campo.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W1.3-04 — Monitoreo de emisiones y gestión de excepciones
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W1.3-04 |
+| Orden de implementación (Sprint 2) | 14 de 16 |
+| Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.3 — Emisión de la póliza tras la aceptación de la oferta |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Should |
+| Mockups | [- Monitoreo de emisiones](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=31-2707): Vista centralizada con estado en tiempo real. <br> [- Detalle de excepción (modal)](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=35-4168) |
+
+**Descripción.** Como analista de operaciones, quiero consultar en una vista centralizada el estado de las emisiones en curso y sus excepciones (por ejemplo, pago rechazado o dependencia externa caída), para intervenir únicamente cuando el flujo automático no pudo completarse.
+
+**Criterios de aceptación.**
+
+- Cuando el analista accede a la vista, debe ver las emisiones en curso con su estado actual (aceptada, en cobro, activa, notificada, en excepción) reflejado en tiempo real.
+- Cuando una emisión falla (pago rechazado, dependencia externa caída), debe aparecer como excepción con el motivo de la falla.
+- Cuando el analista lo indica, el sistema debe permitir reintentar el paso fallido o gestionar el caso manualmente, y la acción debe quedar registrada con su autor y fecha.
+- La vista debe permitir filtrar por estado y por rango de fechas; cuando no hay emisiones en el filtro, debe mostrarse vacía sin errores.
+- Las emisiones que fluyen sin excepciones no deben requerir ninguna acción del analista.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W1.1-03 — Formalización de la compra en nombre del cliente
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W1.1-03 |
+| Orden de implementación (Sprint 2) | 15 de 16 |
+| Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.1 — Cotización y venta asistida por asesor |
+| Estimación | 3 SP |
+| Prioridad (MoSCoW) | Should |
+| Mockups | [- Formalización de la compra](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=27-1916) <br> [- Cotización vencida (no se puede formalizar)](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=326-7198) <br> [- Compra formalizada y emisión iniciada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=326-6972) |
+
+**Descripción.** Como asesor de Solventa, quiero formalizar la compra del seguro en nombre del cliente a partir de una cotización vigente, para iniciar la emisión de la póliza sin que el cliente tenga que repetir el proceso en otro canal.
+
+**Criterios de aceptación.**
+
+- Cuando el asesor selecciona una cotización vigente del cliente, debe poder confirmar los datos y las condiciones ofertadas y formalizar la compra en nombre del cliente.
+- Cuando la cotización está vencida, el sistema no debe permitir formalizar la compra y debe ofrecer generar una nueva cotización.
+- Cuando la compra se formaliza, debe dispararse el flujo de emisión (F1.3, HU-W1.3-04) sin pasos manuales adicionales.
+- La formalización debe quedar registrada con el asesor que la realizó, la fecha y la cotización de origen.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W1.5-02 — Renovación en línea por el asegurado
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W1.5-02 |
+| Orden de implementación (Sprint 2) | 16 de 16 |
+| Épica / feature | Épica 1 Web — Originación y ciclo de vida de la póliza / F1.5 — Renovación de pólizas |
+| Estimación | 3 SP |
+| Prioridad (MoSCoW) | Should |
+| Mockups | Parcial — [- Renovación en línea](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=21-738) y [- Renovación confirmada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=283-6783) cubren el camino feliz; no existe un frame dedicado para "fuera de la ventana de renovación" ni para "pago fallido". |
+
+**Descripción.** Como asegurado, quiero renovar desde el portal mi póliza próxima a vencer, aceptando las condiciones recotizadas cuando apliquen, para extender mi cobertura sin interrupciones.
+
+**Criterios de aceptación.**
+
+- Cuando el asegurado entra a su póliza próxima a vencer, debe ver las condiciones de la renovación (recotizadas cuando aplique) antes de aceptarla.
+- Cuando el asegurado acepta, deben ejecutarse el cobro y la emisión del certificado renovado reutilizando el flujo de emisión (F1.3, HU-W1.3-04), y la vigencia debe extenderse sin interrupción de la cobertura.
+- Cuando la póliza no está dentro de la ventana de renovación, la opción de renovar no debe estar disponible.
+- Cuando el pago falla, la renovación debe quedar como excepción visible para operaciones (HU-W1.3-04), sin perder la solicitud del asegurado.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
 
 # Sprint 3
 
