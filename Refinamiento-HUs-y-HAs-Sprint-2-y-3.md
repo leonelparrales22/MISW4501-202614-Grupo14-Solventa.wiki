@@ -1,6 +1,294 @@
 # Sprint 2
 
-_Pendiente — Nicolás detalla los ítems 1-8 y Maycol los ítems 9-16 del [plan de trabajo](Plan-de-trabajo-por-sprints), cada uno agrega su sección aquí._
+Las historias se presentan con su **orden de implementación dentro del Sprint 2** (posición X de 16), tomado del orden global de la [priorización](Priorización-Historias-de-usuario) y del [plan de trabajo por sprints](Plan-de-trabajo-por-sprints).
+
+## HU-M1.3-01 — Consulta de consentimientos de Open Finance en movilidad
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-M1.3-01 |
+| Orden de implementación (Sprint 2) | 1 de 16 |
+| Épica / feature | Épica 1 Móvil — Identidad y autoservicio del asegurado en movilidad / F1.3 — Gestión del consentimiento de Open Finance desde el dispositivo |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Privacidad y consentimientos](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=37-1233): Lista separada en *Activos* y *Revocados y vencidos*; cada consentimiento muestra la entidad financiera, la fecha de otorgamiento, la fecha de vencimiento o de revocación, el estado y la última consulta realizada; los revocados muestran el número de su comprobante. <br> [- Detalle del consentimiento](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=37-1418): Identificador, fecha y hora de otorgamiento con el canal y el dispositivo, vencimiento, alcance autorizado, finalidad, última consulta con la oferta que la originó, historial de estados y descarga del comprobante de otorgamiento; la vista es de solo lectura (la única acción, *Revocar consentimiento*, pertenece a HU-M1.3-02). <br> [- Lista sin conexión](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=38-1503): La sección se muestra con la última información sincronizada y el indicador de que no hay conexión. <br> [- Perfil](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=55-3017): Punto de entrada *Privacidad y consentimientos* desde el perfil del asegurado. |
+
+**Descripción.** Como cliente asegurado de Solventa, quiero consultar desde la aplicación móvil los consentimientos de Open Finance que tengo registrados —los que otorgué en el flujo del crédito del banco aliado o en una venta asistida—, para conocer en cualquier momento qué entidades autoricé, con qué alcance y finalidad, hasta cuándo y en qué estado está cada autorización. Es la vista de transparencia que exige el tratamiento de datos con consentimiento informado (RN-02) y la entrada de la revocación desde el dispositivo (HU-M1.3-02).
+
+**Criterios de aceptación.**
+
+- Cuando el asegurado autenticado entra a *Privacidad y consentimientos*, la aplicación debe mostrar sus consentimientos agrupados en activos y en revocados o vencidos, indicando para cada uno la entidad financiera, la fecha de otorgamiento, la vigencia y el estado actual.
+- Cuando el asegurado selecciona un consentimiento, la aplicación debe mostrar su detalle: identificador, entidad autorizada, alcance de los datos autorizados, finalidad, fecha y hora de otorgamiento con el canal por el que se otorgó, vigencia, estado actual e historial de cambios de estado con su fecha y hora.
+- Los consentimientos revocados o vencidos deben consultarse como historial, claramente diferenciados de los activos, con la fecha en que dejaron de estar vigentes y, cuando exista, el comprobante de la revocación.
+- La consulta debe ser de solo lectura: desde estas vistas no debe poder modificarse el alcance, la vigencia ni el estado de un consentimiento; la única acción disponible sobre un consentimiento activo es iniciar su revocación (HU-M1.3-02).
+- Cuando el dispositivo no tiene conexión, la aplicación debe mostrar la última información sincronizada de los consentimientos, indicando que se está consultando sin conexión, y actualizarla automáticamente al recuperarla.
+- Solo el titular autenticado debe ver sus propios consentimientos; la aplicación no debe exponer en ningún caso consentimientos de otros clientes.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-M1.3-02 — Revocación efectiva del consentimiento en movilidad
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-M1.3-02 |
+| Orden de implementación (Sprint 2) | 2 de 16 |
+| Épica / feature | Épica 1 Móvil — Identidad y autoservicio del asegurado en movilidad / F1.3 — Gestión del consentimiento de Open Finance desde el dispositivo |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Detalle del consentimiento](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=37-1418): Acción *Revocar consentimiento* disponible sobre un consentimiento activo. <br> [- Confirmar revocación con biometría](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=37-1519): Hoja inferior que explica el efecto (Solventa deja de consultar de inmediato; las ofertas futuras pueden ser menos personalizadas) y pide confirmar con huella o rostro, con la opción de cancelar. <br> [- Consentimiento revocado y comprobante](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=38-1414): Estado *Revocado*, tiempo en que fue efectivo, hora de la solicitud y hora efectiva, número de comprobante con descarga en PDF y aviso de qué cambia. <br> [- Revocación en cola sin conexión](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=38-1503): La solicitud queda guardada como *pendiente de envío*, ya figura como revocada en el dispositivo, se reintenta con prioridad alta al recuperar señal y permite reintentar manualmente. |
+
+**Descripción.** Como cliente asegurado de Solventa, quiero revocar desde la aplicación móvil un consentimiento activo de Open Finance confirmando con la biometría de mi dispositivo, para ejercer mi derecho de Habeas Data y detener de inmediato el acceso a mis fuentes de información cuando así lo decida. Junto con la revocación desde el portal de cumplimiento (HU-W4.2-02) materializa la obligación de revocación efectiva en un máximo de 5 minutos (RN-02) y responde al escenario de calidad EC-S01.
+
+**Criterios de aceptación.**
+
+- Cuando el asegurado selecciona *Revocar consentimiento* sobre un consentimiento activo, la aplicación debe explicarle el efecto de la revocación y pedirle una confirmación explícita con la autenticación disponible en el dispositivo (biometría o, en su defecto, la contraseña, según HU-M1.1-02).
+- Cuando la autenticación falla o el asegurado cancela, el consentimiento no debe cambiar de estado y la aplicación debe dejarlo en la vista anterior.
+- Cuando la revocación se confirma, el estado del consentimiento debe cambiar a *Revocado* en la aplicación en un máximo de 5 segundos y el sistema debe bloquear de inmediato cualquier consulta nueva a las fuentes autorizadas; la notificación a las entidades financieras se completa dentro del plazo máximo de 5 minutos, con el mismo mecanismo de la revocación desde el portal (HU-W4.2-02).
+- Cada revocación debe quedar registrada de forma inmutable (titular, consentimiento, alcance, fecha y hora de la solicitud, fecha y hora efectiva, canal y dispositivo) antes de que el asegurado reciba la confirmación en pantalla, y debe generar un comprobante descargable con la fecha y hora exactas en que terminó la autorización.
+- Cuando el dispositivo no tiene conexión, la solicitud de revocación debe guardarse localmente, mostrarse como *pendiente de envío* y enviarse automáticamente con prioridad alta al restablecerse la conexión, con la opción de reintentar manualmente; como fecha de la solicitud se conserva la del momento en que el asegurado la confirmó.
+- Un consentimiento revocado o vencido no debe poder revocarse de nuevo: la acción no debe estar disponible sobre él.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W4.2-01 — Consultar el listado de consentimientos de Open Finance de los clientes
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W4.2-01 |
+| Orden de implementación (Sprint 2) | 3 de 16 |
+| Épica / feature | Épica 4 Web — Analítica, cumplimiento y trazabilidad / F4.2 — Gestión de consentimientos de Open Finance (cumplimiento) |
+| Estimación | 3 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Consentimientos Open Finance](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=44-4954): Tabla paginada con el cliente (nombre, documento e identificador del consentimiento), fecha y hora de otorgamiento, vencimiento, estado (*Activo*, *Revocado*, *Vencido*) y alcance con las entidades; filtros por estado, rango de fechas de otorgamiento, entidad y búsqueda por cliente; indicadores de activos, revocados en 30 días, vencidos y revocaciones fuera de plazo; paginación que conserva el filtro al navegar. <br> [- Detalle del consentimiento](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=44-5400): Datos del cliente y del consentimiento (canal de otorgamiento, evidencia inmutable, finalidad, vigencia), alcance detallado, historial de estados con fecha y hora, y entidades financieras autorizadas con su estado y última consulta. <br> Parcial — falta el estado de la tabla sin resultados para el filtro aplicado (tercer criterio). |
+
+**Descripción.** Como analista de operaciones con el rol de cumplimiento, quiero consultar el listado completo de consentimientos de Open Finance otorgados por los clientes, filtrando por estado y por fecha de otorgamiento, y abrir el detalle de cada uno, para tener visibilidad del universo de consentimientos vigentes, auditar el cumplimiento de la normativa de finanzas abiertas y llegar al consentimiento sobre el que debo actuar. Es la entrada de la revocación desde el portal (HU-W4.2-02) y por eso hereda su criticidad.
+
+**Criterios de aceptación.**
+
+- Cuando el usuario de cumplimiento accede a la gestión de consentimientos, debe ver una tabla paginada con, como mínimo: identificación del cliente, identificador del consentimiento, fecha y hora de otorgamiento, fecha de vencimiento, estado actual (activo, revocado o vencido) y alcance autorizado.
+- Cuando el usuario aplica el filtro por estado, por rango de fechas de otorgamiento o ambos, la tabla debe actualizarse mostrando únicamente los registros que cumplen el filtro, y la paginación debe conservar el filtro al navegar entre páginas.
+- Cuando no existen consentimientos para el filtro aplicado, la tabla debe mostrarse vacía con un mensaje que lo indique, sin errores.
+- Cuando el usuario abre un registro, debe ver el detalle completo del consentimiento: datos del cliente, canal y fecha de otorgamiento, finalidad, vigencia, alcance detallado, entidades financieras autorizadas e historial de estados con la fecha y hora de cada cambio.
+- El listado y el detalle deben mostrar el estado real y actualizado del consentimiento: una revocación hecha desde la aplicación móvil (HU-M1.3-02) o desde el portal (HU-W4.2-02) debe verse reflejada en la siguiente consulta.
+- Solo los usuarios del área de operaciones con el rol de cumplimiento deben poder acceder a esta consulta; la autorización por rol se resuelve con el mecanismo de HA-S01.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W4.2-02 — Revocar un consentimiento de Open Finance desde el portal de cumplimiento
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W4.2-02 |
+| Orden de implementación (Sprint 2) | 4 de 16 |
+| Épica / feature | Épica 4 Web — Analítica, cumplimiento y trazabilidad / F4.2 — Gestión de consentimientos de Open Finance (cumplimiento) |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Detalle del consentimiento](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=44-5400): Acción *Revocar consentimiento* disponible solo sobre consentimientos activos, con el recordatorio de las reglas (rol autorizado, plazo de 5 minutos, reintento, no revocable si ya está revocado o vencido). <br> [- Confirmar revocación](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=45-5220): Modal con el cliente, el alcance que se revoca, las entidades, el efecto inmediato sobre las consultas, el motivo (solicitud del cliente u orden regulatoria), la referencia del ticket u orden, la casilla de confirmación del rol y la marca *Efectivo en ≤ 5 min*. <br> [- Revocación parcial y reintento](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=45-5641): Alerta con la entidad que no confirmó dentro de los 5 minutos y la hora en que se agotó el plazo, estado por entidad, reintento manual, efecto inmediato en Solventa, registro de la operación (quién, motivo, referencia, comprobante enviado al cliente) e historial de estados. <br> [- Consentimientos Open Finance](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=44-4954): El consentimiento aparece en el listado con el estado *Revocado* y la fecha de la revocación. |
+
+**Descripción.** Como analista de operaciones con el rol de responsable de cumplimiento, quiero revocar desde el portal el consentimiento de Open Finance de un cliente, para atender de inmediato una solicitud del titular o una orden de la autoridad dentro del plazo máximo de 5 minutos que exige la normativa (RN-02), dejando evidencia de quién lo hizo, por qué y con qué resultado. Es la respuesta del canal web al escenario de calidad EC-S01.
+
+**Criterios de aceptación.**
+
+- Cuando el responsable de cumplimiento elige *Revocar* sobre un consentimiento activo, el sistema debe pedir confirmación explícita mostrando el nombre del cliente, el alcance y las entidades que se revocarán, y debe exigir el motivo (solicitud del cliente u orden regulatoria) y la referencia del caso antes de ejecutar.
+- Cuando el usuario confirma, el sistema debe bloquear de inmediato toda consulta nueva a las fuentes del cliente, enviar la solicitud de revocación a todas las entidades financieras autorizadas y cambiar el estado del consentimiento a *Revocado* cuando todas la confirmen; el proceso completo debe terminar en un máximo de 5 minutos desde la confirmación.
+- Cuando alguna entidad no confirma dentro de los 5 minutos, el sistema debe mostrar una alerta que identifique qué entidades no procesaron la revocación y la hora en que se agotó el plazo, dejar el consentimiento en estado *Revocación parcial* y permitir reintentar manualmente solo con las entidades pendientes, sin repetir la revocación en las que ya confirmaron.
+- Cuando el consentimiento ya está en estado *Revocado* o *Vencido*, la acción de revocar no debe estar disponible y, si se intenta por otra vía, el sistema debe rechazarla con un mensaje informativo.
+- Cada revocación debe quedar registrada de forma inmutable (quién la solicitó, cuándo, motivo, referencia, alcance y respuesta de cada entidad con su hora) antes de mostrar la confirmación en pantalla; el cliente debe recibir el comprobante con la fecha y hora de la revocación por su canal de contacto configurado y el nuevo estado debe verse en su aplicación móvil (HU-M1.3-01).
+- Solo los usuarios con el rol de responsable de cumplimiento deben poder ejecutar la revocación; cualquier otro rol debe recibir un rechazo de autorización (HA-S01) sin que la operación se ejecute.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W2.1-01 — Radicación de siniestro con soportes
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W2.1-01 |
+| Orden de implementación (Sprint 2) | 5 de 16 |
+| Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.1 — Radicación y seguimiento de siniestros por el asegurado |
+| Estimación | 3 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Radicar un siniestro](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=24-988): Formulario con la póliza afectada (solo pólizas activas del asegurado), el tipo de siniestro, la fecha y hora del hecho, el lugar y la descripción; lista de soportes según el tipo, con los obligatorios y su estado (adjunto, falta, no aplica), las validaciones previas (póliza activa que cubre el tipo, fecha dentro de la vigencia) y el bloqueo de *Radicar siniestro* con el aviso del soporte que falta. <br> [- Siniestro radicado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=279-6690): Confirmación con el número de radicado, el estado, la póliza, la fecha del hecho, los soportes adjuntos, la descarga del radicado, las etapas que siguen y el acceso al estado del siniestro. <br> [- Mis siniestros](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=25-1297): El caso recién creado aparece en el listado del asegurado con su etapa (la consulta detallada del estado es HU-W2.1-02). |
+
+**Descripción.** Como cliente con una póliza activa, quiero radicar un siniestro desde el portal adjuntando los soportes que exige el tipo de siniestro, para que el caso quede creado y en trámite sin tener que llamar ni acudir a una oficina. Es el inicio del recorrido de siniestro asistido del enunciado (recorrido 3): el caso que aquí se crea es el que después recibe su prioridad (HU-W2.2-01) y se evalúa y paga (HU-W2.2-03).
+
+**Criterios de aceptación.**
+
+- Cuando el asegurado autenticado inicia una radicación, solo debe poder elegir entre sus pólizas activas, y al seleccionar el tipo de siniestro el sistema debe mostrar la lista de soportes que ese tipo exige, indicando cuáles son obligatorios.
+- Cuando faltan soportes obligatorios o datos requeridos (tipo de siniestro, fecha y hora del hecho, lugar y descripción), el sistema debe impedir el envío y señalar exactamente qué falta.
+- Cuando la fecha del hecho está fuera de la vigencia de la póliza o el tipo de siniestro no está cubierto por ella, el sistema no debe permitir radicar y debe informar el motivo.
+- Cuando el asegurado radica con los soportes obligatorios completos, el caso debe crearse en estado *Activo* con un número de radicado único, la fecha y hora de radicación y los soportes asociados, y el asegurado debe ver la confirmación con ese número y poder descargarla.
+- Cuando un archivo adjunto no cumple el tipo o el tamaño permitido (imágenes JPG o PNG y documentos PDF de hasta 10 MB cada uno), el sistema debe rechazarlo indicando el motivo, sin perder lo ya diligenciado.
+- El asegurado solo debe poder radicar siniestros sobre sus propias pólizas, y el caso creado debe quedar visible en su listado de siniestros con su estado.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W2.2-01 — Cálculo automático de prioridad del siniestro
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W2.2-01 |
+| Orden de implementación (Sprint 2) | 6 de 16 |
+| Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.2 — Priorización automática de siniestros entrantes (triage) |
+| Estimación | 8 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Cola de siniestros por prioridad](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=35-3351): Cada caso muestra su nivel *Triage 1*, *2* o *3*, el monto estimado, el estado y el tiempo de espera; los indicadores por nivel muestran el objetivo de atención de cada uno; el encabezado explica que la prioridad se calcula automáticamente por severidad y monto estimado y se recalcula cuando cambia información relevante (el orden de la cola por prioridad es HU-W2.2-02). <br> [- Evaluación del siniestro](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=35-3779): La prioridad aparece en el detalle con la severidad y el rango de monto que la determinaron, y el historial registra *Triage asignado · automático* con su fecha y hora. <br> [- Detalle y estado del siniestro (asegurado)](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=25-1591): El cliente ve la prioridad asignada y el tiempo estimado de resolución en la etapa *En evaluación*. |
+
+**Descripción.** Como analista de operaciones, quiero que cada siniestro que entra a evaluación reciba automáticamente un nivel de prioridad (Triage 1, 2 o 3) según su severidad y su monto estimado, para atender primero los casos más urgentes sin depender de una clasificación manual. Es la historia habilitadora de la cola priorizada (HU-W2.2-02) y da al equipo evaluador y al cliente una expectativa de tiempo de atención por nivel.
+
+**Criterios de aceptación.**
+
+- Cuando un siniestro entra a evaluación —en este sprint, al quedar radicado con sus soportes completos; cuando se implemente la revisión del asesor (HU-W2.1-03), al ser aprobada—, el sistema debe calcular su nivel de prioridad sin intervención manual, en un máximo de 60 segundos, y dejarlo registrado en el caso con la fecha y hora del cálculo.
+- El nivel debe resultar de combinar la severidad (derivada del tipo de siniestro y de la cobertura afectada: alta, media o baja) con el rango del monto estimado: Triage 1 cuando la severidad es alta o el monto supera el umbral alto; Triage 3 cuando la severidad es baja y el monto está por debajo del umbral bajo; Triage 2 en los demás casos. La tabla de severidad por tipo de siniestro y los umbrales de monto son parámetros de negocio versionados, ajustables sin modificar la historia.
+- Cuando cambia información relevante del caso (monto estimado, tipo de siniestro o cobertura aplicable, informe del prestador), el nivel debe recalcularse automáticamente y el cambio debe quedar registrado con su causa y su fecha y hora.
+- El nivel de prioridad, con la severidad y el rango de monto que lo determinaron, debe ser visible para el analista en el listado de siniestros en evaluación y en el detalle del caso, y el cliente debe ver el nivel y el tiempo estimado de resolución en la consulta de su siniestro.
+- Cada nivel debe tener asociado un objetivo de tiempo de atención (Triage 1: atención inmediata; Triage 2 y 3: plazos en días hábiles definidos por el negocio) que el listado muestre junto al nivel.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-W2.2-03 — Evaluación, aprobación y pago del siniestro
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-W2.2-03 |
+| Orden de implementación (Sprint 2) | 7 de 16 |
+| Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.2 — Priorización automática de siniestros entrantes (triage) |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Cola de siniestros por prioridad](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=35-3351): Acción *Evaluar* sobre cada caso en evaluación. <br> [- Evaluación, aprobación y pago del siniestro](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=35-3779): Información del caso, póliza y asegurado con su medio de pago registrado, resultado de la intervención del prestador cuando existe (causa y daño verificados, costo estimado, recomendación, soportes), decisión de aprobar con el monto (con el deducible descontado) o rechazar con motivo obligatorio, e historial del caso. <br> [- Pago de la indemnización fallido](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=35-4168): El caso queda en *Excepción de pago* con el motivo del rechazo de la pasarela, la aprobación se conserva con su referencia de pago, se ven los intentos automáticos agotados y el analista corrige el dato de la cuenta y reintenta el pago o contacta al asegurado. <br> [- Mis siniestros (asegurado)](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=25-1297): El cliente ve el resultado en su listado, *Pagado* o *Rechazado*, con la fecha del último cambio. |
+
+**Descripción.** Como analista de operaciones, quiero evaluar un siniestro en evaluación con toda su información y soportes, registrar su aprobación con el monto a indemnizar o su rechazo con el motivo, y que el pago de la indemnización se ejecute automáticamente al aprobar, para resolver el caso hasta el pago como lo promete el proceso de atención. El pago reutiliza el mecanismo de cobro sin pérdida ni duplicados construido en HA-D02, cuya adopción para las indemnizaciones se verifica en esta historia.
+
+**Criterios de aceptación.**
+
+- Cuando el analista abre un siniestro en evaluación, debe ver la información del caso (hechos, monto estimado, prioridad, póliza y cobertura aplicable), los soportes adjuntos, el medio de pago registrado del asegurado y, si existe, el resultado de la intervención del prestador, para tomar la decisión.
+- Cuando el analista aprueba, debe registrar el monto aprobado —que no puede superar el valor asegurado de la cobertura y al que se descuenta el deducible aplicable— y el sistema debe ejecutar el pago de la indemnización al medio de pago registrado a través de la pasarela; con el pago confirmado el caso pasa a estado *Pagado*.
+- Cuando el analista rechaza, el motivo debe ser obligatorio, el caso debe pasar a estado *Rechazado* y el cliente debe ser notificado por su canal de contacto configurado con el motivo.
+- Cuando el pago falla o la pasarela no responde, la aprobación no debe perderse: el caso debe quedar en estado *Excepción de pago* con el motivo, el sistema debe reintentar de forma controlada y el analista debe poder corregir los datos de destino y reintentar manualmente. Por cada aprobación debe ejecutarse exactamente un desembolso, aunque se reintente varias veces (mecanismo de HA-D02).
+- Cada decisión debe quedar registrada en el caso con el analista que la tomó, la fecha y hora, el monto aprobado o el motivo del rechazo, y el cliente debe ver el nuevo estado en la consulta de su siniestro.
+- Solo los analistas de operaciones autorizados deben poder aprobar o rechazar (HA-S01); el asegurado y el asesor no deben poder ejecutar estas acciones.
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
+## HU-M2.1-01 — Captura de evidencia multimedia con geoetiquetado y marca de tiempo
+
+| Campo | Detalle |
+|---|---|
+| ID | HU-M2.1-01 |
+| Orden de implementación (Sprint 2) | 8 de 16 |
+| Épica / feature | Épica 2 Móvil — Reporte y seguimiento de siniestros en campo / F2.1 — Captura de evidencia con cámara (fotos y video geoetiquetados) |
+| Estimación | 5 SP |
+| Prioridad (MoSCoW) | Must |
+| Mockups | [- Permisos de cámara y ubicación](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=48-2293): Diálogo del sistema que explica para qué se usan la cámara y la ubicación precisa (fotos y video con lugar y hora verificables, sin acceso a la galería ni rastreo fuera de la captura), con las opciones de permitir una vez, mientras se usa la app o no permitir. <br> [- Cámara · captura de evidencia](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=48-2222): Visor con el contador de evidencias del siniestro en radicación, guía de encuadre, cambio entre foto y video y el acceso a la galería deshabilitado para los tipos que exigen evidencia en el lugar. <br> [- Precisión del GPS insuficiente](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=48-2413): Aviso previo a la captura cuando la precisión supera los 50 m, con el valor actual y las opciones de esperar mejor señal o capturar de todas formas. <br> [- Radicación · Paso 3 Evidencias](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=43-2208): Las capturas quedan en la radicación con su hora y ubicación, el mínimo de fotos exigido por el tipo, el video opcional de hasta 30 segundos y el aviso de evidencia verificable (latitud, longitud, altitud, fecha y hora en UTC y sello de integridad; compresión en segundo plano). |
+
+**Descripción.** Como asegurado que está en el lugar donde ocurrió un siniestro, quiero tomar fotografías y videos cortos directamente desde la aplicación, con la ubicación GPS, la fecha y hora de la captura y un sello que garantice que no fueron alterados, para enviar evidencia confiable que respalde mi reclamación y facilite su evaluación. Es una de las capacidades diferenciales del canal móvil (cámara y geolocalización, RT-01) y alimenta el asistente de radicación (HU-M2.2-01) y la evaluación del analista (HU-W2.2-03).
+
+**Criterios de aceptación.**
+
+- Cuando el asegurado inicia la captura de evidencia, la aplicación debe solicitar los permisos de cámara y de ubicación precisa explicando para qué se usan; si el asegurado no los concede, la aplicación debe informar que no es posible capturar evidencia verificable y no debe ofrecer la galería como alternativa para los tipos de siniestro que exigen evidencia tomada en el lugar.
+- Cuando el asegurado toma una fotografía o un video de máximo 30 segundos, la aplicación debe incorporar en los metadatos de la captura la latitud, la longitud, la altitud, la precisión de la ubicación, la fecha y hora en UTC y un sello de integridad que permita verificar después que la evidencia no fue alterada.
+- Cuando el tipo de siniestro exige evidencia tomada en el lugar de los hechos, la aplicación no debe permitir seleccionar fotografías o videos existentes de la galería del dispositivo; solo se aceptan capturas hechas desde la aplicación.
+- Cuando la precisión del GPS es superior a 50 metros, la aplicación debe advertirlo antes de capturar, mostrando la precisión actual y permitiendo esperar mejor señal; si el asegurado captura de todas formas, la evidencia debe quedar marcada como de ubicación no confiable.
+- Las fotografías y los videos deben comprimirse en segundo plano antes de enviarse, sin bloquear al asegurado ni impedirle seguir capturando, y cada evidencia debe mostrarse en la radicación con su hora y su ubicación.
+- Cuando la evidencia se envía, debe quedar asociada al siniestro con sus metadatos y su sello de integridad, de modo que el analista pueda verla y verificarla al evaluar el caso (HU-W2.2-03).
+
+### Revisión INVEST
+
+| Responsable de la revisión | Nombre: |
+|---|---|
+
+| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
+|---|---|---|---|
+| Independiente |  |  |  |
+| Negociable |  |  |  |
+| Valiosa |  |  |  |
+| Estimable |  |  |  |
+| Pequeña |  |  |  |
+| Comprobable |  |  |  |
+
 
 # Sprint 3
 
