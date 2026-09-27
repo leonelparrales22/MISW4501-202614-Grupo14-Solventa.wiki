@@ -762,17 +762,17 @@ Comprobable | Los dos criterios son verificables sin ambigüedad: cálculo y vis
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Maycol Avendaño|
 |---|---|
 
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+|Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto
+-- | -- | -- | --
+Independiente | La historia opera de forma autocontenible: cancela automáticamente al vencer el periodo de gracia sin depender de HU-W1.6-01 (cancelación voluntaria con reembolso), ya que atienden triggers distintos. Sí depende de que exista un mecanismo previo de cobro/periodo de gracia (fuera del alcance del sprint 3), pero eso es infraestructura de negocio ya asumida, no una historia consumidora del mismo sprint. | Cumple | Ninguno.
+Negociable | La descripción plantea el objetivo (cancelar automáticamente por no pago) sin fijar el mecanismo técnico del disparador (job programado, evento, etc.); el mockup ilustra el resultado visual sin cerrar la solución. | Cumple | Ninguno.
+Valiosa | Valor claro para el negocio: evita que Solventa asuma riesgo sobre coberturas no pagadas, protegiendo el ratio combinado mencionado en el caso de negocio. | Cumple | Ninguno.
+Estimable | 3 SP es razonable para una automatización de cancelación con notificación, comparable en complejidad a otras historias de 3 SP del mismo sprint. | Cumple | Ninguno.
+Pequeña | El alcance cubre la detección del vencimiento del periodo de gracia, la cancelación automática y la notificación sin reembolso — cohesivo en torno a una sola acción de negocio y acotado para 3 SP. | Cumple | Ninguno.
+Comprobable | Los dos criterios son verificables: cancelación automática al superar el periodo de gracia, y ausencia de reembolso con notificación del motivo. El mockup menciona además un "historial de los cobros rechazados" y un "contador de canceladas por no pago" en la vista del asesor, que no están cubiertos por ningún criterio de aceptación. | Por ajustar | Agregar un criterio que cubra la trazabilidad del historial de cobros rechazados y la visibilidad del contador en la vista del asesor, ya que el mockup los presenta como parte del resultado esperado pero los criterios de aceptación no los mencionan.|
 
 ## HU-W2.1-02 — Consulta de estado del siniestro por el cliente
 
