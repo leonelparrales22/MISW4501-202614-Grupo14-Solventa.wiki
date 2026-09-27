@@ -629,14 +629,15 @@ Comprobable | Los tres primeros criterios son verificables sin ambigüedad. El e
 | Responsable de la revisión | Nombre: |
 |---|---|
 
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+
+|Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto
+-- | -- | -- | --
+Independiente | Depende de HU-W1.5-01 (listado de origen) y reutiliza el motor de rating y el flujo de emisión de F1.3, pero todos esos habilitadores ya están construidos en sprints previos o justo antes en el mismo sprint. Es una dependencia de negocio bien secuenciada, no un bloqueo real. | Cumple | Ninguno. Opcionalmente, mencionar en la HU que reutiliza F1.3 y el motor de rating, solo como nota de trazabilidad.
+Negociable | La descripción plantea el objetivo sin fijar mecanismos de UI específicos; el mockup ilustra pero no cierra la solución. | Cumple | Ninguno.
+Valiosa | Valor claro: evita fuga de cartera al vencimiento y conserva cobertura del cliente con condiciones actualizadas, cerrando el ciclo iniciado por HU-W1.5-01. | Cumple | Ninguno.
+Estimable | 3 SP es razonable asumiendo reutilización directa de componentes ya construidos (motor de rating, flujo de emisión). | Cumple | Ninguno.
+Pequeña | Agrupa recotización, aceptación, disparo de cobro/emisión, trazabilidad y modo degradado, pero todo gira en torno a una sola acción de negocio (renovar) y cabe en 3 SP. | Cumple | Ninguno.
+Comprobable | Los cinco criterios son verificables: los cuatro primeros de forma directa, y el quinto (modo degradado) apoyándose en la infraestructura de Toxiproxy ya prevista desde el Sprint 1. | Cumple | Ninguno.|
 
 ## HU-W1.4-01 — Solicitud de modificación por el asegurado (autogestión)
 
