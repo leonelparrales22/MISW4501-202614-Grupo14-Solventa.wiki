@@ -918,7 +918,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.3 — Asignación y seguimiento de peritos y talleres |
 | Estimación | 8 SP |
 | Prioridad (MoSCoW) | Should |
-| Mockups | Pendiente — el prototipo actual no contiene una pantalla de selección de prestador, mapa de cobertura ni excepción de prestadores indisponibles. |
+| Mockups | [- Asignación de prestador más cercano](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=36-3746) |
 
 **Descripción.** Como analista de operaciones, quiero que los siniestros que requieren atención en sitio se asignen al prestador disponible más cercano con la especialidad requerida, para iniciar la intervención oportunamente.
 
@@ -954,7 +954,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Épica / feature | Épica 2 Móvil — Reporte y seguimiento de siniestros en campo / F2.3 — Solicitud de asistencia con prestadores cercanos |
 | Estimación | 2 SP |
 | Prioridad (MoSCoW) | Should |
-| Mockups | Parcial — [- Permisos de cámara y ubicación](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=48-2293) cubre la explicación del permiso de ubicación. Faltan las pantallas específicas de solicitud de asistencia, confirmación de ubicación y apertura de llamada. |
+| Mockups | [- Solicitar asistencia · ubicación enviada y llamada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=52-2559) <br> [- GPS o permisos de ubicación desactivados](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=52-2668) <br> [- Sin señal de satélite · la llamada se realiza igual](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=52-2773) |
 
 **Descripción.** Como asegurado que sufre un percance en sitio, quiero solicitar asistencia desde la aplicación enviando mi ubicación e iniciando una llamada con Solventa, para recibir atención por voz mientras se gestiona la ayuda.
 
@@ -989,7 +989,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.3 — Asignación y seguimiento de peritos y talleres |
 | Estimación | 3 SP |
 | Prioridad (MoSCoW) | Should |
-| Mockups | Pendiente — el prototipo actual no contiene la bandeja de solicitudes de asistencia, el mapa del asegurado ni el estado de despacho. |
+| Mockups | [- Solicitudes de asistencia entrantes](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=39-4301) <br> [- Detalle de asistencia con mapa](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=39-4662) |
 
 **Descripción.** Como analista de operaciones, quiero atender las solicitudes de asistencia entrantes con la ubicación del asegurado y una sugerencia de prestador, para despachar la ayuda mientras se brinda atención telefónica.
 
@@ -1024,7 +1024,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.3 — Asignación y seguimiento de peritos y talleres |
 | Estimación | 3 SP |
 | Prioridad (MoSCoW) | Should |
-| Mockups | Pendiente — el prototipo actual no contiene una línea de seguimiento de la intervención del prestador ni la confirmación de cierre del caso. |
+| Mockups | [- Seguimiento de la intervención y cierre del caso](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=36-4127) |
 
 **Descripción.** Como analista de operaciones, quiero hacer seguimiento a la intervención del prestador y cerrar el caso cuando termine, para asegurar que la atención en sitio quede resuelta y trazable.
 
@@ -1059,7 +1059,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Épica / feature | Épica 2 Móvil — Reporte y seguimiento de siniestros en campo / F2.2 — Reporte guiado del siniestro paso a paso |
 | Estimación | 8 SP |
 | Prioridad (MoSCoW) | Should |
-| Mockups | Parcial — [- Radicación · Paso 3 Evidencias](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=43-2208) muestra las evidencias del reporte. Faltan los estados de borrador local, sincronización, error y reintento. |
+| Mockups | [- Sin conexión · borrador y evidencias guardados localmente](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=51-2329) <br> [- Continuar borrador al reabrir la app](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=51-2519) <br> [- Sincronización completada · radicado asignado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=51-2686) |
 
 **Descripción.** Como asegurado que reporta un siniestro en una zona con poca o ninguna señal, quiero que la aplicación conserve localmente el formulario y las evidencias y los sincronice al recuperar conexión, para no perder el reporte ni tener que diligenciarlo otra vez.
 
