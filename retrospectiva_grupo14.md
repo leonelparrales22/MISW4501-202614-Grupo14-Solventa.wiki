@@ -48,4 +48,7 @@
 
 5. Recorrer el prototipo en modo presentación desde el inicio de sesión antes de darlo por terminado, y verificar que toda pantalla tenga al menos una entrada y una salida.
 6. Mantener los mismos datos de ejemplo —los mismos números de póliza, los mismos montos, las mismas fechas— en todas las pantallas y en los dos canales.
-7. Escribir en la ficha de cada historia qué criterios no tienen pantalla: evidencia con facilidad las tareas pendientes.
+7. Escribir en la ficha de cada historia qué criterios no tienen pantalla: evidencia con facilidad las tareas pendientes.}
+
+## 4. Video
+https://uniandes-my.sharepoint.com/:v:/g/personal/c_riosp_uniandes_edu_co/IQD48zPR23mJQ7kNWUnsSlizAQiErpSP5hZKrXaKhHqrQDQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=8omee2
