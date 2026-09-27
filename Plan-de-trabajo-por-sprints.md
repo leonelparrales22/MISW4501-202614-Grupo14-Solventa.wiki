@@ -84,7 +84,7 @@ El sprint 1 incluye, además de sus historias, el montaje del pipeline de prueba
 
 ## Sprint 2 — Cumplimiento, núcleo de siniestros y capacidades diferenciales del móvil (73 SP · 16 ítems · semanas 3–4)
 
-**Objetivo del sprint.** Cierra las obligaciones regulatorias en ambos canales (consentimiento biométrico móvil, listado y revocación ≤ 5 min desde el portal de cumplimiento, registro de auditoría); construye el núcleo de siniestros (radicación con soportes, triage automático, evaluación y pago —reutilizando el mecanismo idempotente de HA-D02—); entrega las capacidades que justifican el canal móvil (captura geoetiquetada, asistente de radicación, push del pago paramétrico, billetera offline); incorpora el alta de socios B2B (ON-02); y arranca la posventa con el monitoreo de emisiones, la formalización del asesor y la renovación en línea.
+**Objetivo del sprint.** Cierra las obligaciones regulatorias en ambos canales (consulta y revocación biométrica del consentimiento desde la app, listado y revocación ≤ 5 min desde el portal de cumplimiento, registro de auditoría); construye el núcleo de siniestros (radicación con soportes, triage automático, evaluación y pago —reutilizando el mecanismo idempotente de HA-D02—); entrega las capacidades que justifican el canal móvil (captura geoetiquetada, asistente de radicación, push del pago paramétrico, billetera offline); incorpora el alta de socios B2B (ON-02); y arranca la posventa con el monitoreo de emisiones, la formalización del asesor y la renovación en línea.
 
 | # | Orden en el sprint | ID | Historia | SP | Prioridad |
 |---|---|----|----------|----|-----------|
