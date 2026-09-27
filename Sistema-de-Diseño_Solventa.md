@@ -1,6 +1,9 @@
-# Guía de estilo — Prototipo Solventa (S7)
+# Sistema de Diseño — Prototipo Solventa (S7)
 
 Define colores, tipografía, espaciado y reglas de componentes para las pantallas web y móvil del prototipo. Todas las pantallas deben ser creadas basadas en estas referencias - Figma `Solventa — Prototipo S7`
+
+<img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/67ff95b7-69d9-4445-8204-4b4ebc03e848" />
+
 ## 1. Referentes del sector
 
 Valores medidos en los sitios de producción de marcas de seguros, extrayendo los colores dominante y la familia tipográfica.
@@ -22,7 +25,6 @@ Patrones adoptados para Solventa:
 - Texto en gris casi negro sobre fondos hueso; nunca negro puro sobre blanco puro.
 - Tipografía sans de una sola familia, disponible en Google Fonts.
 
-El azul cumple además la condición del flujo embebido: la cotización se muestra dentro de la interfaz del banco o la aerolínea aliada, y una paleta fría y neutra convive con la marca del aliado sin competir con ella.
 
 ## 2. Color
 
