@@ -696,17 +696,17 @@ Comprobable | Los cuatro criterios son verificables sin ambigüedad: captura por
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Maycol Avendaño|
 |---|---|
 
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+|Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto
+-- | -- | -- | --
+Independiente | Consume directamente las solicitudes radicadas por HU-W1.4-01 (ítem 3 de 21, inmediatamente anterior en el mismo sprint), respetando la regla de conformación #1 del plan. La dependencia de entrada está bien gestionada por la secuenciación, aunque la historia no es ejecutable sin datos de origen de la solicitud. | Cumple | Ninguno. La secuenciación inmediata en el sprint mitiga el riesgo de bloqueo.
+Negociable | La descripción plantea el objetivo de control y consistencia sin fijar el mecanismo técnico de las "validaciones de negocio correspondientes"; los mockups ilustran la bandeja y el detalle sin cerrar la solución. | Cumple | Ninguno.
+Valiosa | Valor claro: garantiza integridad contractual y consistencia entre canales antes de aplicar un cambio, protegiendo tanto al negocio (control de riesgo) como al asegurado (transparencia del resultado). | Cumple | Ninguno.
+Estimable | 5 SP es razonable dado que incluye bandeja, detalle con validaciones, historial inmutable y consistencia multicanal — más piezas que una historia típica de 3 SP del mismo sprint. | Cumple | Ninguno.
+Pequeña | El alcance combina revisión, validación, aplicación/rechazo, historial inmutable y actualización multicanal en tiempo real — varias responsabilidades distintas (negocio, auditoría, consistencia técnica) para una sola historia. | Por ajustar | Evaluar si "el nuevo estado contractual debe reflejarse de inmediato en todos los canales sin inconsistencias" amerita aislarse como criterio técnico de consistencia (posible historia de arquitectura, similar a HA-D01/HA-D02), dado que introduce una garantía distribuida distinta a la lógica de negocio del endoso.
+Comprobable | Los cinco criterios son verificables: revisión con contexto, validaciones con registro de motivo si fallan, reflejo inmediato multicanal, registro con autor/fecha/detalle, y visibilidad del estado actualizado para el asegurado. El segundo criterio menciona "las validaciones de negocio correspondientes" sin enumerarlas, lo que deja abierto cuáles son exactamente las cinco validaciones referidas en el mockup. | Por ajustar | Enumerar explícitamente en la HU (o enlazar) las cinco validaciones de negocio mencionadas en el mockup "Detalle del endoso", para que el criterio de aceptación tenga un oráculo de prueba completo y no dependa solo del diseño visual.|
 
 ## HU-W1.6-01 — Cancelación de póliza con reembolso prorrateado
 
