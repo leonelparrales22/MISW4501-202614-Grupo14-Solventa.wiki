@@ -59,3 +59,4 @@ Integrantes:
 
 ## Entrega 8
 - [[Refinamiento HUs y HAs - Sprint #2 y #3|Refinamiento-HUs-y-HAs-Sprint-2-y-3]]
+-[[Documentación Técnica Prototipo |Documentación-Técnica-prototipo]]
