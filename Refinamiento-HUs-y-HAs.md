@@ -127,12 +127,12 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 **Criterios de aceptación.**
 
-- Cuando existe un consentimiento vigente del cliente, el servicio de perfilamiento debe consultar primero la caché de perfiles (Redis, TTL de 30 días); si hay un perfil vigente, el cálculo se resuelve con ese perfil y no se emite ninguna consulta al ecosistema externo.
-- Cuando no hay perfil en caché, la capa de adaptadores debe consultar Open Finance, Open Data y KYC de forma concurrente, con un presupuesto de 120 ms por dependencia y un corte total de 700 ms sobre el conjunto.
-- Cuando una fuente no responde dentro de su corte o su circuit breaker está abierto, el cálculo no debe abortar: el perfil se arma con las respuestas que sí llegaron —o con el último perfil en caché o el perfil actuarial base si no llegó ninguna—, queda marcado como degradado y el flujo del crédito continúa sin error visible para el cliente.
-- Cuando el perfil se calcula, debe persistirse en la caché (con invalidación al recotizar) y su linaje —fuentes consultadas con el valor devuelto por cada una, reglas aplicadas en orden y versión del motor— debe registrarse en el servicio de auditoría (almacenamiento append-only), de modo que el resultado pueda reconstruirse posteriormente.
+- Cuando existe un consentimiento vigente del cliente y ya se calculó un perfil de riesgo con antigüedad máxima de 30 días, el cálculo debe resolverse con ese perfil y no debe emitirse ninguna consulta al ecosistema externo.
+- Cuando no hay un perfil vigente, deben consultarse Open Finance, Open Data y KYC de forma concurrente, con un presupuesto de 120 ms por fuente y un corte total de 700 ms sobre el conjunto.
+- Cuando una fuente no responde dentro de su corte o está aislada por falla, el cálculo no debe abortar: el perfil se arma con las respuestas que sí llegaron —o con el último perfil vigente o el perfil actuarial base si no llegó ninguna—, queda marcado como degradado y el flujo del crédito continúa sin error visible para el cliente.
+- Cuando el perfil se calcula, debe conservarse con su vigencia de 30 días para reutilizarse en nuevas cotizaciones del mismo cliente e invalidarse cuando se recotiza.
 - Cuando no existe un consentimiento vigente, el cálculo con fuentes externas no debe ejecutarse en ningún caso.
-- El cumplimiento del presupuesto de latencia del journey (p95 ≤ 400 ms) debe validarse con pruebas de carga k6 contra los stubs del ecosistema externo con latencia inyectada vía Toxiproxy.
+- El recorrido de cotización del que hace parte el cálculo debe cumplir su presupuesto de latencia de extremo a extremo (p95 ≤ 400 ms), verificado con una prueba de carga sobre las fuentes simuladas con latencia controlada.
 
 ### Revisión INVEST
 
@@ -142,10 +142,10 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Criterio      | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 | ------------- | -------------------- | ------------------------------------------- | ---------------------------- |
 | Independiente | Depende de HU-W1.2-01 y de HA-L01 / HA-D01, que se implementan antes en el sprint.  | Cumple |  |
-| Negociable | Los criterios fijan tecnología: Redis, TTL de 30 días, k6, Toxiproxy. | Por ajustar | Dejar en la historia el comportamiento, la tecnología se detalla en las Historias de Arquitectura|
+| Negociable | Los criterios fijan tecnología: Redis, TTL de 30 días, k6, Toxiproxy. | Por ajustar | Ajuste aplicado: los criterios describen solo el comportamiento (reutilización del perfil vigente por 30 días, consultas concurrentes con presupuestos de 120 y 700 ms, prueba de carga con fuentes simuladas); la caché, la herramienta de carga y la inyección de fallos quedan en HA-L01, HA-D01 y la estrategia de pruebas. |
 | Valiosa | Entrega un precio ajustado al cliente en vez de una tarifa estándar por edad y monto; sostiene la conversión de ON-01. | Cumple |  |
 | Estimable | 8 SP. La incertidumbre técnica quedó resuelta con EXP-L01. | Cumple |  |
-| Pequeña | El criterio 4 (registrar qué fuentes, valores, reglas y versión del motor produjeron el perfil) hace referencia a trazabilidad. | Por ajustar | Se recomienda mover el criterio 4 a HU-W4.1-01 (registro de auditoría) |
+| Pequeña | El criterio 4 (registrar qué fuentes, valores, reglas y versión del motor produjeron el perfil) hace referencia a trazabilidad. | Por ajustar | Ajuste aplicado: el criterio de linaje se retiró de esta historia y se incorpora como criterio de HU-W4.1-01 (registro de auditoría, sprint 2); aquí solo queda la conservación del perfil para reutilizarlo. |
 | Comprobable | Umbrales medibles: 120 ms por fuente, 700 ms total, p95 ≤ 400 ms, TTL 30 días. | Cumple |  |
 
 ## HU-W1.2-03 — Entrega de la oferta personalizada en el flujo de originación
@@ -163,7 +163,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 **Criterios de aceptación.**
 
-- Cuando el perfil de riesgo está calculado, el motor de rating (módulo del servicio de originación, invocado en proceso y sin salto de red) debe generar la oferta con prima, coberturas, condiciones y vigencia de 24 horas, y presentarla dentro del mismo recorrido de originación del socio embebido.
+- Cuando el perfil de riesgo está calculado, el motor de rating debe generar la oferta con prima, coberturas, condiciones y vigencia de 24 horas, y presentarla dentro del mismo recorrido de originación del socio embebido.
 - Cuando la oferta se genera, debe quedar persistida ligada al perfil que la sustenta, a las reglas aplicadas y a la versión del motor de rating, de modo que el precio y la decisión puedan explicarse y auditarse después desde el registro de auditoría.
 - Cuando la oferta se generó en modo degradado, debe quedar marcada como provisional distinguiendo el caso de perfil en caché (con la fecha del perfil aplicado) del caso de perfil actuarial base (cliente sin perfil previo), y esa condición debe informarse al cliente en la propia oferta.
 - Cuando el cliente acepta una oferta provisional, sus condiciones se respetan y no se recotiza; cuando la fuente externa se restablece, las ofertas provisionales vigentes y no aceptadas deben recotizarse con el perfil real y el cliente debe ser notificado por correo y al reingresar al flujo.
@@ -177,7 +177,7 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 | Criterio      | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 | ------------- | -------------------- | ------------------------------------------- | ---------------------------- |
 | Independiente | Depende solo de HU-W1.2-02, que va antes (posición 4). | Cumple |  |
-| Negociable | El criterio 1 fija cómo se invoca el motor de rating ("módulo en proceso, sin salto de red"), que es una decisión de arquitectura. | Por ajustar | Quitar la forma de invocación del criterio; es una decisión de HA-L01. |
+| Negociable | El criterio 1 fija cómo se invoca el motor de rating ("módulo en proceso, sin salto de red"), que es una decisión de arquitectura. | Por ajustar | Ajuste aplicado: se retiró del criterio la forma de invocación del motor; la decisión de ejecutarlo en proceso queda documentada en HA-L01 y en el modelo de componentes. |
 | Valiosa | Es el momento de conversión del recorrido embebido: el cliente ve prima y coberturas sin salir del banco. | Cumple |  |
 | Estimable | 5 SP es coherente con los 8 SP de HU-W1.2-02. | Cumple |  |
 | Pequeña | Cinco criterios claros. | Cumple |  |
@@ -198,11 +198,11 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 **Criterios de aceptación.**
 
-- Cuando el cliente acepta una oferta vigente, la aceptación debe registrarse y persistirse en una transacción ACID (oferta, fecha y hora, canal) antes de invocar cualquier dependencia posterior, y en ese momento debe generarse la clave de idempotencia que gobernará el cobro para garantizar exactamente un cobro por aceptación.
+- Cuando el cliente acepta una oferta vigente, la aceptación debe registrarse y quedar persistida (oferta, fecha y hora, canal) antes de invocar cualquier dependencia posterior; es el punto de no pérdida del recorrido.
 - Cuando la suscripción automática acepta el riesgo, el flujo de emisión debe iniciar de inmediato, sin intervención manual.
 - Cuando la suscripción enruta el caso a decisión humana, la solicitud debe quedar disponible en la bandeja del asesor (HU-W1.1-02) con los datos del solicitante, la oferta implicada y el motivo del enrutamiento, y el cliente debe ver su solicitud en estado de revisión dentro del mismo flujo.
 - Cuando la oferta está vencida, la aceptación debe rechazarse informándole al cliente el motivo y ofreciendo generar una nueva oferta.
-- La aceptación registrada no debe perderse ante fallas de dependencias posteriores ni ante un failover de la base de datos: la réplica Multi-AZ debe asumir sin intervención manual (recuperación de extremo a extremo medida en EXP-D03: 21 a 32 segundos, con reconexión automática del pool) y el flujo debe poder reanudarse desde la aceptación registrada.
+- Cuando falla una dependencia posterior o la propia plataforma después de registrada la aceptación, la aceptación no debe perderse y el trámite debe poder reanudarse desde ella sin que el cliente repita el proceso.
 
 ### Revisión INVEST
 
@@ -211,8 +211,8 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 1
 
 | Criterio      | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 | ------------- | -------------------- | ------------------------------------------- | ---------------------------- |
-| Independiente | El criterio 1 exige generar la clave de idempotencia del cobro, que es el mecanismo de HA-D02, y HA-D02 que se implementará después (posición 8). | Por ajustar | Subir HA-D02 antes de HU-W1.3-01, o dejar aquí solo "registrar y persistir la aceptación" y que la clave la introduzca HA-D02. |
-| Negociable | El criterio 5 describe cómo debe estar montada la base de datos (réplica en otra zona de AWS que toma el control si la principal falla) y cuánto tarda en recuperarse (21 a 32 segundos, medido en el experimento EXP-D03). Eso es una decisión de infraestructura, no un comportamiento que el cliente pueda pedir o negociar. | Por ajustar | En la historia dejar solo lo que el cliente necesita: "si algo falla después de aceptar, mi aceptación no se pierde y el trámite continúa desde ahí". El cómo (réplica, zonas, tiempo de recuperación) va en la historia de arquitectura de disponibilidad. |
+| Independiente | El criterio 1 exige generar la clave de idempotencia del cobro, que es el mecanismo de HA-D02, y HA-D02 que se implementará después (posición 8). | Por ajustar | Ajuste aplicado: el criterio 1 se limita a registrar y persistir la aceptación; la clave de idempotencia que gobierna el cobro la introduce HA-D02 (posición 7 del sprint), que la exige en su segundo criterio. No se cambió el orden del sprint. |
+| Negociable | El criterio 5 describe cómo debe estar montada la base de datos (réplica en otra zona de AWS que toma el control si la principal falla) y cuánto tarda en recuperarse (21 a 32 segundos, medido en el experimento EXP-D03). Eso es una decisión de infraestructura, no un comportamiento que el cliente pueda pedir o negociar. | Por ajustar | Ajuste aplicado: el criterio 5 conserva solo el comportamiento visible (la aceptación no se pierde y el trámite se reanuda desde ella); la réplica Multi-AZ y el tiempo de recuperación quedan en la decisión de infraestructura ADR-02 y en el experimento EXP-D03. |
 | Valiosa | Es el punto de no pérdida del pipeline. | Cumple |  |
 | Estimable | 5 SP. | Cumple |  |
 | Pequeña | El nivel de esfuerzo es razonable. | Cumple |  |
