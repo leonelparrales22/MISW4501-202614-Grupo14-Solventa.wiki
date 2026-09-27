@@ -1,5 +1,3 @@
-# Documentación técnica del prototipo web y móvil
-
 **Grupo 14 — Solventa** · Complementa el prototipo navegable entregado en la semana 7 y la guía de usuario. Describe cómo está construido el prototipo, cómo se ejecuta y en qué entornos deberán correr las dos aplicaciones que se construirán en el Proyecto Final 2 a partir de él.
 
 ## 1. Qué es el prototipo y dónde está
