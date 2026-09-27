@@ -730,17 +730,17 @@ Comprobable | Los cinco criterios son verificables: revisión con contexto, vali
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Maycol Avendaño |
 |---|---|
 
-| Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
-|---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+|Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto
+-- | -- | -- | --
+Independiente | La historia calcula el prorrateo, cancela la póliza y registra el reembolso sin depender de otras historias del sprint; no requiere que HU-W1.6-02 (cancelación automática por impago, ítem 6 de 21) esté construida, ya que atienden triggers distintos (solicitud voluntaria vs. impago). | Cumple | Ninguno.
+Negociable | La descripción plantea el objetivo (cancelar con reembolso prorrateado) sin fijar el mecanismo de cálculo ni el medio de pago del reembolso; el mockup ilustra pero no cierra la solución. | Cumple | Ninguno.
+Valiosa | Valor claro y directo: da autoservicio al cliente para cancelar sin fricción y con transparencia del monto antes de confirmar, evitando reclamos posteriores por reembolsos no claros. | Cumple | Ninguno.
+Estimable | 3 SP es razonable para un flujo de cálculo de prorrateo, confirmación y registro de reembolso, comparable en complejidad a otras historias de 3 SP del mismo sprint. | Cumple | Ninguno.
+Pequeña | El alcance cubre cálculo del prorrateo, confirmación con opción de conservar la póliza, cambio de estado y registro del reembolso — cohesivo en torno a una sola acción de negocio (cancelar) y acotado para 3 SP. | Cumple | Ninguno.
+Comprobable | Los dos criterios son verificables: el primero (cálculo y visualización del monto antes de confirmar) y el segundo (cambio de estado y registro del reembolso con monto, fecha y método). Ninguno cubre explícitamente la opción de "conservar la póliza" que aparece en el mockup como alternativa al flujo de cancelación. | Por ajustar | Agregar un criterio de aceptación que cubra el camino alternativo "el cliente decide conservar la póliza" (cancela la operación sin efectos sobre el estado), ya que el mockup lo contempla pero los criterios de aceptación no lo mencionan.|
 
 ## HU-W1.6-02 — Cancelación de póliza por incumplimiento de pago
 
