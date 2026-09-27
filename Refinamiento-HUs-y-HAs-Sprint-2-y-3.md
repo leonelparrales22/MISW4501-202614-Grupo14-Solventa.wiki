@@ -661,10 +661,6 @@ Comprobable | Los cinco criterios son verificables: los cuatro primeros de forma
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
-|---|---|
-
-
 | Responsable de la revisión | Nombre: Maycol Avendaño |
 |---|---|
 
