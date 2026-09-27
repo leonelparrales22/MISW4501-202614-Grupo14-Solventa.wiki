@@ -114,7 +114,7 @@
 | **Respuesta** | | **Medida de la Respuesta** | |
 | El sistema solicita confirmación explícita, ejecuta la revocación en todas las entidades financieras autorizadas, actualiza el estado del consentimiento a "Revocado" y registra el evento de revocación (quién, cuándo, alcance) de forma inmutable para auditoría. | | La revocación queda registrada de forma auditable e inmutable antes de que el responsable de cumplimiento reciba la confirmación en pantalla. | |
 
-> **HU base:** HU-W4.2-02 — Revocar un consentimiento de Open Finance desde el portal · HU-M1.3-02 — Consulta y revocación efectiva del consentimiento en movilidad
+> **HU base:** HU-W4.2-02 — Revocar un consentimiento de Open Finance desde el portal · HU-M1.3-02 — Revocación efectiva del consentimiento en movilidad
 
 ---
 
