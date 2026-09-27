@@ -308,6 +308,8 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 - Si falta un campo obligatorio o no se ha adjuntado la evidencia mínima requerida, el botón para avanzar debe permanecer deshabilitado y mostrar claramente qué información falta.
 - Al completar todas las etapas y confirmar la declaración bajo gravedad de juramento, el sistema debe generar un código único de radicado y mostrar un resumen completo del caso.
 - La aplicación debe mostrar una barra de progreso que permita al usuario conocer en qué etapa del proceso se encuentra y cuánto le falta para finalizar.
+-Cuando el usuario adjunte una evidencia con un formato o tamaño no permitido, el sistema debe rechazarla de inmediato e indicar claramente el motivo (formato no soportado, archivo muy pesado, imagen ilegible), sin bloquear el resto del flujo.
+-Si el usuario abandona o cierra la aplicación antes de confirmar la declaración, el sistema debe guardar automáticamente el progreso como borrador y permitir retomarlo desde la misma etapa al reingresar, sin perder la información ya ingresada.
 
 ### Revisión INVEST
 
