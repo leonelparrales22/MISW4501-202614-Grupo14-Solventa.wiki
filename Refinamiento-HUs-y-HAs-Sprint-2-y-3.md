@@ -312,17 +312,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | No depende de otras HUs de este mismo lote del Sprint 2; solo presume identidad/autenticación ya resuelta en Épica 1 Móvil de un sprint previo. | Cumple | Ninguno de los 5 AC referencia otra HU del sprint. |
+| Negociable | Las 4 etapas fijas (Identificación → Hechos → Evidencias → Declaración) son un requisito legal/de negocio —declaración bajo gravedad de juramento— y no una imposición de UI o tecnología. | Cumple | El "cómo" de cada etapa (diseño visual, tipo de control) queda abierto; solo la secuencia y el resultado (radicado) están fijados. |
+| Valiosa | Evita omisión de datos y genera un radicado válido; protege la experiencia crítica de reporte de siniestros. | Cumple | AC4: genera código único de radicado y resumen del caso. |
+| Estimable | 3 SP es optimista para un motor de preguntas condicionales por tipo de póliza/incidente + validación de campos obligatorios + captura de evidencia + generación de radicado. | Por ajustar | Recomendación: confirmar si la etapa "Evidencias" reutiliza un componente de captura ya construido en otra HU (p. ej. cámara/adjuntos); si no, separarlo o reestimar. |
+| Pequeña | Agrupa lógica adaptativa de branching + validación + declaración + radicado en una sola historia. | Por ajustar | Recomendación: validar el alcance con el equipo o extraer el motor de preguntas condicionales como historia técnica aparte. |
+| Comprobable | Estado del botón, radicado generado, barra de progreso y transición de etapas son verificables directamente. | Cumple | AC3 (botón deshabilitado y mensaje de faltantes) y AC4 (radicado) son casos de prueba concretos. |
 
 ## HU-M3.1-01 — Notificación push del pago paramétrico automático
 
@@ -347,17 +347,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Solo consume un evento de "pago ejecutado"; no depende de otra HU de este sprint, aunque sí de que el motor de pago paramétrico exista como productor de ese evento. | Cumple | El AC no referencia ninguna otra HU del lote. |
+| Negociable | Los AC fijan un SLA medible (≤60 s) y el contenido mínimo del payload, sin imponer proveedor de push. | Cumple | AC1 y AC2 son requisitos de resultado, no de tecnología. |
+| Valiosa | Da visibilidad proactiva de un pago automático, reforzando confianza en la cobertura paramétrica. | Cumple | Evita que el cliente tenga que buscar manualmente si el pago ya ocurrió. |
+| Estimable | Los mockups están marcados como "Parcial" en la ficha (solo pantallas genéricas compartidas con HU-M3.2-01/HU-M3.3-01; falta el estado con contenido específico de pago paramétrico), lo que añade incertidumbre al estimado. | Por ajustar | Recomendación: completar el mockup del estado específico antes de comprometer 5 SP, y confirmar si el SLA de 60 s se mide de punta a punta incluyendo la latencia del proveedor push (FCM), que el equipo no controla del todo. |
+| Pequeña | Se limita a entrega de la notificación, deep link y respaldo in-app; no incluye el cálculo ni la ejecución del pago. | Cumple | El AC no incluye lógica de pago, solo la notificación del evento ya ejecutado. |
+| Comprobable | Tiempo ≤60 s, contenido del payload, navegación por deep link y registro in-app sin permisos son verificables. | Cumple | Los 5 AC son casos de prueba directos (incluye camino sin permisos, AC5). |
 
 ## HU-W3.1-01 — Generación de credenciales para socio nuevo
 
@@ -380,17 +380,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | AC3 referencia directamente "el registro de auditoría de suscripción (HU-W4.1-01)", pero esa HU describe auditoría de decisiones de suscripción/pricing de **pólizas** (motor de rating, fuentes Open Finance/Open Data/KYC), no eventos de emisión de credenciales de socios. Hay una colisión de término ("suscripción" = underwriting de póliza vs. onboarding de socio). | Por ajustar | Ajuste propuesto: aclarar si el registro de auditoría de credenciales de socios es un campo/ámbito nuevo dentro de HU-W4.1-01 (habría que ampliar su AC) o si necesita su propio registro, para no crear una dependencia cruzada no verificable entre dos historias Must del mismo sprint. |
+| Negociable | Define cuota, aislamiento y límite (HTTP 429) como comportamiento observable, sin prescribir el mecanismo de credenciales. | Cumple | AC1 y AC2 describen resultado, no implementación. |
+| Valiosa | Protege la estabilidad multi-tenant y soporta el objetivo de Integrabilidad (onboardear un socio nuevo en ≤1 semana). | Cumple | Aislamiento y cuota evitan que un socio afecte a otros. |
+| Estimable | 5 SP es razonable si se apoya en throttling nativo de API Gateway (stack fijo en frameworks.md) en vez de construir rate limiting propio. | Cumple | AC2 (HTTP 429) es una capacidad estándar de API Gateway. |
+| Pequeña | Acotada a emisión de credenciales + cuota + aislamiento; no incluye el flujo completo de aprobación del socio. | Cumple | La descripción parte de "socio nuevo aprobado", es decir, la aprobación queda fuera de esta HU. |
+| Comprobable | AC1 y AC2 son verificables directamente; AC3 (registro en auditoría) no es comprobable hasta resolver a qué registro apunta realmente. | Por ajustar | Ver fila Independiente — mismo hallazgo. |
 
 ## HU-M1.2-01 — Consultar pólizas activas y coberturas sin conexión a internet
 
@@ -414,17 +414,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Depende de que exista una sincronización inicial "en la última sesión con conexión" (AC1); no queda claro si ese primer fetch online es parte de esta misma HU o de una historia previa de F1.2 no incluida en este lote. | Por ajustar | Recomendación: confirmar el origen de la sincronización inicial (¿existe ya una HU online de "Mis pólizas"?) para no bloquear la implementación offline. |
+| Negociable | Los campos a mostrar offline (número, tipo, vigencia, coberturas, asegurado — AC2) son un requisito de datos, no de implementación; Room/WorkManager son decisión de stack (frameworks.md), no de la HU. | Cumple | El AC no menciona tecnología de persistencia. |
+| Valiosa | Habilita consulta de pólizas sin señal, caso de uso explícito al reportar un siniestro en campo (mencionado en la propia descripción). | Cumple | Conecta directamente con el journey de HU-M2.2-01. |
+| Estimable | 5 SP es coherente dado que Room + WorkManager ya son stack fijo, reduciendo incertidumbre técnica de persistencia y sync en segundo plano. | Cumple | AC3 y AC4 son comportamientos estándar de esas librerías. |
+| Pequeña | Al límite: agrupa lectura offline + sync en segundo plano + detección/notificación de cambios (3 comportamientos distintos), pero se mantiene como una sola pieza vertical razonable para 5 SP. | Cumple | Aceptable, pero vigilar si "detectar cambios" (AC4: modificaciones, renovaciones, cancelaciones) crece en complejidad de diffing. |
+| Comprobable | Modo avión, timestamp de última sincronización, disparo de sync en segundo plano y aviso de cambios son verificables. | Cumple | Los 4 AC son casos de prueba directos. |
 
 ## HU-W4.1-01 — Buscar y consultar el registro de auditoría de una póliza
 
@@ -448,17 +448,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Es de solo lectura sobre datos que debe producir el motor de rating/originación (versión del motor, fuentes consultadas, reglas con orden y salida — AC3); no queda explícito qué HU/componente es responsable de escribir cada campo. | Por ajustar | Recomendación: confirmar el componente responsable de generar/persistir el registro de auditoría (probablemente transversal al flujo de originación de Épica 1 Web), para no bloquear esta historia por falta de datos de origen. |
+| Negociable | El AC3 detalla los campos obligatorios del registro (trazabilidad/cumplimiento), no una UI específica. | Cumple | El AC fija el "qué" del registro, no el "cómo" de la pantalla. |
+| Valiosa | Sustenta defensibilidad regulatoria del precio y la decisión de riesgo (Seguridad/trazabilidad, atributo transversal del árbol de utilidad). | Cumple | Permite reconstruir exactamente qué determinó el precio y la decisión. |
+| Estimable | 5 SP asume que el modelo de datos de auditoría ya existe; si el diseño de ese modelo es parte de esta historia, el estimado se queda corto. | Por ajustar | Misma recomendación que en Independiente: aclarar si el modelado de datos de auditoría es parte del alcance. |
+| Pequeña | Un único flujo de búsqueda + detalle de solo lectura; alcance acotado. | Cumple | AC1, AC2 y AC4 son comportamientos de una sola pantalla. |
+| Comprobable | ID válido (AC1), ID inexistente con mensaje "sin resultados" (AC2), y solo-lectura sin controles de edición (AC4) son verificables directamente. | Cumple | Los 4 AC son casos de prueba concretos. |
 
 ## HU-W1.3-04 — Monitoreo de emisiones y gestión de excepciones
 
@@ -483,17 +483,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Depende de que el flujo de emisión (F1.3) ya emita los estados descritos en AC1 (aceptada/en cobro/activa/notificada/en excepción) como contrato consumible; esta historia solo puede probarse una vez ese contrato de estados existe. | Por ajustar | Recomendación: confirmar que el motor de emisión que produce esos estados ya está construido (o se construye en paralelo) antes de comprometer esta HU en la posición 14. |
+| Negociable | Estados, motivo de excepción y comportamiento de filtros son reglas de negocio/operatividad, no imposición técnica. | Cumple | El AC no prescribe tecnología de tiempo real ni de UI. |
+| Valiosa | Reduce la intervención manual a solo casos de excepción (AC5), protegiendo la disponibilidad del journey crítico de emisión. | Cumple | Alinea con el objetivo de Availability de los journeys críticos (≥99.97% mensual). |
+| Estimable | 5 SP es plausible solo si "tiempo real" (AC1) se resuelve con refresco periódico; si requiere infraestructura de eventos/streaming nueva, el estimado se queda corto. | Por ajustar | Recomendación: aclarar el mecanismo de "tiempo real" (polling vs. push de eventos) antes de comprometer el sprint. |
+| Pequeña | Un tablero + acción de reintento/gestión manual; alcance acotado a la vista y la acción, no al motor de emisión. | Cumple | AC2, AC3 y AC4 son comportamientos de una sola vista. |
+| Comprobable | Estado por emisión, motivo de excepción, registro de autor/fecha al reintentar, filtros combinados y estado vacío son verificables. | Cumple | Los 5 AC son casos de prueba directos, incluido el estado vacío sin errores. |
 
 ## HU-W1.1-03 — Formalización de la compra en nombre del cliente
 
@@ -517,17 +517,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | AC3 dispara "el flujo de emisión (F1.3, HU-W1.3-04)", pero HU-W1.3-04 es el tablero de **monitoreo y gestión de excepciones** de emisiones, no el motor que ejecuta la emisión en sí (su propia descripción dice "intervenir únicamente cuando el flujo automático no se completó"). La referencia parece apuntar a la HU equivocada. | Por ajustar | Ajuste propuesto: corregir la cita a la HU que efectivamente ejecuta la emisión (no listada en este lote), dejando HU-W1.3-04 solo como consumidor/observador del estado que esta formalización origina. |
+| Negociable | Reglas de negocio (vigencia de cotización, registro de asesor/fecha) sin prescribir tecnología. | Cumple | AC1, AC2 y AC4 son requisitos de comportamiento. |
+| Valiosa | Elimina fricción de cambio de canal para el cliente en venta asistida. | Cumple | La descripción indica explícitamente que evita repetir el proceso en otro canal. |
+| Estimable | 3 SP es coherente: confirmar + formalizar + disparar emisión + registrar asesor, asumiendo que cotización y emisión ya existen como capacidades. | Cumple | Ver salvedad de Independiente sobre a qué capacidad de emisión se dispara realmente. |
+| Pequeña | Acotada a la formalización; no incluye cotización ni emisión en sí. | Cumple | AC1 parte de "una cotización vigente" ya existente. |
+| Comprobable | Cotización vigente vs. vencida (AC1/AC2), disparo de emisión (AC3), y registro de asesor/fecha/cotización de origen (AC4) son verificables. | Cumple | Los 4 AC son casos de prueba concretos. |
 
 ## HU-W1.5-02 — Renovación en línea por el asegurado
 
@@ -551,17 +551,17 @@ Las historias se presentan con su **orden de implementación dentro del Sprint 2
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Leonel Parrales |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | AC2 reutiliza "el flujo de emisión (F1.3, HU-W1.3-04)" para cobro+emisión, con la misma imprecisión ya señalada en HU-W1.1-03: HU-W1.3-04 es el tablero de monitoreo/excepciones, no el motor de emisión. AC4, en cambio, sí usa HU-W1.3-04 correctamente como destino de visibilidad de la excepción. | Por ajustar | Ajuste propuesto: en AC2, corregir la cita al componente que ejecuta cobro+emisión (no listado en este lote); dejar la referencia a HU-W1.3-04 únicamente en AC4, donde sí aplica. |
+| Negociable | Ventana de renovación, recotización condicional y no interrupción de cobertura son reglas de negocio, sin imponer implementación. | Cumple | AC1, AC3 y AC4 describen comportamiento, no tecnología. |
+| Valiosa | Protege continuidad de cobertura y retención de ingresos — alto valor de negocio. | Cumple | La descripción indica explícitamente "extender mi cobertura sin interrupciones". |
+| Estimable | 3 SP asume que la recotización reutiliza el motor de pricing ya existente; si implica lógica de rating nueva, el estimado se queda corto. Además, la ficha marca los mockups como "Parcial" (sin frame para "fuera de la ventana de renovación" ni para "pago fallido"), lo que añade incertidumbre. | Por ajustar | Recomendación: confirmar que la recotización invoca el motor de pricing existente, y completar los mockups de los dos casos borde antes de comprometer el estimado. |
+| Pequeña | Acotada a la decisión/disparo de renovación, no al motor de cotización subyacente. | Cumple | AC1 solo consulta condiciones recotizadas, no las calcula. |
+| Comprobable | Límite de la ventana de renovación (AC3), visualización de recotización (AC1), renovación exitosa sin interrupción (AC2), y pago fallido registrado como excepción sin perder la solicitud (AC4) son verificables. | Cumple | Los 4 AC son casos de prueba concretos, incluidos los dos casos borde. |
 
 # Sprint 3
 
