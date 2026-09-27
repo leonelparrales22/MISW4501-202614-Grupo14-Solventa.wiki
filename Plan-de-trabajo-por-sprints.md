@@ -88,8 +88,8 @@ El sprint 1 incluye, además de sus historias, el montaje del pipeline de prueba
 
 | # | Orden en el sprint | ID | Historia | SP | Prioridad |
 |---|---|----|----------|----|-----------|
-| 15 | 1 de 16 | HU-M1.3-01 | Otorgamiento biométrico del consentimiento | 5 | Must |
-| 16 | 2 de 16 | HU-M1.3-02 | Consulta y revocación efectiva del consentimiento | 5 | Must |
+| 15 | 1 de 16 | HU-M1.3-01 | Consulta de consentimientos en movilidad | 5 | Must |
+| 16 | 2 de 16 | HU-M1.3-02 | Revocación efectiva del consentimiento en movilidad | 5 | Must |
 | 17 | 3 de 16 | HU-W4.2-01 | Listado de consentimientos (cumplimiento) | 3 | Must |
 | 18 | 4 de 16 | HU-W4.2-02 | Revocación de consentimiento desde el portal (≤ 5 min) | 5 | Must |
 | 19 | 5 de 16 | HU-W2.1-01 | Radicación de siniestro con soportes | 3 | Must |
