@@ -74,7 +74,7 @@ El prototipo representa dos aplicaciones distintas que se construirán con el st
 | Pantalla de referencia | 390 × 844 px (teléfono de 6,1 pulgadas); la interfaz se adapta a otros tamaños con Compose y soporta la escala de texto del sistema hasta el 130 % |
 | Idiomas | Español (predeterminado) e inglés, seleccionables por aplicación sin cambiar el idioma del sistema |
 | Distribución | Paquete firmado (APK o AAB) generado por el pipeline de integración continua desde la rama principal; instalación directa en los dispositivos de prueba y en los emuladores de Android Studio de la matriz de dispositivos |
-| Fuera de alcance | iOS. El enunciado admite una aplicación nativa o híbrida; el equipo optó por Android nativo para explotar cámara, GPS y biometría con las librerías oficiales de la plataforma |
+
 
 ### 3.3 Servicios de los que dependen ambas aplicaciones
 
