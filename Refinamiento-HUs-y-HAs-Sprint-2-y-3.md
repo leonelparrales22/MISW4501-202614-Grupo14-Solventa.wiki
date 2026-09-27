@@ -838,7 +838,6 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Pequeña |  |  |  |
 | Comprobable |  |  |  |
 
-
 ## HU-W2.1-04 — Edición de la radicación devuelta
 
 | Campo | Detalle |
@@ -862,17 +861,18 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Consume el estado *Devuelto al cliente* que produce HU-W2.1-03 (posición 8, inmediatamente anterior) y el formulario de HU-W2.1-01 (sprint 2); se construye y prueba con un caso devuelto cargado como dato de prueba, sin ejecutar la revisión del asesor. | Cumple | Prueba autónoma: caso en estado devuelto con motivo y soportes faltantes definidos. |
+| Negociable | Describe qué ve y qué puede hacer el cliente (motivo, datos editables, soportes, reenvío) sin fijar tecnología ni diseño del formulario. | Cumple | Los mockups ilustran el flujo, no la implementación. |
+| Valiosa | Evita que el cliente vuelva a reportar el siniestro desde cero y destraba los casos devueltos, que de otra forma quedarían abandonados. | Cumple | Cierra el ciclo devolución → corrección → nueva revisión del recorrido 3 del enunciado. |
+| Estimable | Reutiliza el formulario y las validaciones de HU-W2.1-01; los estados y el resultado de cada acción están definidos. | Cumple | 3 SP coherentes con HU-W2.1-01 (también 3 SP). |
+| Pequeña | Se limita a corregir y reenviar; no revisa ni decide (HU-W2.1-03) ni consulta el estado (HU-W2.1-02). | Cumple |  |
+| Comprobable | Cada criterio tiene un resultado observable: motivo visible, datos conservados, validación de faltantes, estado *Activo* con el mismo radicado y registro del reenvío. | Cumple | Mockups A9 (edición de la radicación devuelta) y A8 (detalle y estado). |
+
 
 ## HU-W2.2-02 — Cola de trabajo ordenada por prioridad
 
@@ -889,7 +889,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 
 **Criterios de aceptación.**
 
-- Cuando el analista autorizado abre la cola, debe ver únicamente los siniestros en estado **En evaluación**, con su nivel de triage, fecha y hora de radicación, monto estimado, estado y tiempo de espera.
+- Cuando el analista autorizado abre la cola, debe ver los siniestros pendientes de decisión del analista —en evaluación, con o sin informe del prestador—, con su nivel de triage, fecha y hora de radicación, monto estimado, estado y tiempo de espera.
 - La cola debe ordenar los casos por **Triage 1**, luego **Triage 2** y finalmente **Triage 3**; dentro de un mismo nivel, debe aparecer primero el caso con mayor tiempo de espera desde su radicación.
 - Cuando un caso recibe o cambia su nivel de triage, su posición debe actualizarse en la siguiente consulta de la cola, sin requerir una reordenación manual del analista.
 - Cuando no existan casos en evaluación, la cola debe mostrar un estado vacío sin errores y sin indicadores con datos ficticios.
@@ -897,17 +897,18 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Ordena los niveles que calcula HU-W2.2-01 (sprint 2) sobre el listado que abre HU-W2.2-03 (sprint 2); se prueba con casos que ya tienen nivel asignado, sin ejecutar el triage. | Cumple | Prueba autónoma: casos de prueba con niveles 1, 2 y 3 y distintas horas de radicación. |
+| Negociable | Fija el resultado (orden por nivel y antigüedad, actualización al cambiar el nivel, estado vacío, control de acceso) sin decir cómo se ordena ni se refresca. | Cumple |  |
+| Valiosa | Convierte la prioridad calculada en el orden real de trabajo del analista; sin ella el triage no cambia la atención. | Cumple | Completa la promesa de la feature F2.2. |
+| Estimable | Es la historia ancla de la estimación (2 SP): un orden y un estado vacío sobre un listado que ya existe. | Cumple |  |
+| Pequeña | No calcula la prioridad ni evalúa el caso; solo ordena y muestra. | Cumple |  |
+| Comprobable | El primer criterio limitaba la cola a los casos "en estado En evaluación", pero HU-W2.2-03 y HU-W2.3-02 producen casos que esperan decisión con el informe del prestador ya recibido (el mockup O5 los muestra como *Perito informó*); tal como estaba, quedaba ambiguo si esos casos entraban a la cola. | Por ajustar | Ajuste aplicado: el criterio 1 define la cola como los siniestros pendientes de decisión del analista, con o sin informe del prestador. La regla de orden y el estado vacío son verificables; mockup O5. |
+
 
 ## HU-W2.3-01 — Asignación de prestador más cercano
 
@@ -918,32 +919,33 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.3 — Asignación y seguimiento de peritos y talleres |
 | Estimación | 8 SP |
 | Prioridad (MoSCoW) | Should |
-| Mockups | [- Asignación de prestador más cercano](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=36-3746) |
+| Mockups | [- Asignación de prestador más cercano](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=36-3746): coordenadas del incidente capturadas desde la app o dirección alternativa, radio de búsqueda ampliable, mapa ilustrativo, prestadores con la especialidad requerida con su distancia, disponibilidad y el sugerido, acción *Asignar* y explicación del criterio de asignación. <br> Parcial — falta el estado *Pendiente de asignación* cuando se agota el radio configurado (sexto criterio). |
 
-**Descripción.** Como analista de operaciones, quiero que los siniestros que requieren atención en sitio se asignen al prestador disponible más cercano con la especialidad requerida, para iniciar la intervención oportunamente.
+**Descripción.** Como analista de operaciones, quiero que los siniestros que requieren atención en sitio se asignen al prestador disponible más cercano con la especialidad requerida, para iniciar la intervención oportunamente. Como ninguna otra historia lo construye, esta incluye el registro mínimo de prestadores (nombre, especialidad, ubicación, disponibilidad y canal de contacto) cargado como datos de referencia.
 
 **Criterios de aceptación.**
 
 - Cuando un siniestro requiere evaluación en sitio, el sistema debe usar las coordenadas del incidente; si estas no están disponibles, el analista debe poder registrar la dirección del incidente como alternativa antes de buscar prestadores.
-- La búsqueda debe considerar únicamente prestadores disponibles y con la especialidad requerida para el tipo de siniestro.
+- La búsqueda debe considerar únicamente prestadores disponibles y con la especialidad requerida para el tipo de siniestro, tomados del registro de prestadores (nombre, especialidad, ubicación, disponibilidad y canal de contacto) que esta historia incorpora como datos de referencia administrables por operaciones.
 - Cuando existen varios prestadores elegibles, el sistema debe proponer el de menor distancia al incidente, calculada desde la ubicación del caso hasta la ubicación registrada del prestador.
 - Cuando no existe un prestador elegible dentro del radio inicial configurado, el sistema debe ampliar el radio de búsqueda de forma progresiva y conservar el registro de cada intento.
-- Cuando se confirma la asignación, el caso debe registrar el prestador, la fecha y hora, la distancia calculada y la ubicación del incidente que se compartió; el prestador debe recibir la información necesaria para desplazarse al sitio.
+- Cuando se confirma la asignación, el caso debe registrar el prestador, la fecha y hora, la distancia calculada y la ubicación del incidente que se compartió; el prestador debe recibir por su canal de contacto registrado la información necesaria para desplazarse al sitio.
 - Si no se encuentra un prestador disponible después de agotar el radio configurado, el caso debe quedar **Pendiente de asignación** y el analista debe ver el motivo, sin asignar un prestador que no cumpla los criterios.
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Los criterios presuponían un registro de prestadores con especialidad, ubicación y disponibilidad que ninguna otra historia del backlog construye; sin él la historia no podía terminarse por sí sola. | Por ajustar | Ajuste aplicado: la descripción y el criterio 2 incorporan el registro mínimo de prestadores como datos de referencia de esta historia. Con eso se construye y prueba con las coordenadas de un caso radicado (sprint 2). |
+| Negociable | Define el resultado (elegibilidad, menor distancia, ampliación del radio, registro de la asignación) sin fijar el cálculo geográfico ni la herramienta de mapas; el radio inicial es un parámetro. | Cumple |  |
+| Valiosa | Sin prestador asignado no hay intervención en sitio; la historia arranca el ciclo de asistencia del recorrido 3 y alimenta la sugerencia de HU-W2.3-03. | Cumple |  |
+| Estimable | Búsqueda geográfica con ampliación de radio, registro de prestadores y notificación al prestador; el alcance quedó delimitado con el ajuste. | Por ajustar | Ajuste aplicado: al hacer explícito el registro de prestadores, 8 SP (tope de la escala) queda justificado y sin trabajo escondido. |
+| Pequeña | Termina en la asignación registrada y notificada; el seguimiento y cierre son HU-W2.3-02 y la sugerencia en asistencias reutiliza esta lógica en HU-W2.3-03. | Cumple |  |
+| Comprobable | La fila de Mockups decía "Pendiente", pero el prototipo sí contiene la pantalla de asignación (O7: coordenadas o dirección, radio, prestadores con distancia, especialidad y disponibilidad). El criterio 5 no decía por dónde recibe el prestador la información. | Por ajustar | Ajuste aplicado: enlace a O7 y precisión "por su canal de contacto registrado" en el criterio 5. Pendiente de diseño: estado *Pendiente de asignación*. |
+
 
 ## HU-M2.3-01 — Solicitud de asistencia (GPS + llamada)
 
@@ -954,7 +956,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Épica / feature | Épica 2 Móvil — Reporte y seguimiento de siniestros en campo / F2.3 — Solicitud de asistencia con prestadores cercanos |
 | Estimación | 2 SP |
 | Prioridad (MoSCoW) | Should |
-| Mockups | [- Solicitar asistencia · ubicación enviada y llamada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=52-2559) <br> [- GPS o permisos de ubicación desactivados](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=52-2668) <br> [- Sin señal de satélite · la llamada se realiza igual](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=52-2773) |
+| Mockups | [- Asistencia en sitio](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=52-2559): confirmación de la ubicación enviada con su precisión, apertura del marcador con la línea de atención, datos enviados (póliza, ubicación, hora UTC), estado de la solicitud y opción de volver a llamar. <br> [- Ubicación o permiso desactivados](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=52-2668): diálogo del sistema para activar la ubicación, con las opciones de llamar sin ubicación o cancelar. <br> [- Sin señal de satélite](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=52-2773): la llamada se inicia igual, la solicitud se envía sin coordenadas y el asegurado describe el lugar por voz. |
 
 **Descripción.** Como asegurado que sufre un percance en sitio, quiero solicitar asistencia desde la aplicación enviando mi ubicación e iniciando una llamada con Solventa, para recibir atención por voz mientras se gestiona la ayuda.
 
@@ -968,17 +970,18 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Solo necesita las pólizas activas del asegurado (HU-M1.2-01, sprint 2) y produce la solicitud que después consume la bandeja web (HU-W2.3-03, posición 13); se prueba con ubicación simulada en el emulador y el marcador del sistema. | Cumple | Va antes que su consumidor, como pide la regla de dependencias de la priorización. |
+| Negociable | Describe el comportamiento visible (permiso, ubicación enviada o no disponible, apertura del marcador) sin fijar proveedor de ubicación ni la forma de la petición; la versión fuente hablaba de "petición POST" y aquí se retiró correctamente. | Cumple |  |
+| Valiosa | Es la capacidad de geolocalización y asistencia que el enunciado exige al canal móvil, y la llamada nunca se bloquea aunque falle la ubicación. | Cumple |  |
+| Estimable | Permiso, lectura de ubicación, registro de la solicitud y apertura del marcador; estados de éxito y fallo definidos. | Cumple | 2 SP coherentes con la historia ancla. |
+| Pequeña | No incluye mapa, sugerencia ni despacho de prestador; eso ocurre en el portal (HU-W2.3-03). | Cumple |  |
+| Comprobable | La fila de Mockups decía "Parcial" y citaba el diálogo de permisos de cámara de HU-M2.1-01, pero el prototipo tiene las tres pantallas propias de la asistencia (M14, M14b y M14c). | Por ajustar | Ajuste aplicado: enlaces a M14 (ubicación enviada y llamada), M14b (permiso o GPS desactivados) y M14c (sin señal, llamada igual). Los cinco criterios tienen resultado observable. |
+
 
 ## HU-W2.3-03 — Atención de solicitudes de asistencia entrantes
 
@@ -989,31 +992,32 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.3 — Asignación y seguimiento de peritos y talleres |
 | Estimación | 3 SP |
 | Prioridad (MoSCoW) | Should |
-| Mockups | [- Solicitudes de asistencia entrantes](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=39-4301) <br> [- Detalle de asistencia con mapa](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=39-4662) |
+| Mockups | [- Asistencias en sitio](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=39-4301): bandeja con solicitud, asegurado, póliza, ubicación con precisión o "sin GPS · ubicación por voz", hora y estado (*Nueva*, *En llamada*, *Despachada*, *Cerrada*), indicadores y aviso para solicitudes sin GPS. <br> [- Detalle de la asistencia](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=39-4662): mapa con la ubicación del asegurado, hora UTC, necesidad y especialidad, llamada en curso, cierre por otro medio con motivo obligatorio, prestadores cercanos con distancia y llegada estimada (mismo criterio de HU-W2.3-01) y despacho del sugerido. |
 
 **Descripción.** Como analista de operaciones, quiero atender las solicitudes de asistencia entrantes con la ubicación del asegurado y una sugerencia de prestador, para despachar la ayuda mientras se brinda atención telefónica.
 
 **Criterios de aceptación.**
 
 - Cuando se registra una solicitud de asistencia desde la aplicación, debe aparecer en la bandeja de solicitudes entrantes en un máximo de 60 segundos, con póliza, fecha y hora, estado de ubicación y un mapa cuando existan coordenadas.
-- Al abrir una solicitud, el analista debe ver la información necesaria para atenderla y la sugerencia de prestador resultante de distancia, disponibilidad y especialidad.
+- Al abrir una solicitud, el analista debe ver la información necesaria para atenderla y la sugerencia de prestador calculada con el mismo mecanismo de distancia, disponibilidad y especialidad de HU-W2.3-01.
 - Cuando el analista confirma el despacho, el prestador debe recibir el caso con la ubicación disponible y la solicitud debe pasar a estado **Despachada**, registrando la fecha y hora y el prestador seleccionado.
 - Cuando la solicitud se resuelve por otro medio durante la atención, el analista debe poder cerrarla con un motivo obligatorio, sin despachar un prestador.
 - Cada solicitud atendida debe conservar el analista que la gestionó, las decisiones tomadas y sus fechas y horas para trazabilidad.
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Consume las solicitudes que crea HU-M2.3-01 (posición 12) y la lógica de asignación de HU-W2.3-01 (posición 11), ambas anteriores; se prueba con solicitudes cargadas como datos de prueba, con y sin coordenadas. | Cumple | Orden coherente: la app produce antes de que la bandeja consuma. |
+| Negociable | Fija resultados (aparición en 60 s, sugerencia, despacho, cierre con motivo, registro) sin imponer mapa, proveedor ni forma de actualización. | Cumple |  |
+| Valiosa | Cierra el recorrido de asistencia del enunciado: el operador ve dónde está el asegurado y despacha ayuda mientras lo atiende por teléfono. | Cumple |  |
+| Estimable | Bandeja, detalle, despacho y cierre sobre una lógica de sugerencia que ya existe. | Cumple | 3 SP coherentes porque la sugerencia reutiliza HU-W2.3-01. |
+| Pequeña | El criterio 2 pedía una "sugerencia de prestador resultante de distancia, disponibilidad y especialidad" sin decir de dónde sale; podía leerse como construir una segunda lógica de asignación. | Por ajustar | Ajuste aplicado: el criterio 2 indica que la sugerencia se calcula con el mecanismo de HU-W2.3-01, como decía la historia fuente. |
+| Comprobable | La fila de Mockups decía "Pendiente", pero el prototipo tiene la bandeja (O9) y el detalle con mapa, llamada, cierre por otro medio y despacho (O9b). | Por ajustar | Ajuste aplicado: enlaces a O9 y O9b. Los 60 segundos, los estados y el motivo obligatorio son verificables. |
+
 
 ## HU-W2.3-02 — Seguimiento y cierre del caso
 
@@ -1024,13 +1028,13 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Épica / feature | Épica 2 Web — Atención y resolución de siniestros / F2.3 — Asignación y seguimiento de peritos y talleres |
 | Estimación | 3 SP |
 | Prioridad (MoSCoW) | Should |
-| Mockups | [- Seguimiento de la intervención y cierre del caso](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=36-4127) |
+| Mockups | [- Intervención del prestador y cierre del caso](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=36-4127): línea de tiempo de la intervención (asignado, aceptado, en desplazamiento, visita e informe, reparación autorizada, ejecución y cierre), informe del prestador con causa, daño, costo, tiempo y fotos, datos del prestador y de la asegurada, y cierre del caso con resultado obligatorio, fecha, observaciones y confirmación. |
 
 **Descripción.** Como analista de operaciones, quiero hacer seguimiento a la intervención del prestador y cerrar el caso cuando termine, para asegurar que la atención en sitio quede resuelta y trazable.
 
 **Criterios de aceptación.**
 
-- Cuando el prestador informa un cambio de estado de su intervención, el caso debe reflejar el nuevo estado, la fecha y hora y la observación o resultado reportado.
+- Cuando el prestador informa un avance de su intervención (aceptación, desplazamiento, visita realizada, reparación ejecutada) por el canal acordado, el analista debe poder registrarlo en el caso con el nuevo estado, la fecha y hora y la observación o resultado reportado, y el caso debe reflejarlo de inmediato.
 - El analista debe poder consultar el historial cronológico de la asignación, los avances y los soportes o comentarios disponibles de la intervención.
 - Cuando el prestador reporta la intervención finalizada, el analista debe poder cerrar el caso registrando un resultado de cierre obligatorio y la fecha y hora de cierre.
 - Un caso no debe cerrarse si no tiene una intervención finalizada o si el analista no registra el resultado de cierre; debe indicarse qué condición falta.
@@ -1038,17 +1042,18 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | El criterio 1 decía "cuando el prestador informa un cambio de estado", pero ninguna historia del backlog da al prestador un acceso propio a la plataforma (portal o app de prestadores); tal como estaba, dependía de algo que nadie construye. | Por ajustar | Ajuste aplicado: el analista registra en el caso los avances que el prestador informa por el canal acordado; la historia se completa con la asignación de HU-W2.3-01 (posición 11) y sin acceso del prestador. |
+| Negociable | Define estados, historial y condiciones de cierre sin fijar canal, herramienta ni formato del informe. | Cumple |  |
+| Valiosa | Sin seguimiento ni cierre, la asignación del prestador queda sin resolución trazable; da al analista y al asegurado el fin del caso en sitio. | Cumple |  |
+| Estimable | Registro de avances, historial y cierre con dos validaciones, sobre el caso ya asignado. | Cumple | 3 SP coherentes con el ajuste; sin construir un canal para prestadores. |
+| Pequeña | El criterio 5 deja fuera explícitamente la aprobación, el rechazo y el pago (HU-W2.2-03), lo que evita solapar decisiones. | Cumple |  |
+| Comprobable | La fila de Mockups decía "Pendiente", pero el prototipo tiene la pantalla de intervención y cierre (O8) con la línea de tiempo, el informe del prestador y el formulario de cierre. | Por ajustar | Ajuste aplicado: enlace a O8. Las condiciones de cierre (intervención finalizada y resultado obligatorio) son verificables. |
+
 
 ## HU-M2.2-02 — Borrador local y sincronización offline
 
@@ -1059,7 +1064,7 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Épica / feature | Épica 2 Móvil — Reporte y seguimiento de siniestros en campo / F2.2 — Reporte guiado del siniestro paso a paso |
 | Estimación | 8 SP |
 | Prioridad (MoSCoW) | Should |
-| Mockups | [- Sin conexión · borrador y evidencias guardados localmente](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=51-2329) <br> [- Continuar borrador al reabrir la app](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=51-2519) <br> [- Sincronización completada · radicado asignado](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=51-2686) |
+| Mockups | [- Sin conexión durante el reporte](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=51-2329): formulario y evidencias guardados en el teléfono como borrador local, con su hora y el tamaño de las evidencias comprimidas; el asegurado puede continuar o guardar y salir. <br> [- Continuar borrador al reabrir la app](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=51-2519): el borrador aparece en *Mis siniestros* con el paso y la hora en que quedó, con las opciones de continuar o descartar. <br> [- Sincronización completada](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=51-2686): el reporte se envió al recuperar la señal, con el radicado asignado y los intentos realizados con espera creciente sin datos perdidos. <br> Parcial — falta el estado de fallo de sincronización con reintento manual (quinto criterio). |
 
 **Descripción.** Como asegurado que reporta un siniestro en una zona con poca o ninguna señal, quiero que la aplicación conserve localmente el formulario y las evidencias y los sincronice al recuperar conexión, para no perder el reporte ni tener que diligenciarlo otra vez.
 
@@ -1074,17 +1079,18 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Extiende el asistente de radicación (HU-M2.2-01) y la captura de evidencia (HU-M2.1-01), ambas del sprint 2; se prueba cortando y restableciendo la conectividad en el emulador, sin depender de otra historia del sprint 3. | Cumple | Prueba autónoma: reporte iniciado sin red, cierre de la app, recuperación de red. |
+| Negociable | La historia fuente fijaba Room/SQLite, WorkManager y retroceso exponencial; la ficha los reemplazó por comportamiento (borrador local, segundo plano, esperas crecientes). Es el mismo ajuste que la revisión del sprint 1 pidió a HU-W1.2-02. | Cumple | La tecnología queda en el andamiaje móvil de la base técnica (T7). |
+| Valiosa | Es la capacidad de modo sin conexión que el enunciado exige al canal móvil y responde al habilitador HA-04; evita perder reportes hechos en el lugar del siniestro. | Cumple |  |
+| Estimable | Guardar, continuar, sincronizar, confirmar, reintentar y aislar por usuario están definidos con su resultado; la incertidumbre está en la sincronización y no en los estados. | Cumple | 8 SP, tope de la escala, coherente con HU-W2.3-01. |
+| Pequeña | No incluye la captura de evidencia (HU-M2.1-01) ni la consulta del siniestro (HU-M2.4-01); termina cuando el radicado queda confirmado y el borrador eliminado. | Cumple |  |
+| Comprobable | La fila de Mockups decía "Parcial" y citaba el paso de evidencias de HU-M2.1-01, pero el prototipo tiene los tres estados propios del borrador (M13a, M13b y M13c). Sigue faltando un estado para el fallo persistente con reintento manual. | Por ajustar | Ajuste aplicado: enlaces a M13a, M13b y M13c. Pendiente de diseño: estado de fallo de sincronización con reintento manual (criterio 5). |
+
 
 ## HA-L02 — Consulta ágil del estado del siniestro en la app móvil
 
@@ -1094,34 +1100,36 @@ Cristhian los ítems 9-16; a continuación, los ítems 17-21 de Leonel._
 | Orden de implementación (Sprint 3) | 16 de 21 |
 | Atributo de calidad | Latencia |
 | Escenario de calidad | [EC-L02 — Consulta de estado de siniestro desde la app móvil](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/EC-L02-%E2%80%94-Consulta-%C3%A1gil-del-estado-del-siniestro) |
+| HUs relacionadas | HU-M2.4-01, HU-M2.4-02 |
 | Habilitador técnico | Caché de lectura del servicio de consulta de siniestros |
 | Estimación | 2 SP |
-| Prioridad | Should · Negocio: Media · Tecnología: Media |
-| Mockups | No aplica — es una historia de arquitectura; su evidencia de interfaz se valida en el escenario EC-L02. |
+| Prioridad (MoSCoW) | Should |
+| Mockups | [- Servicio degradado: última información en caché](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=42-1754): aviso de información posiblemente desactualizada, casos marcados como versión en caché con su hora y acción *Reintentar ahora*. <br> [- Detalle del siniestro · línea de tiempo](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=42-1936): la consulta normal cuya latencia se mide en el escenario. |
 
 **Descripción.** Como asegurado autenticado en la aplicación móvil, cuando consulto la línea de tiempo de mi siniestro en operación normal, quiero ver su estado actual y etapas de inmediato, para hacer seguimiento sin depender de llamadas. La consulta debe cumplir una latencia p95 de **2 segundos o menos**.
 
 **Criterios de aceptación.**
 
 - La consulta de la línea de tiempo (estado actual, etapas y fechas) debe completar con una latencia p95 de 2 segundos o menos, medida de extremo a extremo en el recorrido móvil definido en EC-L02.
-- Cuando el servicio de consulta supera su presupuesto de latencia o no responde, debe entregar la última versión disponible en la caché de lectura y marcarla como potencialmente desactualizada.
+- Cuando el servicio de consulta supera su presupuesto de lectura hacia la fuente de datos (900 ms, valor validado en el experimento EC-L02) o esta no responde, debe entregar la última versión disponible en la caché de lectura y marcarla como potencialmente desactualizada.
 - Cada respuesta proveniente de caché debe conservar la fecha y hora de la última actualización para que el cliente pueda distinguirla de una respuesta actual.
 - Cuando el estado del siniestro cambia, la caché debe reflejar el cambio en un máximo de 5 minutos, sin exponer la información de un asegurado a otro.
 - El cumplimiento debe comprobarse mediante una prueba de carga sobre el endpoint de consulta y una prueba instrumentada en el cliente móvil, incluyendo los casos de respuesta normal y de recuperación desde caché.
 
 ### Revisión INVEST
 
-| Responsable de la revisión | Nombre: |
+| Responsable de la revisión | Nombre: Nicolás Jaramillo |
 |---|---|
 
 | Criterio | Feedback del revisor | Resultado: Cumple / No cumple / Por ajustar | Evidencia o ajuste propuesto |
 |---|---|---|---|
-| Independiente |  |  |  |
-| Negociable |  |  |  |
-| Valiosa |  |  |  |
-| Estimable |  |  |  |
-| Pequeña |  |  |  |
-| Comprobable |  |  |  |
+| Independiente | Habilita la consulta móvil (HU-M2.4-01, posición 17) y sus estados degradados (HU-M2.4-02); se valida sola con el montaje del experimento EC-L02 (servicio, fuente degradada y caché), sin la pantalla móvil. | Cumple | Va antes que su consumidora, como las HA del sprint 1. |
+| Negociable | Como historia de arquitectura puede fijar la táctica (caché de lectura, corte de tiempo hacia la fuente, marca de dato desactualizado); los valores concretos siguen siendo ajustables con nueva evidencia. | Cumple |  |
+| Valiosa | Responde al escenario EC-L02: el asegurado consulta su siniestro sin llamar, incluso cuando la fuente de datos está lenta o caída. | Cumple |  |
+| Estimable | El mecanismo ya se construyó y midió en el experimento EC-L02 (p95 de 1.121 ms con corte de 900 ms, 500 solicitudes sin errores), así que la incertidumbre es baja. | Cumple | 2 SP coherentes con un habilitador ya desriesgado. |
+| Pequeña | Se limita a la caché de lectura y su señal de desactualización; la pantalla, los estados vacíos y el modo sin conexión quedan en HU-M2.4-01 y HU-M2.4-02. | Cumple |  |
+| Comprobable | El criterio 2 hablaba de "presupuesto de latencia" sin decir cuál, y la fila de Mockups decía "No aplica" aunque las HA del sprint 1 citan sus estados visibles y el prototipo tiene el estado degradado (M9c). Faltaban también las filas "HUs relacionadas" y "Prioridad (MoSCoW)" del formato de las demás HA. | Por ajustar | Ajuste aplicado: el criterio 2 fija el corte de 900 ms validado en EC-L02; enlaces a M9c y M10; filas de la ficha alineadas con HA-L01, HA-D01, HA-D02 y HA-S01. |
+
 
 ## HU-M2.4-01 — Consulta y seguimiento del siniestro (móvil)
 
