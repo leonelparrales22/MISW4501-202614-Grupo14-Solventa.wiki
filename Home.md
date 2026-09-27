@@ -52,7 +52,7 @@ Integrantes:
 - [[Experimento EC-L02 — Consulta ágil del estado del siniestro|EC-L02-—-Consulta ágil del estado del siniestro]]
 
 ## Entrega 7
-- [[Guía estilo - Solventa|Guía_estilo_Solventa]]
+- [[Guía estilo - Solventa|Sistema de Diseño_Solventa]]
 - [[Refinamiento HUs y HAs - Sprint #1|Refinamiento HUs y HAs]]
 - [[Plan de trabajo por sprints |Plan-de-trabajo-por-sprints]]
 - [[Refinamiento HUs y HAs - Sprint #2 y #3|Refinamiento-HUs-y-HAs-Sprint-2-y-3]]
