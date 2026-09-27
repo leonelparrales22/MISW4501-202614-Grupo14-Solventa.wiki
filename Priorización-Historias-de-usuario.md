@@ -20,8 +20,8 @@
 | 12 | HU-W1.1-02 | Bandeja de solicitudes a decisión humana | 5 | Must |
 | 13 | HU-M1.1-01 | Registro con verificación de identidad (KYC) | 8 | Must |
 | 14 | HU-M1.1-02 | Autenticación con biometría del dispositivo | 3 | Must |
-| 15 | HU-M1.3-01 | Otorgamiento biométrico del consentimiento | 5 | Must |
-| 16 | HU-M1.3-02 | Consulta y revocación efectiva del consentimiento | 5 | Must |
+| 15 | HU-M1.3-01 | Consulta de consentimientos en movilidad | 5 | Must |
+| 16 | HU-M1.3-02 | Revocación efectiva del consentimiento en movilidad | 5 | Must |
 | 17 | HU-W4.2-01 | Listado de consentimientos (cumplimiento) | 3 | Must |
 | 18 | HU-W4.2-02 | Revocación de consentimiento desde el portal (≤ 5 min) | 5 | Must |
 | 19 | HU-W2.1-01 | Radicación de siniestro con soportes | 3 | Must |
