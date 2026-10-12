@@ -44,7 +44,7 @@ Un ítem cuenta como terminado cuando su PR está integrado en `develop` con el 
 | Estado remoto de Terraform (T4) | Nicolás Jaramillo | ✅ | [backend #181](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/181) |
 | Propuesta de `AGENTS.md` (GitFlow y reglas de calidad) | Cristhian Contreras | ✅ | [AGENTS.md](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/blob/develop/AGENTS.md), replicado en web y móvil |
 | Asignación de roles en AWS | Carlos Ríos | ✅ | IAM: un usuario por integrante (`cristhian`, `leonel`, `maycol`, `nicolas`) en un grupo con sus permisos, sin uso de la cuenta raíz, y un usuario `carlos-cli` para el acceso programático (CLI y base del CD) |
-| Configuración del pipeline de GitHub (CD backend/web) | Maycol Avendaño | En curso | — |
+| Configuración del pipeline de GitHub (CI/CD backend y web) | Maycol Avendaño | ✅ CI · 🔄 CD en revisión | CI activo: [backend-ci](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/actions/workflows/backend-ci.yml) · [CI web](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/actions). El CD de backend y web está en revisión |
 
 ---
 
