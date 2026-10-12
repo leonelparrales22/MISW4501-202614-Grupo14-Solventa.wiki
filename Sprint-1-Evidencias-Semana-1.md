@@ -1,12 +1,12 @@
-**Grupo 14 — Solventa** · Proyecto Final 2 · **Sprint 1, semana 1** (05 – 11 oct 2026) · Corte de datos: domingo 11 oct 2026, 20:30 (GMT-5).
+**Grupo 14 — Solventa** · Proyecto Final 2 · **Sprint 1, semana 1** (05 – 11 oct 2026) · Corte de datos: domingo 11 oct 2026, 21:30 (GMT-5).
 
 Fuentes: [Product Backlog](https://github.com/users/leonelparrales22/projects/3) (campos `Sprint` y `Estimate`), [Gestión del Proyecto](https://github.com/users/leonelparrales22/projects/5), las fechas de *merge* de los pull requests y las corridas de GitHub Actions de los tres repositorios. Puntos de historia y valor de negocio según el [plan de trabajo por sprints](Plan-de-trabajo-por-sprints).
 
 | Indicador | Planeado semana 1 | Real semana 1 |
 |---|---|---|
-| Puntos de historia terminados | 38 SP (mitad de 76) | **37 SP** (5 ítems) |
-| SP restantes del sprint | 38 SP | **39 SP** |
-| Valor de negocio entregado (de 100) | 21,2 | **20,4** |
+| Puntos de historia terminados | 38 SP (mitad de 76) | **42 SP** (6 ítems) |
+| SP restantes del sprint | 38 SP | **34 SP** |
+| Valor de negocio entregado (de 100) | 21,2 | **23,2** |
 
 Un ítem cuenta como terminado cuando su PR está integrado en `develop` con el pipeline en verde (*Definition of Done* del [AGENTS.md](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/blob/develop/AGENTS.md)).
 
@@ -23,10 +23,10 @@ Un ítem cuenta como terminado cuando su PR está integrado en `develop` con el 
 | 3 | HA-D01 | Oferta continua ante caída de la fuente de datos externa | 8 | 4,4 | Leonel Parrales | ✅ Terminado 10-oct | [backend #179](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/179) |
 | 4 | HU-W1.2-02 | Cálculo del perfil de riesgo individualizado | 8 | 4,4 | Cristhian Contreras | ✅ Terminado 11-oct | [backend #186](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/186) · [web #11](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/11) |
 | 5 | HU-W1.2-03 | Oferta personalizada en el flujo de originación | 5 | 2,8 | — | Por hacer (semana 2) | — |
-| 6 | HU-W1.3-01 | Aceptación de la oferta y disparo de la emisión | 5 | 2,8 | Maycol Avendaño | Sin iniciar | — |
+| 6 | HU-W1.3-01 | Aceptación de la oferta y disparo de la emisión | 5 | 2,8 | Maycol Avendaño | ✅ Terminado 11-oct | [backend #187](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/187) |
 | 7 | HA-D02 | Cobro de la prima sin pérdida ante caída de la pasarela | 5 | 2,8 | — | Por hacer (semana 2) | — |
 | 8 | HU-W1.3-02 | Cobro de la prima y activación de la cobertura | 5 | 2,8 | — | Por hacer (semana 2) | — |
-| 9 | HU-W1.3-03 | Documento contractual y notificación | 3 | 1,7 | Maycol Avendaño | Sin iniciar | — |
+| 9 | HU-W1.3-03 | Documento contractual y notificación | 3 | 1,7 | Maycol Avendaño | Por hacer (semana 2) | — |
 | 10 | HA-S01 | Autenticación y autorización por roles | 5 | 2,8 | Nicolás Jaramillo | ✅ Terminado 11-oct | [backend #183](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/183) · [web #10](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/10) |
 | 11 | HU-W1.1-01 | Cotización asistida por asesor | 5 | 2,8 | — | Por hacer (semana 2) | — |
 | 12 | HU-W1.1-02 | Bandeja de solicitudes a decisión humana | 5 | 2,8 | — | Por hacer (semana 2) | — |
@@ -58,15 +58,15 @@ xychart-beta
     x-axis ["Inicio", "05-oct", "06-oct", "07-oct", "08-oct", "09-oct", "10-oct", "11-oct"]
     y-axis "Puntos de historia" 0 --> 80
     line [76, 70.6, 65.1, 59.7, 54.3, 48.9, 43.4, 38.0]
-    line [76, 76, 76, 76, 76, 76, 60, 39]
+    line [76, 76, 76, 76, 76, 76, 60, 34]
 ```
 
 | Día | Inicio | 05 | 06 | 07 | 08 | 09 | 10 | 11 |
 |---|---|---|---|---|---|---|---|---|
 | Ideal | 76 | 70,6 | 65,1 | 59,7 | 54,3 | 48,9 | 43,4 | 38,0 |
-| Real | 76 | 76 | 76 | 76 | 76 | 76 | 60 | 39 |
+| Real | 76 | 76 | 76 | 76 | 76 | 76 | 60 | 34 |
 
-**Lectura.** De lunes a jueves la curva real queda plana: esos días se montaron los tres repositorios, la estructura de carpetas, los pipelines y el `AGENTS.md`, tareas técnicas sin puntos de historia que son condición de la *Definition of Done*. Con esa base lista, el viernes y el sábado se integraron 5 historias (37 SP) y la curva cerró la semana a 1 SP de la línea ideal. Riesgo para la semana 2: los 39 SP restantes incluyen la cadena aceptación → cobro → emisión (HU-W1.3-01/02/03 y HA-D02), que es secuencial.
+**Lectura.** De lunes a viernes la curva real queda plana: esos días se montaron los tres repositorios, la estructura de carpetas, los pipelines y el `AGENTS.md`, tareas técnicas sin puntos de historia que son condición de la *Definition of Done*. Con esa base lista, el sábado y el domingo se integraron 6 historias (42 SP) y la curva cerró la semana 4 SP por debajo de la línea ideal. Riesgo para la semana 2: los 34 SP restantes incluyen la cadena cobro → emisión (HA-D02, HU-W1.3-02 y HU-W1.3-03), que es secuencial.
 
 ---
 
@@ -79,12 +79,12 @@ xychart-beta
     title "Velocidad · Sprint 1"
     x-axis ["S1 planeado", "S1 real"]
     y-axis "Puntos de historia" 0 --> 45
-    bar [38, 37]
+    bar [38, 42]
 ```
 
 | Semana | Planeado | Terminado | Cumplimiento |
 |---|---|---|---|
-| Semana 1 | 38 SP | 37 SP | 97 % |
+| Semana 1 | 38 SP | 42 SP | 111 % |
 
 ---
 
@@ -98,7 +98,7 @@ xychart-beta
     x-axis ["Inicio", "05-oct", "06-oct", "07-oct", "08-oct", "09-oct", "10-oct", "11-oct"]
     y-axis "Valor (de 100)" 0 --> 45
     line [0, 3.0, 6.0, 9.1, 12.1, 15.1, 18.1, 21.2]
-    line [0, 0, 0, 0, 0, 0, 8.8, 20.4]
+    line [0, 0, 0, 0, 0, 0, 8.8, 23.2]
 ```
 
 | Ítem terminado | Valor |
@@ -108,7 +108,8 @@ xychart-beta
 | HA-L01 | 4,4 |
 | HU-W1.2-02 | 4,4 |
 | HA-S01 | 2,8 |
-| **Total entregado** | **20,4 / 100** (48 % del valor del sprint 1) |
+| HU-W1.3-01 | 2,8 |
+| **Total entregado** | **23,2 / 100** (55 % del valor del sprint 1) |
 
 ---
 
@@ -145,7 +146,7 @@ feature/<id-historia>-<descripción> · fix/* · chore/*  ──(PR, squash)─�
 | Cristhian Contreras | 4 | backend #177, #178, #186 · web #11 |
 | Carlos Ríos | 3 | mobile #1, #2, #3 |
 | Leonel Parrales | 1 | backend #179 |
-| Maycol Avendaño | 0 | — |
+| Maycol Avendaño | 1 | backend #187 |
 
 Historial completo: [backend](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/commits/develop) · [web](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/commits/develop) · [móvil](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Mobile/commits/develop).
 
@@ -163,7 +164,7 @@ Según la [estrategia de pruebas](Estrategia-de-Pruebas-v-1.2):
 
 ### Revisión por pares y revisión automática (opcionales)
 
-- **Revisión por pares:** los PRs de HA-L01 (#182) y HA-S01 (#183) tienen aprobación formal de otro integrante; el PR mobile #3 tuvo revisión automática de GitHub Copilot. Para la semana 2 queda como regla que ningún PR se integre sin al menos una aprobación.
+- **Revisión por pares:** los PRs de HA-L01 (#182), HA-S01 (#183) y HU-W1.3-01 (#187) tienen aprobación formal de otro integrante; el PR mobile #3 tuvo revisión automática de GitHub Copilot. Para la semana 2 queda como regla que ningún PR se integre sin al menos una aprobación.
 - **Revisión automática:**
   - golangci-lint (con `depguard`) en el backend.
   - ESLint en la web.
