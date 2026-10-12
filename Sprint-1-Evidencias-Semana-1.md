@@ -43,7 +43,7 @@ Un ítem cuenta como terminado cuando su PR está integrado en `develop` con el 
 | Despliegue continuo · móvil (T5: APK por *tag*) | Carlos Ríos | ✅ | [mobile #2](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Mobile/pull/2) · release `v0.1.0` |
 | Estado remoto de Terraform (T4) | Nicolás Jaramillo | ✅ | [backend #181](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/181) |
 | Propuesta de `AGENTS.md` (GitFlow y reglas de calidad) | Cristhian Contreras | ✅ | [AGENTS.md](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/blob/develop/AGENTS.md), replicado en web y móvil |
-| Asignación de roles en AWS | Carlos Ríos | Pendiente de evidencia | — |
+| Asignación de roles en AWS | Carlos Ríos | ✅ | Usuarios IAM por integrante con acceso a la consola de AWS; las credenciales programáticas para el CD se definen con el pipeline (semana 2) |
 | Configuración del pipeline de GitHub (CD backend/web) | Maycol Avendaño | En curso | — |
 
 ---
@@ -143,7 +143,7 @@ feature/<id-historia>-<descripción> · fix/* · chore/*  ──(PR, squash)─�
 |---|---|---|
 | Nicolás Jaramillo | 5 | backend #181, #182, #183 · web #9, #10 |
 | Cristhian Contreras | 4 | backend #177, #178, #186 · web #11 |
-| Carlos Ríos | 2 (+1 abierto) | mobile #1, #2 (#3 en revisión) |
+| Carlos Ríos | 3 | mobile #1, #2, #3 |
 | Leonel Parrales | 1 | backend #179 |
 | Maycol Avendaño | 0 | — |
 
@@ -163,9 +163,10 @@ Según la [estrategia de pruebas](Estrategia-de-Pruebas-v-1.2):
 
 ### Revisión por pares y revisión automática (opcionales)
 
-- **Revisión por pares:** los PRs de HA-L01 (#182) y HA-S01 (#183) tienen aprobación formal de otro integrante. Para la semana 2 queda como regla que ningún PR se integre sin al menos una aprobación.
+- **Revisión por pares:** los PRs de HA-L01 (#182) y HA-S01 (#183) tienen aprobación formal de otro integrante; el PR mobile #3 tuvo revisión automática de GitHub Copilot. Para la semana 2 queda como regla que ningún PR se integre sin al menos una aprobación.
 - **Revisión automática:**
   - golangci-lint (con `depguard`) en el backend.
   - ESLint en la web.
   - Android Lint en el móvil.
   - Dependabot en la web, que abre PRs automáticos de actualización de dependencias.
+  - GitHub Copilot como revisor automático de PRs ([mobile #3](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Mobile/pull/3)).
