@@ -43,7 +43,7 @@ Un ítem cuenta como terminado cuando su PR está integrado en `develop` con el 
 | Despliegue continuo · móvil (T5: APK por *tag*) | Carlos Ríos | ✅ | [mobile #2](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Mobile/pull/2) · release `v0.1.0` |
 | Estado remoto de Terraform (T4) | Nicolás Jaramillo | ✅ | [backend #181](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/181) |
 | Propuesta de `AGENTS.md` (GitFlow y reglas de calidad) | Cristhian Contreras | ✅ | [AGENTS.md](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/blob/develop/AGENTS.md), replicado en web y móvil |
-| Asignación de roles en AWS | Carlos Ríos | ✅ | Usuarios IAM por integrante con acceso a la consola de AWS; las credenciales programáticas para el CD se definen con el pipeline (semana 2) |
+| Asignación de roles en AWS | Carlos Ríos | ✅ | IAM: un usuario por integrante (`cristhian`, `leonel`, `maycol`, `nicolas`) en un grupo con sus permisos, sin uso de la cuenta raíz, y un usuario `carlos-cli` para el acceso programático (CLI y base del CD) |
 | Configuración del pipeline de GitHub (CD backend/web) | Maycol Avendaño | En curso | — |
 
 ---
