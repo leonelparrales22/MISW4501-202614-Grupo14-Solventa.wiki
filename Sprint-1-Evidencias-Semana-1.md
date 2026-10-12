@@ -30,7 +30,7 @@ Un ítem cuenta como terminado cuando su PR está integrado en `develop` con el 
 | 10 | HA-S01 | Autenticación y autorización por roles | 5 | 2,8 | Nicolás Jaramillo | ✅ Terminado 11-oct | [backend #183](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/183) · [web #10](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/10) |
 | 11 | HU-W1.1-01 | Cotización asistida por asesor | 5 | 2,8 | — | Por hacer (semana 2) | — |
 | 12 | HU-W1.1-02 | Bandeja de solicitudes a decisión humana | 5 | 2,8 | — | Por hacer (semana 2) | — |
-| 13 | HU-M1.1-01 | Registro con verificación de identidad (KYC) | 8 | 4,4 | Carlos Ríos | ✅ Terminado 10-oct | [mobile #1](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Mobile/pull/1) |
+| 13 | HU-M1.1-01 | Registro con verificación de identidad (KYC) | 8 | 4,4 | Carlos Ríos | ✅ Terminado 10-oct | [mobile #1](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/pull/1) |
 | 14 | HU-M1.1-02 | Autenticación con biometría del dispositivo | 3 | 1,7 | — | Por hacer (semana 2) | — |
 
 ### Tareas técnicas de la semana 1 (sin puntos de historia)
@@ -39,8 +39,8 @@ Un ítem cuenta como terminado cuando su PR está integrado en `develop` con el 
 |---|---|---|---|
 | Repositorio y estructura de carpetas · backend | Cristhian Contreras | ✅ | [backend #177](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/177) · [#178](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/178) |
 | Repositorio, estructura y CI · web (T1, T3, T7) | Nicolás Jaramillo | ✅ | [FrontWeb](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb) · [#9](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/9) |
-| Repositorio, estructura y CI · móvil (T1, T3, T7) | Carlos Ríos | ✅ | [Mobile](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Mobile) |
-| Despliegue continuo · móvil (T5: APK por *tag*) | Carlos Ríos | ✅ | [mobile #2](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Mobile/pull/2) · release `v0.1.0` |
+| Repositorio, estructura y CI · móvil (T1, T3, T7) | Carlos Ríos | ✅ | [Mobile](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil) |
+| Despliegue continuo · móvil (T5: APK por *tag*) | Carlos Ríos | ✅ | [mobile #2](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/pull/2) · release `v0.1.0` |
 | Estado remoto de Terraform (T4) | Nicolás Jaramillo | ✅ | [backend #181](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/181) |
 | Propuesta de `AGENTS.md` (GitFlow y reglas de calidad) | Cristhian Contreras | ✅ | [AGENTS.md](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/blob/develop/AGENTS.md), replicado en web y móvil |
 | Asignación de roles en AWS | Carlos Ríos | ✅ | IAM: un usuario por integrante (`cristhian`, `leonel`, `maycol`, `nicolas`) en un grupo con sus permisos, sin uso de la cuenta raíz, y un usuario `carlos-cli` para el acceso programático (CLI y base del CD) |
@@ -121,7 +121,7 @@ xychart-beta
 |---|---|---|
 | [Backend (Go)](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/actions) | `backend-ci`: golangci-lint (con `depguard` para el aislamiento entre servicios) → build → pruebas unitarias e integración con cobertura | ✅ [run](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/actions/runs/38191669796) |
 | [Web (Angular)](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/actions) | `CI · Cliente web`: ESLint → build → Vitest con cobertura · `E2E nocturno`: Playwright + axe-core · Dependabot | ✅ [run](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/actions/runs/38191712976) |
-| [Móvil (Kotlin)](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Mobile/actions) | `CI · Cliente móvil`: lint → build → unitarias con compuerta Kover ≥ 70 % · `Instrumentadas nocturnas` · **`Publicar APK` (CD por *tag*)** | ✅ [run](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Mobile/actions/runs/38183841581) · APK `v0.1.0` publicado |
+| [Móvil (Kotlin)](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/actions) | `CI · Cliente móvil`: lint → build → unitarias con compuerta Kover ≥ 70 % · `Instrumentadas nocturnas` · **`Publicar APK` (CD por *tag*)** | ✅ [run](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/actions/runs/38183841581) · APK `v0.1.0` publicado |
 
 El despliegue continuo del backend (ECS Fargate vía Terraform) y de la web queda para la semana 2; el estado remoto de Terraform (T4) ya está creado.
 
@@ -148,7 +148,7 @@ feature/<id-historia>-<descripción> · fix/* · chore/*  ──(PR, squash)─�
 | Leonel Parrales | 1 | backend #179 |
 | Maycol Avendaño | 1 | backend #187 |
 
-Historial completo: [backend](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/commits/develop) · [web](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/commits/develop) · [móvil](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Mobile/commits/develop).
+Historial completo: [backend](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/commits/develop) · [web](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/commits/develop) · [móvil](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/commits/develop).
 
 ### Ejecución de pruebas
 
@@ -170,4 +170,4 @@ Según la [estrategia de pruebas](Estrategia-de-Pruebas-v-1.2):
   - ESLint en la web.
   - Android Lint en el móvil.
   - Dependabot en la web, que abre PRs automáticos de actualización de dependencias.
-  - GitHub Copilot como revisor automático de PRs ([mobile #3](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Mobile/pull/3)).
+  - GitHub Copilot como revisor automático de PRs ([mobile #3](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/pull/3)).
