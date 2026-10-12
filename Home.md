@@ -61,3 +61,7 @@ Integrantes:
 - [[Refinamiento HUs y HAs - Sprint #2 y #3|Refinamiento-HUs-y-HAs-Sprint-2-y-3]]
 - [[Documentación Técnica Prototipo |Documentación-Técnica-prototipo]]
 - [[Retrospectiva del Proyecto |retrospectiva_grupo14]]
+
+## Proyecto Final 2 · Semana 1 (Sprint 1)
+- [[Evidencias Sprint 1 · Semana 1 (burndown, velocidad, valor y DevOps)|Sprint-1-Evidencias-Semana-1]]
+- [[Plan de trabajo por sprints (con valor de negocio)|Plan-de-trabajo-por-sprints]]
