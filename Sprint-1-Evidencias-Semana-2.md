@@ -173,6 +173,16 @@ Entre el 5 y el 9 de octubre no hay código que medir: el backend solo tenía el
 
 ## 7. Retrospectiva
 
-Tablero de la retrospectiva del Sprint 1: [Miro](https://miro.com/app/board/uXjVEY3sxjQ=/).
+Retrospectiva del Sprint 1 con el formato **Estrella de mar** (*Keep doing · More of · Less of · Start · Stop*). Tablero: [Miro](https://miro.com/app/board/uXjVEY3sxjQ=/). La columna de evidencia cruza cada punto del equipo con los datos del sprint.
 
-_Pendiente: se completa con el contenido del tablero (qué funcionó, qué mejorar y acciones para el sprint 2, con responsable y fecha)._
+| Categoría | Punto del equipo | Evidencia del sprint |
+|---|---|---|
+| **Keep doing** (conservar) | Comunicación en canal de Slack | — |
+| **Keep doing** | Apoyo en el desarrollo de las actividades propuestas | — |
+| **Keep doing** | La colaboración entre integrantes | Las historias de dos repositorios entraron de forma coordinada: por ejemplo, HA-D02 (backend #196 y web #18) y HU-W1.2-01 (backend #200 y web #20) se integraron con menos de un minuto de diferencia |
+| **More of** (hacer más y madurar) | Puntualidad en la asistencia a las reuniones programadas | — |
+| **More of** | Seguimiento de actividades real en el tablero "Backlog" | Los 14 ítems del sprint están en `Done` y coinciden con los PRs integrados; el burndown de esta página se construyó desde ese tablero |
+| **Less of** (hacer menos) | Sin puntos en el tablero | — |
+| **Start** (empezar) | Reunirnos el primer día hábil de la semana y asignar historias y actividades | El primer ítem con puntos se cerró el día 6 del sprint (10-oct) |
+| **Start** | Revisión detallada de PRs apoyados en IA | 4 de los 19 PRs de historias de la semana 2 (7 en backend, 8 en web y 4 en móvil) tienen una aprobación formal de otro integrante |
+| **Stop** (dejar de hacer) | No dejar todo el trabajo para el domingo | Los dos domingos del sprint concentraron 39 de los 76 SP (11-oct: 26 SP, 18-oct: 13 SP); del 12 al 15 de octubre no se integró ninguna historia |
