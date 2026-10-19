@@ -5,7 +5,6 @@ Fuentes: [Product Backlog](https://github.com/users/leonelparrales22/projects/3)
 | Indicador | Planeado semana 2 | Real semana 2 | Acumulado Sprint 1 |
 |---|---|---|---|
 | Puntos de historia terminados | 38 SP | **34 SP** (8 ítems) | **76 / 76 SP** (14 ítems) |
-| SP restantes del sprint | 0 SP | **0 SP** | 0 SP |
 | Valor de negocio entregado (de 100) | 21,1 | **19,1** | **42,3 / 42,3** |
 | SP restantes del alcance comprometido (221) | — | **145 SP** | 34,4 % del alcance entregado |
 
@@ -28,8 +27,6 @@ Los 6 ítems de la semana 1 no se repiten aquí (ver la [semana 1](Sprint-1-Evid
 | 7 | HU-W1.3-02 | Cobro de la prima y activación de la cobertura | 5 | 2,8 | Carlos Ríos | 18-oct | [backend #201](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/201) · [web #21](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/21) |
 | 8 | HU-W1.2-03 | Oferta personalizada en el flujo de originación | 5 | 2,8 | Cristhian Contreras | 18-oct | [backend #202](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/202) · [web #28](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/28) |
 | | | **Total semana 2** | **34** | **19,1** | | | |
-
-Con esto el sprint cierra con los 14 ítems en `Done` en el Product Backlog: **76 SP y 42,3 de valor**.
 
 ---
 
@@ -97,7 +94,7 @@ xychart-beta
 | Valor | 23,2 | 19,1 | **42,3 / 100** |
 | Del valor del sprint | 55 % | 45 % | 100 % |
 
-Valor por día de la semana 2: 16-oct **+4,5** (HU-W1.1-01 y HU-W1.3-03), 17-oct **+7,3** (HU-M1.1-02, HA-D02 y HU-W1.1-02) y 18-oct **+7,3** (HU-W1.2-01, HU-W1.3-02 y HU-W1.2-03). Con el sprint cerrado, el proyecto lleva **42,3 de 100** de valor entregado.
+Valor por día de la semana 2: 16-oct **+4,5** (HU-W1.1-01 y HU-W1.3-03), 17-oct **+7,3** (HU-M1.1-02, HA-D02 y HU-W1.1-02) y 18-oct **+7,3** (HU-W1.2-01, HU-W1.3-02 y HU-W1.2-03).
 
 ---
 
@@ -120,7 +117,7 @@ xychart-beta
 | Real | 221 | 179 | 145 | — | — | — | — | — |
 | *Proyección (38 SP/semana)* | | | | *107* | *69* | *31* | *0* | *0* |
 
-**Lectura.** Al cierre del sprint 1 quedan **145 SP**, 12,9 SP por debajo de la línea ideal (157,9). Al ritmo de 38 SP por semana el alcance se agotaría hacia la semana 6, una semana antes del cierre previsto. La proyección es solo una referencia: el sprint 3 (72 SP en tres semanas) reserva capacidad para la integración final, las suites E2E completas y la estabilización, así que esa holgura no se debe gastar en alcance adicional sin una decisión del equipo.
+**Lectura.** Al cierre del sprint 1 quedan **145 SP**, 12,9 SP por debajo de la línea ideal (157,9). Al ritmo de 38 SP por semana el alcance se agotaría hacia la semana 6, una semana antes del cierre previsto.
 
 ---
 
@@ -170,13 +167,7 @@ Entre el 5 y el 9 de octubre no hay código que medir: el backend solo tenía el
 | Web | 96,9 % de líneas | 91,6 % de ramas · 95,7 % de funciones |
 | Móvil | 80,3 % de líneas | 70,1 % de ramas · 84,7 % de instrucciones |
 
-**Lectura.** Los tres repositorios cumplen la meta de 70 % al cierre. Tres puntos para el sprint 2:
-
-- **Móvil:** la cobertura de líneas bajó de 87,7 % a 80,3 % mientras la base medida creció de 114 a 356 líneas, y la de ramas está justo en 70,1 %. Si sigue cayendo con las historias del sprint 2 (cámara geoetiquetada, push, billetera offline), la compuerta de Kover puede empezar a fallar.
-- **Web:** bajó de 98,7 % a 96,9 % el último día, mientras la base medida creció de 2 448 a 3 236 líneas.
-- **Backend:** los tres servicios sin código (`claims`, `partners`, `notifications`) arrastran el total a la baja; se corrige cuando entren sus historias.
-
-El backend ahora también publica su cobertura: el [PR #208](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/208) sube el artefacto `cobertura-unitarias` en cada corrida de `backend-ci`, igual que web y móvil.
+**Lectura.** Los tres repositorios cumplen la meta de 70 % al cierre. El punto a vigilar en el sprint 2 es el móvil: la cobertura de líneas bajó de 87,7 % a 80,3 % mientras la base medida creció de 114 a 356 líneas, y la de ramas está justo en 70,1 %. Si sigue cayendo con las historias del sprint 2 (cámara geoetiquetada, push, billetera offline), la compuerta de Kover puede empezar a fallar.
 
 ---
 
