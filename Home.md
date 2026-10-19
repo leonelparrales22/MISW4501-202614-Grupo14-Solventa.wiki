@@ -65,3 +65,6 @@ Integrantes:
 ## Proyecto Final 2 · Semana 1 (Sprint 1)
 - [[Evidencias Sprint 1 · Semana 1 (burndown, velocidad, valor y DevOps)|Sprint-1-Evidencias-Semana-1]]
 - [[Plan de trabajo por sprints (con valor de negocio)|Plan-de-trabajo-por-sprints]]
+
+## Proyecto Final 2 · Semana 2 (Sprint 1)
+- [[ADR · Hosting del Frontend en AWS|ADR-Hosting-del-Frontend-en-AWS]]
