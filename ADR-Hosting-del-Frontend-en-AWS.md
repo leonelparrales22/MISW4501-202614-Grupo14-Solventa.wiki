@@ -38,7 +38,5 @@ También se descartó hospedar fuera de AWS (no cumple la exigencia de la citaci
 **Negativas**
 - Cada despliegue exige subir el build a S3 e invalidar la caché de CloudFront; si se omite, se ve la versión anterior.
 - El fallback de SPA (403/404 hacia `index.html`) puede ocultar errores reales del bucket.
-- Infraestructura nueva fuera de las HU planeadas, a cargo de una sola persona (Nicolás) hasta que otros la conozcan.
 - `/api/*` pasa por CloudFront: un error en sus reglas afecta al frontend y a la API, y se suma un salto de latencia.
 - Genera un costo recurrente en AWS (S3, CloudFront e invalidaciones), aunque pequeño.
-- Al no estar en la arquitectura original, el tutor podría cuestionarla; se justifica como decisión de despliegue.
