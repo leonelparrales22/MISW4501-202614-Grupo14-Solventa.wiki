@@ -20,8 +20,8 @@ pueden comprobar abriendo los enlaces.
 
 | Repositorio | PR fusionados | Enlace |
 |---|---|---|
-| Servicios | 29 | [`is:pr is:merged`](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pulls?q=is%3Apr+is%3Amerged) |
-| Portal web | 15 | [`is:pr is:merged`](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pulls?q=is%3Apr+is%3Amerged) |
+| Servicios (Backend) | 29 | [`is:pr is:merged`](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pulls?q=is%3Apr+is%3Amerged) |
+| Portal web (Frontend)| 15 | [`is:pr is:merged`](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pulls?q=is%3Apr+is%3Amerged) |
 | Cliente móvil | 20 | [`is:pr is:merged`](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/pulls?q=is%3Apr+is%3Amerged) |
 
 Cada repositorio tiene una plantilla de *pull request* que el autor diligencia: historia, pantallas del
