@@ -176,3 +176,37 @@ Entre el 5 y el 9 de octubre no hay código que medir: el backend solo tenía el
 Retrospectiva del Sprint 1 con el formato **Estrella de mar** (*Keep doing · More of · Less of · Start · Stop*). 
 <img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/38288fb3-95bc-4f8f-869b-2672f9b6725b" />
 
+
+
+### 7.1 Resumen
+
+- El sprint cerró con **76 de 76 SP** y **42,3 de 42,3** de valor, a una velocidad de 38 SP por semana.
+- La entrega quedó concentrada al final: **39 de los 76 SP (51 %)** se cerraron en los dos domingos del sprint y del 12 al 15 de octubre no se integró ninguna historia.
+- El hueco de proceso más claro es la revisión de PRs: solo **4 de 19** PRs de historias de la semana 2 tienen una aprobación formal de otro integrante. La cobertura cumple el 70 % en los tres repositorios, con el móvil como punto a vigilar.
+
+### 7.2 Seguimiento de los compromisos de la semana 1
+
+| Compromiso o riesgo de la semana 1 | Estado al cierre del sprint |
+|---|---|
+| Ningún PR se integra sin al menos una aprobación | **Parcial:** 4 de 19 PRs de historias de la semana 2 (backend 2 de 7, web 2 de 8, móvil 0 de 4) |
+| Despliegue continuo del backend | **Hecho:** `main` se despliega a `production-demo` con aprobación manual ([#206](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/206)) |
+| Despliegue continuo de la web | **Hecho, después del corte:** el PR [#30](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/30) publica el portal en `staging` con CloudFront y se integró el 18-oct a las 21:42 |
+| Riesgo: la cadena cobro → emisión es secuencial (HA-D02, HU-W1.3-02 y HU-W1.3-03) | **Resuelto:** los tres ítems están terminados |
+
+### 7.3 Acciones para el sprint 2
+
+El sprint 2 va del 19 de octubre al 1 de noviembre. Las acciones salen de las notas del equipo en el tablero.
+
+| Acción | Origen en el tablero | Métrica de éxito | Fecha |
+|---|---|---|---|
+| Reunirse el primer día hábil de la semana para asignar historias y actividades | Start | El 100 % de las historias de la semana tiene responsable ese día | Lunes 19 y lunes 26 de octubre |
+| Exigir la aprobación de otro integrante antes de integrar un PR, apoyada en revisión con IA | Start · Less of | El 100 % de los PRs de historias con al menos una aprobación (semana 2 del sprint 1: 21 %) | Desde el 19 de octubre; se mide al cierre de cada semana |
+| Repartir el cierre de historias a lo largo del sprint | Stop · Less of | Ningún día concentra más del 30 % de los SP del sprint y no hay más de 2 días seguidos sin integrar una historia (sprint 1: 34 % en un solo domingo y 4 días seguidos sin integrar) | Se mide al cierre de cada semana |
+| Mantener la cobertura del móvil | More of | Líneas por encima de 80 % y ramas por encima de 70 % (hoy 80,3 % y 70,1 %) | Al cierre del sprint 2 |
+| Usar la misma versión del linter en local y en el CI | Start | `make lint` local sin avisos con la versión del CI (`golangci-lint` v2.1.6) y la versión indicada en el README del backend | Hasta el 25 de octubre |
+
+### 7.4 Lecciones técnicas
+
+- **Publicar las métricas desde el primer PR.** El backend no publicaba su cobertura y hubo que reconstruirla corriendo las pruebas sobre el último commit de cada día. Con el PR [#208](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/208) ya la publica como web y móvil.
+- **Fijar las versiones de las herramientas.** Con una versión del linter más nueva que la del CI aparecieron 5 avisos de `gosec` que el CI no reporta, y con la versión del CI pero otra versión de Go el análisis falló. Lo que cuenta es el resultado con las versiones del CI.
+- **Acordar una métrica de cobertura común.** El backend mide sentencias y la web y el móvil miden líneas, así que las cifras no son directamente comparables.
