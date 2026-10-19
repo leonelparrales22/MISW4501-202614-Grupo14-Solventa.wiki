@@ -203,7 +203,6 @@ El sprint 2 va del 19 de octubre al 1 de noviembre. Las acciones salen de las no
 | Exigir la aprobación de otro integrante antes de integrar un PR, apoyada en revisión con IA | Start · Less of | El 100 % de los PRs de historias con al menos una aprobación (semana 2 del sprint 1: 21 %) | Desde el 19 de octubre; se mide al cierre de cada semana |
 | Repartir el cierre de historias a lo largo del sprint | Stop · Less of | Ningún día concentra más del 30 % de los SP del sprint y no hay más de 2 días seguidos sin integrar una historia (sprint 1: 34 % en un solo domingo y 4 días seguidos sin integrar) | Se mide al cierre de cada semana |
 | Mantener la cobertura del móvil | More of | Líneas por encima de 80 % y ramas por encima de 70 % (hoy 80,3 % y 70,1 %) | Al cierre del sprint 2 |
-| Usar la misma versión del linter en local y en el CI | Start | `make lint` local sin avisos con la versión del CI (`golangci-lint` v2.1.6) y la versión indicada en el README del backend | Hasta el 25 de octubre |
 
 ### 7.4 Lecciones técnicas
 
