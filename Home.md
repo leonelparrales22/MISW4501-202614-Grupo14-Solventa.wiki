@@ -70,3 +70,6 @@ Integrantes:
 - [[Evidencias DevOps Sprint 1 · Semana 2|Sprint-1-Evidencias-DevOps]]
 - [[Evidencias Sprint 1 · Semana 2|Sprint-1-Evidencias-Semana-2]]
 - [[ADR · Hosting del Frontend en AWS|ADR-Hosting-del-Frontend-en-AWS]]
+
+## Proyecto Final 2 · Semana 3 (Sprint 2)
+- [[Evidencias Sprint 2 · Semana 3 (burndown, velocidad, valor y DevOps)|Sprint-2-Evidencias-Semana-2]]
