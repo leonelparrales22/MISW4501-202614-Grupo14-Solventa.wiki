@@ -21,22 +21,22 @@ El sprint 3 tiene la menor carga en puntos y una semana adicional: absorbe la in
 
 **Objetivo del sprint.** Al cierre, el recorrido insignia del enunciado funciona de extremo a extremo por el canal embebido (consentimiento → perfilamiento → oferta → aceptación → cobro → emisión → documento y notificación), con sus tres historias de arquitectura de latencia y disponibilidad debajo; el portal tiene autenticación por roles, cotización asistida y bandeja de decisión humana; y la app móvil permite registrarse con KYC y autenticarse con biometría. Son exactamente las capacidades que el equipo ya desriesgó en los experimentos (EC-D01, EC-D02, EXP-D03, EXP-L01) y prototipó en Figma, lo que hace viable el sprint más cargado del plan.
 
-| # | Orden en el sprint | ID | Historia | SP | Prioridad | Valor de negocio |
-|---|---|----|----------|----|-----------|---|
-| 1 | 1 de 14 | HU-W1.2-01 | Consentimiento en el flujo del crédito | 3 | Must | 1,7 |
-| 2 | 2 de 14 | HA-L01 | Cotización embebida rápida bajo tráfico pico | 8 | Must | 4,4 |
-| 3 | 3 de 14 | HA-D01 | Oferta continua ante caída de la fuente de datos externa | 8 | Must | 4,4 |
-| 4 | 4 de 14 | HU-W1.2-02 | Cálculo del perfil de riesgo individualizado | 8 | Must | 4,4 |
-| 5 | 5 de 14 | HU-W1.2-03 | Oferta personalizada en el flujo de originación | 5 | Must | 2,8 |
-| 6 | 6 de 14 | HU-W1.3-01 | Aceptación de la oferta y disparo de la emisión | 5 | Must | 2,8 |
-| 7 | 7 de 14 | HA-D02 | Cobro de la prima sin pérdida ante caída de la pasarela de pago | 5 | Must | 2,8 |
-| 8 | 8 de 14 | HU-W1.3-02 | Cobro de la prima y activación de la cobertura | 5 | Must | 2,8 |
-| 9 | 9 de 14 | HU-W1.3-03 | Documento contractual y notificación | 3 | Must | 1,7 |
-| 10 | 10 de 14 | HA-S01 | Autenticación y autorización por roles | 5 | Must | 2,8 |
-| 11 | 11 de 14 | HU-W1.1-01 | Cotización asistida por asesor | 5 | Must | 2,8 |
-| 12 | 12 de 14 | HU-W1.1-02 | Bandeja de solicitudes a decisión humana | 5 | Must | 2,8 |
-| 13 | 13 de 14 | HU-M1.1-01 | Registro con verificación de identidad (KYC) | 8 | Must | 4,4 |
-| 14 | 14 de 14 | HU-M1.1-02 | Autenticación con biometría del dispositivo | 3 | Must | 1,7 |
+| # | Orden en el sprint | ID | Historia | SP | Prioridad | Valor de negocio | Detalle y criterios |
+|---|---|----|----------|----|-----------|---|---|
+| 1 | 1 de 14 | HU-W1.2-01 | Consentimiento en el flujo del crédito | 3 | Must | 1,7 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#hu-w12-01--consentimiento-explícito-dentro-del-flujo-del-crédito) |
+| 2 | 2 de 14 | HA-L01 | Cotización embebida rápida bajo tráfico pico | 8 | Must | 4,4 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#ha-l01--cotización-embebida-rápida-bajo-tráfico-pico) |
+| 3 | 3 de 14 | HA-D01 | Oferta continua ante caída de la fuente de datos externa | 8 | Must | 4,4 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#ha-d01--oferta-continua-ante-caída-de-la-fuente-de-datos-externa) |
+| 4 | 4 de 14 | HU-W1.2-02 | Cálculo del perfil de riesgo individualizado | 8 | Must | 4,4 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#hu-w12-02--cálculo-del-perfil-de-riesgo-individualizado) |
+| 5 | 5 de 14 | HU-W1.2-03 | Oferta personalizada en el flujo de originación | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#hu-w12-03--entrega-de-la-oferta-personalizada-en-el-flujo-de-originación) |
+| 6 | 6 de 14 | HU-W1.3-01 | Aceptación de la oferta y disparo de la emisión | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#hu-w13-01--aceptación-de-la-oferta-y-disparo-de-la-emisión) |
+| 7 | 7 de 14 | HA-D02 | Cobro de la prima sin pérdida ante caída de la pasarela de pago | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#ha-d02--cobro-de-la-prima-sin-pérdida-ante-caída-de-la-pasarela-de-pago) |
+| 8 | 8 de 14 | HU-W1.3-02 | Cobro de la prima y activación de la cobertura | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#hu-w13-02--cobro-de-la-prima-y-activación-de-la-cobertura) |
+| 9 | 9 de 14 | HU-W1.3-03 | Documento contractual y notificación | 3 | Must | 1,7 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#hu-w13-03--documento-contractual-y-notificación-de-emisión) |
+| 10 | 10 de 14 | HA-S01 | Autenticación y autorización por roles | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#ha-s01--autenticación-y-autorización-por-roles) |
+| 11 | 11 de 14 | HU-W1.1-01 | Cotización asistida por asesor | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#hu-w11-01--generación-de-cotización-asistida-por-asesor) |
+| 12 | 12 de 14 | HU-W1.1-02 | Bandeja de solicitudes a decisión humana | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#hu-w11-02--bandeja-de-solicitudes-enrutadas-a-decisión-humana) |
+| 13 | 13 de 14 | HU-M1.1-01 | Registro con verificación de identidad (KYC) | 8 | Must | 4,4 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#hu-m11-01--registrarse-en-solventa-con-verificación-de-identidad-biométrica-kyc) |
+| 14 | 14 de 14 | HU-M1.1-02 | Autenticación con biometría del dispositivo | 3 | Must | 1,7 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs#hu-m11-02--autenticarse-en-la-aplicación-móvil-usando-la-biometría-del-dispositivo) |
 
 ### Base técnica del sprint 1 — infraestructura y CI/CD
 
@@ -87,24 +87,24 @@ El sprint 1 incluye, además de sus historias, el montaje del pipeline de prueba
 
 **Objetivo del sprint.** Cierra las obligaciones regulatorias en ambos canales (consulta y revocación biométrica del consentimiento desde la app, listado y revocación ≤ 5 min desde el portal de cumplimiento, registro de auditoría); construye el núcleo de siniestros (radicación con soportes, triage automático, evaluación y pago —reutilizando el mecanismo idempotente de HA-D02—); entrega las capacidades que justifican el canal móvil (captura geoetiquetada, asistente de radicación, push del pago paramétrico, billetera offline); incorpora el alta de socios B2B (ON-02); y arranca la posventa con el monitoreo de emisiones, la formalización del asesor y la renovación en línea.
 
-| # | Orden en el sprint | ID | Historia | SP | Prioridad | Valor de negocio |
-|---|---|----|----------|----|-----------|---|
-| 15 | 1 de 16 | HU-M1.3-01 | Consulta de consentimientos en movilidad | 5 | Must | 2,8 |
-| 16 | 2 de 16 | HU-M1.3-02 | Revocación efectiva del consentimiento en movilidad | 5 | Must | 2,8 |
-| 17 | 3 de 16 | HU-W4.2-01 | Listado de consentimientos (cumplimiento) | 3 | Must | 1,7 |
-| 18 | 4 de 16 | HU-W4.2-02 | Revocación de consentimiento desde el portal (≤ 5 min) | 5 | Must | 2,8 |
-| 19 | 5 de 16 | HU-W2.1-01 | Radicación de siniestro con soportes | 3 | Must | 1,7 |
-| 20 | 6 de 16 | HU-W2.2-01 | Cálculo automático de prioridad (triage) | 8 | Must | 4,4 |
-| 21 | 7 de 16 | HU-W2.2-03 | Evaluación, aprobación y pago del siniestro | 5 | Must | 2,8 |
-| 22 | 8 de 16 | HU-M2.1-01 | Captura de evidencia con geoetiquetado | 5 | Must | 2,8 |
-| 23 | 9 de 16 | HU-M2.2-01 | Asistente guiado de radicación | 3 | Must | 1,7 |
-| 24 | 10 de 16 | HU-M3.1-01 | Push del pago paramétrico automático | 5 | Must | 2,8 |
-| 25 | 11 de 16 | HU-W3.1-01 | Generación de credenciales para socio nuevo | 5 | Must | 2,8 |
-| 26 | 12 de 16 | HU-M1.2-01 | Billetera de pólizas con consulta offline | 5 | Must | 2,8 |
-| 27 | 13 de 16 | HU-W4.1-01 | Consulta del registro de auditoría | 5 | Must | 2,8 |
-| 28 | 14 de 16 | HU-W1.3-04 | Monitoreo de emisiones y excepciones | 5 | Should | 1,4 |
-| 29 | 15 de 16 | HU-W1.1-03 | Formalización de la compra por el asesor | 3 | Should | 0,8 |
-| 30 | 16 de 16 | HU-W1.5-02 | Renovación en línea por el asegurado | 3 | Should | 0,8 |
+| # | Orden en el sprint | ID | Historia | SP | Prioridad | Valor de negocio | Detalle y criterios |
+|---|---|----|----------|----|-----------|---|---|
+| 15 | 1 de 16 | HU-M1.3-01 | Consulta de consentimientos en movilidad | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-m13-01--consulta-de-consentimientos-de-open-finance-en-movilidad) |
+| 16 | 2 de 16 | HU-M1.3-02 | Revocación efectiva del consentimiento en movilidad | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-m13-02--revocación-efectiva-del-consentimiento-en-movilidad) |
+| 17 | 3 de 16 | HU-W4.2-01 | Listado de consentimientos (cumplimiento) | 3 | Must | 1,7 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w42-01--consultar-el-listado-de-consentimientos-de-open-finance-de-los-clientes) |
+| 18 | 4 de 16 | HU-W4.2-02 | Revocación de consentimiento desde el portal (≤ 5 min) | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w42-02--revocar-un-consentimiento-de-open-finance-desde-el-portal-de-cumplimiento) |
+| 19 | 5 de 16 | HU-W2.1-01 | Radicación de siniestro con soportes | 3 | Must | 1,7 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w21-01--radicación-de-siniestro-con-soportes) |
+| 20 | 6 de 16 | HU-W2.2-01 | Cálculo automático de prioridad (triage) | 8 | Must | 4,4 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w22-01--cálculo-automático-de-prioridad-del-siniestro) |
+| 21 | 7 de 16 | HU-W2.2-03 | Evaluación, aprobación y pago del siniestro | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w22-03--evaluación-aprobación-y-pago-del-siniestro) |
+| 22 | 8 de 16 | HU-M2.1-01 | Captura de evidencia con geoetiquetado | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-m21-01--captura-de-evidencia-multimedia-con-geoetiquetado-y-marca-de-tiempo) |
+| 23 | 9 de 16 | HU-M2.2-01 | Asistente guiado de radicación | 3 | Must | 1,7 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-m22-01--asistente-guiado-adaptativo-para-radicación-de-siniestros) |
+| 24 | 10 de 16 | HU-M3.1-01 | Push del pago paramétrico automático | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-m31-01--notificación-push-del-pago-paramétrico-automático) |
+| 25 | 11 de 16 | HU-W3.1-01 | Generación de credenciales para socio nuevo | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w31-01--generación-de-credenciales-para-socio-nuevo) |
+| 26 | 12 de 16 | HU-M1.2-01 | Billetera de pólizas con consulta offline | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-m12-01--consultar-pólizas-activas-y-coberturas-sin-conexión-a-internet) |
+| 27 | 13 de 16 | HU-W4.1-01 | Consulta del registro de auditoría | 5 | Must | 2,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w41-01--buscar-y-consultar-el-registro-de-auditoría-de-una-póliza) |
+| 28 | 14 de 16 | HU-W1.3-04 | Monitoreo de emisiones y excepciones | 5 | Should | 1,4 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w13-04--monitoreo-de-emisiones-y-gestión-de-excepciones) |
+| 29 | 15 de 16 | HU-W1.1-03 | Formalización de la compra por el asesor | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w11-03--formalización-de-la-compra-en-nombre-del-cliente) |
+| 30 | 16 de 16 | HU-W1.5-02 | Renovación en línea por el asegurado | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w15-02--renovación-en-línea-por-el-asegurado) |
 
 Con el cierre de este sprint quedan entregadas las **27 Must completas** (138 SP): todo lo restante es Should.
 
@@ -114,29 +114,29 @@ Con el cierre de este sprint quedan entregadas las **27 Must completas** (138 SP
 
 **Objetivo del sprint.** Completa la posventa del ciclo de vida de la póliza (renovaciones sobre el listado de próximas a vencer, endosos, cancelaciones); construye el ciclo de asistencia de punta a punta en el orden de sus dependencias (asignación de prestador, solicitud móvil, bandeja web que la atiende, seguimiento y cierre); entrega la experiencia móvil de siniestros (borrador offline con sincronización y consulta con la caché de HA-L02); suma las notificaciones restantes sobre la infraestructura de push del sprint 2; y cierra el tablero de socios. Al ser el sprint de tres semanas con la menor carga en puntos, reserva capacidad para la integración final, las suites E2E completas y la estabilización.
 
-| # | Orden en el sprint | ID | Historia | SP | Prioridad | Valor de negocio |
-|---|---|----|----------|----|-----------|---|
-| 31 | 1 de 21 | HU-W1.5-01 | Consulta de pólizas próximas a vencer | 2 | Should | 0,6 |
-| 32 | 2 de 21 | HU-W1.5-03 | Renovación asistida con recotización | 3 | Should | 0,8 |
-| 33 | 3 de 21 | HU-W1.4-01 | Solicitud de modificación (autogestión) | 3 | Should | 0,8 |
-| 34 | 4 de 21 | HU-W1.4-02 | Aplicación controlada del endoso | 5 | Should | 1,4 |
-| 35 | 5 de 21 | HU-W1.6-01 | Cancelación con reembolso prorrateado | 3 | Should | 0,8 |
-| 36 | 6 de 21 | HU-W1.6-02 | Cancelación automática por impago | 3 | Should | 0,8 |
-| 37 | 7 de 21 | HU-W2.1-02 | Consulta de estado del siniestro | 2 | Should | 0,6 |
-| 38 | 8 de 21 | HU-W2.1-03 | Intervención del asesor en la aprobación | 3 | Should | 0,8 |
-| 39 | 9 de 21 | HU-W2.1-04 | Edición de la radicación devuelta | 3 | Should | 0,8 |
-| 40 | 10 de 21 | HU-W2.2-02 | Cola de trabajo ordenada por prioridad | 2 | Should | 0,6 |
-| 41 | 11 de 21 | HU-W2.3-01 | Asignación de prestador más cercano | 8 | Should | 2,3 |
-| 42 | 12 de 21 | HU-M2.3-01 | Solicitud de asistencia (GPS + llamada) | 2 | Should | 0,6 |
-| 43 | 13 de 21 | HU-W2.3-03 | Atención de solicitudes de asistencia entrantes | 3 | Should | 0,8 |
-| 44 | 14 de 21 | HU-W2.3-02 | Seguimiento y cierre del caso | 3 | Should | 0,8 |
-| 45 | 15 de 21 | HU-M2.2-02 | Borrador local y sincronización offline | 8 | Should | 2,3 |
-| 46 | 16 de 21 | HA-L02 | Consulta ágil del estado del siniestro en la app móvil | 2 | Should | 0,6 |
-| 47 | 17 de 21 | HU-M2.4-01 | Consulta y seguimiento del siniestro (móvil) | 3 | Should | 0,8 |
-| 48 | 18 de 21 | HU-M3.3-01 | Notificación por cambio de etapa | 3 | Should | 0,8 |
-| 49 | 19 de 21 | HU-M3.2-01 | Alertas de vencimiento de póliza | 3 | Should | 0,8 |
-| 50 | 20 de 21 | HU-W3.2-01 | Resumen del tablero para socios | 3 | Should | 0,8 |
-| 51 | 21 de 21 | HU-W3.2-03 | Disponibilidad y tiempos de respuesta de la API | 5 | Should | 1,4 |
+| # | Orden en el sprint | ID | Historia | SP | Prioridad | Valor de negocio | Detalle y criterios |
+|---|---|----|----------|----|-----------|---|---|
+| 31 | 1 de 21 | HU-W1.5-01 | Consulta de pólizas próximas a vencer | 2 | Should | 0,6 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w15-01--consulta-de-pólizas-próximas-a-vencer) |
+| 32 | 2 de 21 | HU-W1.5-03 | Renovación asistida con recotización | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w15-03--renovación-asistida-con-recotización) |
+| 33 | 3 de 21 | HU-W1.4-01 | Solicitud de modificación (autogestión) | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w14-01--solicitud-de-modificación-por-el-asegurado-autogestión) |
+| 34 | 4 de 21 | HU-W1.4-02 | Aplicación controlada del endoso | 5 | Should | 1,4 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w14-02--aplicación-controlada-del-endoso) |
+| 35 | 5 de 21 | HU-W1.6-01 | Cancelación con reembolso prorrateado | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w16-01--cancelación-de-póliza-con-reembolso-prorrateado) |
+| 36 | 6 de 21 | HU-W1.6-02 | Cancelación automática por impago | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w16-02--cancelación-de-póliza-por-incumplimiento-de-pago) |
+| 37 | 7 de 21 | HU-W2.1-02 | Consulta de estado del siniestro | 2 | Should | 0,6 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w21-02--consulta-de-estado-del-siniestro-por-el-cliente) |
+| 38 | 8 de 21 | HU-W2.1-03 | Intervención del asesor en la aprobación | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w21-03--intervención-del-asesor-en-la-aprobación-de-la-radicación) |
+| 39 | 9 de 21 | HU-W2.1-04 | Edición de la radicación devuelta | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w21-04--edición-de-la-radicación-devuelta) |
+| 40 | 10 de 21 | HU-W2.2-02 | Cola de trabajo ordenada por prioridad | 2 | Should | 0,6 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w22-02--cola-de-trabajo-ordenada-por-prioridad) |
+| 41 | 11 de 21 | HU-W2.3-01 | Asignación de prestador más cercano | 8 | Should | 2,3 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w23-01--asignación-de-prestador-más-cercano) |
+| 42 | 12 de 21 | HU-M2.3-01 | Solicitud de asistencia (GPS + llamada) | 2 | Should | 0,6 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-m23-01--solicitud-de-asistencia-gps--llamada) |
+| 43 | 13 de 21 | HU-W2.3-03 | Atención de solicitudes de asistencia entrantes | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w23-03--atención-de-solicitudes-de-asistencia-entrantes) |
+| 44 | 14 de 21 | HU-W2.3-02 | Seguimiento y cierre del caso | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-w23-02--seguimiento-y-cierre-del-caso) |
+| 45 | 15 de 21 | HU-M2.2-02 | Borrador local y sincronización offline | 8 | Should | 2,3 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-m22-02--borrador-local-y-sincronización-offline) |
+| 46 | 16 de 21 | HA-L02 | Consulta ágil del estado del siniestro en la app móvil | 2 | Should | 0,6 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#ha-l02--consulta-ágil-del-estado-del-siniestro-en-la-app-móvil) |
+| 47 | 17 de 21 | HU-M2.4-01 | Consulta y seguimiento del siniestro (móvil) | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#hu-m24-01--consulta-y-seguimiento-del-siniestro-móvil) |
+| 48 | 18 de 21 | HU-M3.3-01 | Notificación por cambio de etapa | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#revisión-invest-32) |
+| 49 | 19 de 21 | HU-M3.2-01 | Alertas de vencimiento de póliza | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#revisión-invest-33) |
+| 50 | 20 de 21 | HU-W3.2-01 | Resumen del tablero para socios | 3 | Should | 0,8 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#revisión-invest-34) |
+| 51 | 21 de 21 | HU-W3.2-03 | Disponibilidad y tiempos de respuesta de la API | 5 | Should | 1,4 | [Ver detalle](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/wiki/Refinamiento-HUs-y-HAs-Sprint-2-y-3#revisión-invest-35) |
 
 ---
 
