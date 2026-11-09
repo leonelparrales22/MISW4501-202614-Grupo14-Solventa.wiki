@@ -381,7 +381,6 @@ Nos quedan **17 historias y 57 puntos**, 28,5 por semana.
 
 **Video de la semana:** [Sprint 3 · Semana 1](https://voicethread.com/myvoice/thread/34677153)
 
-En el video recorremos esta página en el mismo orden.
 
 [c-b]: https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pulls?q=is%3Apr+is%3Amerged+author%3ACarlosARios+merged%3A2026-11-02T00%3A00%3A00-05%3A00..2026-11-08T23%3A59%3A59-05%3A00
 [c-w]: https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pulls?q=is%3Apr+is%3Amerged+author%3ACarlosARios+merged%3A2026-11-02T00%3A00%3A00-05%3A00..2026-11-08T23%3A59%3A59-05%3A00
