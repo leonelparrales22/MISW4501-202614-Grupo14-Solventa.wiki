@@ -77,3 +77,7 @@ Integrantes:
 
 ## Proyecto Final 2 · Semana 4 (cierre del Sprint 2)
 - [[Evidencias de cierre del Sprint 2 (release burndown, cobertura, retrospectiva y demo)|Sprint-2-Evidencias-Semana-4]]
+
+## Proyecto Final 2 · Semana 5 (Sprint 3)
+- [[Evidencias Sprint 3 · Semana 5 (burndown, velocidad, valor y DevOps)|Sprint-3-Evidencias-Semana-5]]
+- [[Plan de trabajo por sprints (con valor de negocio)|Plan-de-trabajo-por-sprints]]
