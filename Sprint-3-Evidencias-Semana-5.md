@@ -1,6 +1,6 @@
 **Grupo 14 — Solventa** · Proyecto Final 2 · **Sprint 3, semana 1** (2 – 8 nov 2026) · Corte de datos: domingo 8 nov 2026, 21:30 (GMT-5).
 
-Esta página reúne la evidencia de la primera semana del Sprint 3, que va del 2 al 22 de noviembre (tres semanas). Sigue el orden de los criterios de la entrega y cada cifra lleva un enlace para comprobarla en GitHub. Continúa las evidencias del Sprint 2 ([semana 3](Sprint-2-Evidencias-Semana-3) y [semana 4](Sprint-2-Evidencias-Semana-4)). Los puntos y el valor de negocio de cada historia salen del [plan de trabajo por sprints](Plan-de-trabajo-por-sprints).
+Aquí está lo que hicimos en la primera semana del Sprint 3. Este sprint dura tres semanas, del 2 al 22 de noviembre. Seguimos el orden de los criterios de la entrega, y cada cifra tiene su enlace para que se pueda comprobar en GitHub. La página anterior es la del Sprint 2 ([semana 3](Sprint-2-Evidencias-Semana-3) y [semana 4](Sprint-2-Evidencias-Semana-4)). Los puntos y el valor de negocio de cada historia salen del [plan de trabajo por sprints](Plan-de-trabajo-por-sprints).
 
 ## La semana en cifras
 
@@ -34,7 +34,7 @@ Una historia está terminada cuando todos sus cambios (backend, portal o app) es
 
 ### 1.1 Integración y despliegue continuo
 
-Los tres repositorios mantienen los flujos de GitHub Actions del Sprint 2. Cada PR se revisa, se compila y se prueba, y no se integra si algo falla. Esta semana **todas las ejecuciones de integración continua sobre `develop` terminaron en verde**.
+No tocamos los flujos de GitHub Actions del Sprint 2: cada PR se revisa, se compila y se prueba, y si algo falla no entra. Esta semana **todas las ejecuciones sobre `develop` quedaron en verde**.
 
 | Repositorio | Qué se verifica en cada cambio | Cómo se publica | Evidencia |
 |---|---|---|---|
@@ -44,14 +44,14 @@ Los tres repositorios mantienen los flujos de GitHub Actions del Sprint 2. Cada 
 
 **Qué pasó esta semana con el despliegue.**
 
-- **La versión 2.0.1 abrió la semana.** Es la corrección que salió del ensayo de la demo del Sprint 2. Entró a `main` en la madrugada del 2-nov ([backend #254](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/254), [portal #55](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/55) y app [v0.2.1](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/releases/tag/v0.2.1)).
-- **El despliegue del backend publicó las imágenes de los 13 servicios, pero no aplicó nada.** Staging estaba apagado para ahorrar presupuesto, así que el flujo saltó el *plan* y el *apply* de Terraform con un aviso, como está diseñado. Staging se vuelve a encender para la demo del cierre.
-- **El Sprint 3 todavía no tiene versión en `main`.** Las cuatro historias terminadas están en `develop` y saldrán juntas en la 3.0.0 al cierre del sprint.
-- **Maycol probó un ajuste del despliegue del portal** en la rama `feature/test-pipeline-cd` ([portal #56](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/56) integrado y [#57](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/57) abierto). Esa ejecución sobre `develop` se canceló y no dejó nada en rojo.
+- **Arrancamos con la versión 2.0.1.** En el ensayo de la demo del Sprint 2 salieron unos detalles y los corregimos ahí mismo. La versión entró a `main` pasada la medianoche del 2-nov ([backend #254](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/254), [portal #55](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/55) y app [v0.2.1](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/releases/tag/v0.2.1)).
+- **El despliegue publicó las imágenes de los 13 servicios, pero no cambió nada en AWS.** Teníamos staging apagado para no gastar presupuesto, y en ese caso el flujo se salta el *plan* y el *apply* de Terraform y deja un aviso. Lo volvemos a prender para la demo del cierre.
+- **Del Sprint 3 todavía no hay versión en `main`.** Las cuatro historias de la semana están en `develop` y salen juntas en la 3.0.0, al cerrar el sprint.
+- **Maycol estuvo probando un ajuste del despliegue del portal** en la rama `feature/test-pipeline-cd` ([portal #56](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/56) integrado y [#57](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/57) abierto). La ejecución sobre `develop` se canceló y no dejó nada en rojo.
 
 ### 1.2 Sprint Backlog y asignación por integrante
 
-El Sprint 3 completa la posventa (renovaciones, endosos y cancelaciones), construye la asistencia de punta a punta, entrega la experiencia móvil de siniestros y suma las notificaciones y el tablero de socios. Son **21 historias *Should* y 72 puntos** en tres semanas. Es el sprint con menos puntos por semana (24, frente a 37 de los anteriores), para dejar tiempo a la integración final y a la demo.
+En el Sprint 3 cerramos la posventa (renovaciones, endosos y cancelaciones), armamos la asistencia completa, terminamos la parte de siniestros en la app y sumamos las notificaciones y el tablero de socios. Son **21 historias *Should* y 72 puntos** en tres semanas. Lo planeamos más liviano a propósito, 24 puntos por semana frente a los 37 de antes, para tener tiempo de integrar todo y preparar la demo final.
 
 **Historias terminadas esta semana**
 
@@ -62,7 +62,7 @@ El Sprint 3 completa la posventa (renovaciones, endosos y cancelaciones), constr
 | 46 | HA-L02 · Consulta ágil del estado del siniestro en la app móvil | 2 | 0,6 | Leonel Parrales | 8-nov | [backend #257](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/257) · [app #47](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/pull/47) |
 | 40 | HU-W2.2-02 · Cola de trabajo ordenada por prioridad | 2 | 0,6 | Carlos Ríos | 8-nov | [backend #258](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/258) · [portal #60](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/60) |
 
-Las cuatro forman una cadena del núcleo de siniestros. El asesor revisa la radicación y deja el historial de estados (HU-W2.1-03). Sobre ese historial, la app muestra la línea de tiempo del caso y sigue respondiendo aunque la base de datos se ponga lenta (HA-L02). La cola ordena por prioridad los casos en evaluación (HU-W2.2-02), y el siniestro se asigna al prestador más cercano (HU-W2.3-01).
+Las cuatro van encadenadas dentro de siniestros. Primero el asesor revisa la radicación y queda el historial de estados (HU-W2.1-03). Con ese historial, la app muestra la línea de tiempo del caso, y sigue respondiendo aunque la base de datos esté lenta (HA-L02). Los casos en evaluación salen en una cola ordenada por prioridad (HU-W2.2-02), y el siniestro se asigna al prestador más cercano (HU-W2.3-01).
 
 **Reparto del sprint al corte**
 
@@ -76,11 +76,11 @@ Las cuatro forman una cadena del núcleo de siniestros. El asesor revisa la radi
 | Sin responsable | HU-W1.5-01, HU-W1.5-03, HU-W1.4-01, HU-W1.4-02, HU-W1.6-01, HU-W2.3-02 y HU-M2.2-02 | 27 | — | — |
 | **Total** | **21** | **72** | **15** | |
 
-**Lo que hay que corregir ya.** Siete historias (27 puntos) siguen sin responsable, entre ellas la más grande del sprint: el borrador local con sincronización sin conexión (HU-M2.2-02, 8 puntos). Maycol y Nicolás todavía no tienen historias del Sprint 3. La retrospectiva del Sprint 2 pedía asignar todo el primer día, así que esto es lo primero del lunes 9 (sección 4).
+**Esto hay que arreglarlo ya.** Hay siete historias (27 puntos) sin responsable, y una es la más grande del sprint: el borrador local que se sincroniza sin conexión (HU-M2.2-02, 8 puntos). Maycol y Nicolás todavía no tienen historias de este sprint. En la retrospectiva del Sprint 2 quedamos en asignar todo el primer día y no lo hicimos, así que es lo primero del lunes 9 (sección 4).
 
 ### 1.3 Commits y pull requests
 
-Esta semana se integraron **11 PRs**, 9 de ellos de historias. Ninguno entró con verificaciones fallidas. Cada número abre en GitHub la lista de esos PRs:
+En la semana integramos **11 PRs**, 9 de historias, y ninguno entró con verificaciones en rojo. Cada número de la tabla abre esos PRs en GitHub:
 
 | Integrante | Backend | Portal web | App móvil | Total |
 |---|---|---|---|---|
@@ -93,14 +93,14 @@ Esta semana se integraron **11 PRs**, 9 de ellos de historias. Ninguno entró co
 
 **Títulos.** Los 9 PRs de historias siguen Conventional Commits con el código de la historia, por ejemplo `feat(claims): asignación del prestador más cercano (HU-W2.3-01)`. Los dos de *release* usan `release: 2.0.1`. El único fuera de la convención es [portal #56](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/56) («cambio en login»). En total son **10 de 11** (en el Sprint 2 eran 23 de 27).
 
-**Descripciones.** Los PRs de historias usan la plantilla del repositorio: historia y pantallas del prototipo, qué cambia, cómo se verificó y qué revisar. Dos ejemplos:
+**Descripciones.** En los PRs de historias usamos la plantilla de cada repositorio: la historia con sus pantallas del prototipo, qué cambia, cómo se probó y en qué fijarse al revisar. Dos ejemplos:
 
-- [Backend #256 (HU-W2.3-01)](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/256): Cristhian suma el cálculo de distancia, la política de asignación, la semilla de prestadores y un recorrido completo en contenedores (`tests/e2e/hu-w2.3`).
-- [Backend #257 (HA-L02)](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/257): explica la decisión de arquitectura (900 ms de espera a la base y, después, la última lectura guardada en Redis, aislada por usuario) y enlaza la prueba de carga con fallas inyectadas que la respalda.
+- [Backend #256 (HU-W2.3-01)](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/256): Cristhian trae el cálculo de distancia, la política de asignación, los prestadores de prueba y un recorrido completo en contenedores (`tests/e2e/hu-w2.3`).
+- [Backend #257 (HA-L02)](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/257): cuenta la decisión de arquitectura: se espera a la base hasta 900 ms y, si no llega, se responde la última lectura guardada en Redis, separada por usuario. También enlaza la prueba de carga con fallas inyectadas que lo demuestra.
 
 ### 1.4 Flujo de trabajo y versionamiento
 
-El equipo sigue trabajando con **GitFlow**: rama de la historia → PR a `develop` → PR de *release* a `main` al cerrar el sprint.
+Seguimos con **GitFlow**: cada historia en su rama, PR a `develop` y, al cerrar el sprint, PR de *release* a `main`.
 
 **1. Ramas usadas**
 
@@ -110,7 +110,7 @@ El equipo sigue trabajando con **GitFlow**: rama de la historia → PR a `develo
 | ✅ `release/` al cerrar el Sprint 2 | 2 | `release/2.0.1` |
 | `feature/` sin código, en una tarea de *pipeline* | 1 | `feature/test-pipeline-cd` |
 
-**2. Historias en dos repositorios.** Las cuatro usan la misma rama en los dos repositorios, y en ninguna el cliente tuvo que esperar al backend: las dos partes entraron el mismo día, casi siempre con minutos de diferencia.
+**2. Historias en dos repositorios.** Las cuatro usan la misma rama en los dos repositorios. En ninguna el cliente se quedó esperando al backend: las dos partes entraron el mismo día, casi siempre con minutos de diferencia.
 
 | Historia | Misma rama | Backend | Portal o app |
 |---|---|---|---|
@@ -119,7 +119,7 @@ El equipo sigue trabajando con **GitFlow**: rama de la historia → PR a `develo
 | HA-L02 | ✅ | [#257](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/257) · 8-nov 19:26 | app [#47](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/pull/47) · 21:14 |
 | HU-W2.2-02 | ✅ | [#258](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/258) · 8-nov 21:01 | portal [#60](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/60) · 21:01 |
 
-**3. Dependencias entre historias.** Se integraron en el orden que piden:
+**3. Dependencias entre historias.** Entraron en el orden que necesitaban:
 
 ```mermaid
 flowchart LR
@@ -137,7 +137,7 @@ flowchart LR
 | Backend | 4 | 2. [#256](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/256) y [#257](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/257) entraron con *merge commit* |
 | **Total** | **9** | **7** |
 
-En el backend falta la regla que obliga a usar *squash*, igual que en el Sprint 2. Queda como acción en la sección 4.
+En el backend todavía no hay una regla que obligue el *squash*; ya nos pasó en el Sprint 2. Va como acción en la sección 4.
 
 **5. Versiones.**
 
@@ -149,7 +149,7 @@ En el backend falta la regla que obliga a usar *squash*, igual que en el Sprint 
 
 ### 1.5 Ejecución de pruebas
 
-Las pruebas corren en cada PR, según la [estrategia de pruebas](Estrategia-de-Pruebas-v-1.2). Esta es la última ejecución sobre `develop`, comparada con el cierre del Sprint 2:
+Las pruebas corren en cada PR, como dice la [estrategia de pruebas](Estrategia-de-Pruebas-v-1.2). Así quedó la última ejecución sobre `develop`, al lado de lo que teníamos al cerrar el Sprint 2:
 
 | Repositorio | Pruebas | Cobertura | Al cierre del Sprint 2 | Evidencia |
 |---|---|---|---|---|
@@ -157,9 +157,9 @@ Las pruebas corren en cada PR, según la [estrategia de pruebas](Estrategia-de-P
 | Portal web | 1 689 unitarias y 172 recorridos, sin fallos | 97,8 % de líneas · 90,8 % de ramas | 1 455 y 150 · 97,8 % | [Ejecución sobre `develop`](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/actions/runs/42548598140) |
 | App móvil | 520, sin fallos | 82,2 % de líneas · 60,6 % de ramas | 482 · 80,9 % | [Ejecución del PR #47](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/actions/runs/42531014613) y [de `develop`](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/actions/runs/42549779354) |
 
-En una semana se sumaron **539 pruebas** (de 4 995 a 5 534). En el backend, el servicio de siniestros, que recibió las cuatro historias, subió de 83,5 % a **86,0 %** de cobertura.
+En una semana sumamos **539 pruebas** (de 4 995 a 5 534). El servicio de siniestros del backend, que es donde cayeron las cuatro historias, pasó de 83,5 % a **86,0 %** de cobertura.
 
-**Tipos de prueba que se sumaron esta semana:**
+**Qué pruebas nuevas entraron:**
 
 - **Prueba de carga con fallas inyectadas (HA-L02).** [`tests/load-k6/ha-l02`](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/blob/develop/tests/load-k6/ha-l02/README.md) levanta el servicio de siniestros real, con Toxiproxy delante de PostgreSQL y Redis como caché. k6 hace unas 1 800 lecturas por fase:
 
@@ -169,19 +169,19 @@ En una semana se sumaron **539 pruebas** (de 4 995 a 5 534). En el backend, el s
   | Base con 1,5 s de latencia | 903 ms | la caché, marcada como desactualizada |
   | Base caída | 3 ms | la caché |
 
-  Ninguna fase tuvo errores. Además, otro asegurado nunca recibe un siniestro ajeno desde la caché.
-- **Recorrido completo de la asignación de prestador (HU-W2.3-01).** [`tests/e2e/hu-w2.3`](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/tree/develop/tests/e2e/hu-w2.3) usa contenedores para probar la asignación de punta a punta.
-- **Pruebas de interfaz de las pantallas nuevas de la app (M9, M9c y M10).** Son 15 pruebas Compose sobre el emulador: lista, detalle, línea de tiempo y aviso de datos desde la caché. En el emulador local pasan las 15, y la suite completa da 154 aprobadas y 1 omitida.
+  No hubo errores en ninguna fase, y un asegurado nunca recibe desde la caché el siniestro de otro.
+- **Recorrido completo de la asignación de prestador (HU-W2.3-01).** [`tests/e2e/hu-w2.3`](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/tree/develop/tests/e2e/hu-w2.3) prueba la asignación completa con los servicios en contenedores.
+- **Pruebas de interfaz de las pantallas nuevas de la app (M9, M9c y M10).** Son 15 pruebas de Compose en el emulador: la lista, el detalle, la línea de tiempo y el aviso de que los datos vienen de la caché. En un emulador local pasan las 15, y la suite completa da 154 aprobadas y 1 omitida.
 - **Pruebas de integración contra PostgreSQL real** de la revisión del asesor, la cola por prioridad y la asignación (`services/claims/tests/integration`).
 
-**Revisión nocturna: sigue en rojo, igual que en el Sprint 2.**
+**La revisión nocturna sigue en rojo, como en el Sprint 2.**
 
-- **Web.** `npm audit` encuentra 4 vulnerabilidades altas en dependencias ([ejecución del 8-nov](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/actions/runs/42485972170)). Las actualizaciones ya están propuestas en 8 PRs de Dependabot que siguen abiertos.
-- **App.** Las pruebas de interfaz no llegan a correr en el CI: el emulador de GitHub no queda en español (es-CO) y el paso se detiene ([ejecución del 8-nov](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/actions/runs/42475495298)). Las pruebas sí pasan en un emulador local. El arreglo es que lean los textos esperados de los recursos de la app en vez de compararlos en español, como ya hacen las de M9 y M10.
+- **Web.** `npm audit` encuentra 4 vulnerabilidades altas en dependencias ([ejecución del 8-nov](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/actions/runs/42485972170)). Dependabot ya propuso las actualizaciones en 8 PRs, pero siguen abiertos.
+- **App.** Las pruebas de interfaz ni siquiera arrancan en el CI: el emulador de GitHub no queda en español (es-CO) y el paso se corta ([ejecución del 8-nov](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/actions/runs/42475495298)). En un emulador local sí pasan. La solución es que las pruebas tomen los textos esperados de los recursos de la app en lugar de compararlos en español, como ya hacen las de M9 y M10.
 
 ### 1.6 Revisión por pares
 
-Otro integrante revisó e integró **8 de los 9 PRs de historias**:
+Otra persona del equipo revisó e integró **8 de los 9 PRs de historias**:
 
 | Integrante | PRs de otros que revisó e integró |
 |---|---|
@@ -189,7 +189,7 @@ Otro integrante revisó e integró **8 de los 9 PRs de historias**:
 | Cristhian Contreras | 2: backend [#255](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/255) · portal [#58](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/58) |
 | Leonel Parrales | 2: backend [#258](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/258) · portal [#60](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/60) |
 
-La excepción es el [PR #47 de la app (HA-L02)](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/pull/47), que integró su propio autor, con el CI en verde. Los dos PRs de *release* y el ajuste del despliegue (#56) también los integró su autor. **La aprobación formal (*Approve*) quedó registrada solo en 2 de los 9** ([#255](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/255) y [portal #58](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/58)). Es la misma deuda del Sprint 2.
+La excepción fue el [PR #47 de la app (HA-L02)](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/pull/47): lo integró su autor, con el CI en verde. Los dos PRs de *release* y el ajuste del despliegue (#56) también los integró quien los hizo. **El *Approve* formal quedó solo en 2 de los 9** ([#255](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pull/255) y [portal #58](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pull/58)). Es una deuda que arrastramos desde el Sprint 2.
 
 ### 1.7 Revisión automática de código
 
@@ -226,7 +226,7 @@ xychart-beta
 | Ideal | 72 | 68,6 | 65,1 | 61,7 | 58,3 | 54,9 | 51,4 | 48,0 |
 | Real | 72 | 72 | 72 | 72 | 72 | 72 | 69 | **57** |
 
-**Qué muestra.** La semana cerró con 57 puntos pendientes, 9 por encima del ideal. Del lunes 2 al viernes 6 no se cerró ninguna historia. Al comenzar la semana, el equipo terminó la versión 2.0.1 y el ensayo de la demo del Sprint 2, y las historias del Sprint 3 entraron el sábado 7 (3 puntos) y el domingo 8 (12). La concentración sí mejoró: el día con más cierres fue el 8-nov, con el 16,7 % del sprint, muy por debajo del 58 % del 25-oct.
+**Qué muestra.** Terminamos la semana con 57 puntos pendientes, 9 más de lo ideal. Del lunes 2 al viernes 6 no cerramos ninguna historia: los primeros días se fueron en la versión 2.0.1 y en el ensayo de la demo del Sprint 2. Las historias del Sprint 3 entraron el sábado 7 (3 puntos) y el domingo 8 (12). Lo que sí mejoró es que no se amontonó todo en un día: el 8-nov cerramos el 16,7 % del sprint, cuando el 25-oct habíamos cerrado el 58 %.
 
 ### 2.2 Velocity
 
@@ -249,11 +249,11 @@ xychart-beta
 | Sprint 2 · semana 2 | 36,5 | 31 | 85 % |
 | **Sprint 3 · semana 1** | **24** | **15** | **63 %** |
 
-**Qué muestra.** Es la semana más baja del proyecto: 15 de 24 puntos. El promedio de las cinco semanas es de 32,8 puntos. Para cerrar el sprint faltan 57 en dos semanas, 28,5 por semana. Es menos de lo que el equipo hizo en cualquier semana de los sprints 1 y 2, así que se puede cerrar, con una condición: que las 7 historias sin responsable se asignen el lunes 9, porque con solo tres integrantes trabajando el sprint no se cierra.
+**Qué muestra.** Fue nuestra semana más baja: 15 de 24 puntos. En las cinco semanas llevamos un promedio de 32,8. Para cerrar faltan 57 puntos en dos semanas, 28,5 por semana, que es menos de lo que hicimos en cualquier semana de los sprints 1 y 2. Se puede, pero solo si el lunes 9 repartimos las 7 historias sin responsable: con tres personas trabajando no alcanzamos.
 
 ### 2.3 Value chart
 
-El Sprint 3 vale **20,0** de los 100 del proyecto. Sus 21 historias son *Should* y el valor de cada una depende de su tamaño. La serie 1 es el valor **planeado**, repartido parejo en los 21 días; la serie 2, el **entregado**.
+El Sprint 3 vale **20,0** de los 100 del proyecto. Las 21 historias son *Should*, así que el valor de cada una depende solo de su tamaño. La serie 1 es el valor **planeado**, repartido parejo en los 21 días; la serie 2, el **entregado**.
 
 ```mermaid
 xychart-beta
@@ -281,7 +281,7 @@ xychart-beta
     line [0, 23.2, 42.3, 62.7, 80.0, 84.3]
 ```
 
-**Qué muestra.** El proyecto lleva **84,3 de 100**, 2,4 por debajo de lo planeado. La historia de 8 puntos ya entró, así que lo pendiente (15,7) está repartido en 17 historias de entre 2 y 8 puntos. La más valiosa es el borrador sin conexión (HU-M2.2-02, 2,3), que todavía no tiene responsable.
+**Qué muestra.** Vamos en **84,3 de 100**, 2,4 por debajo de lo planeado. Ya entró una de las dos historias de 8 puntos; lo que falta (15,7) está en 17 historias de entre 2 y 8 puntos. La que más vale es el borrador sin conexión (HU-M2.2-02, 2,3), y todavía no tiene dueño.
 
 ### 2.4 Release burndown (complementario)
 
@@ -301,13 +301,13 @@ xychart-beta
 | Ideal | 221 | 189,4 | 157,9 | 126,3 | 94,7 | 63,1 | 31,6 | 0 |
 | Real | 221 | 179 | 145 | 103 | 72 | **57** | *28,5* | *0* |
 
-El proyecto sigue 6,1 puntos por debajo del ideal (57 contra 63,1), gracias al adelanto de los sprints 1 y 2. Pero el margen pasó de 22,7 a 6,1 en una semana.
+Seguimos 6,1 puntos por debajo del ideal (57 contra 63,1) gracias a lo que adelantamos en los sprints 1 y 2. Pero ese colchón bajó de 22,7 a 6,1 en una sola semana.
 
 ---
 
 ## 3. Tablero del proyecto
 
-El Sprint 3 se gestiona en el [Product Backlog de GitHub Projects](https://github.com/users/leonelparrales22/projects/3), con las mismas columnas: *Backlog* → *Ready* → *In progress* → *In review* → *Done*.
+El Sprint 3 lo llevamos en el mismo [Product Backlog de GitHub Projects](https://github.com/users/leonelparrales22/projects/3), con las mismas columnas: *Backlog* → *Ready* → *In progress* → *In review* → *Done*.
 
 **1. Estado de las 21 historias al corte**
 
@@ -337,7 +337,7 @@ pie showData
 | [#113](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/issues/113) | HU-M3.3-01 · Notificación por cambio de etapa | Leonel | *In progress* |
 | [#107](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/issues/107) y [#88](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/issues/88) | HU-M2.3-01 y HU-W2.3-03 · Asistencia | Cristhian | *Ready*, desbloqueadas por HU-W2.3-01 |
 
-**4. Tarjetas y PRs.** Los 9 PRs de historias llevan el código de la historia en el título. Al pasar a *Done*, las tarjetas #81, #84, #86 y #58 quedaron cerradas.
+**4. Tarjetas y PRs.** Los 9 PRs de historias llevan el código de la historia en el título, y las tarjetas #81, #84, #86 y #58 se cerraron al pasar a *Done*.
 
 ---
 
@@ -358,7 +358,7 @@ pie showData
 
 ### 4.2 Plan de las semanas 6 y 7 (9 al 22 de noviembre)
 
-Quedan **17 historias y 57 puntos**, 28,5 por semana.
+Nos quedan **17 historias y 57 puntos**, 28,5 por semana.
 
 | Prioridad | Historias | Puntos | Responsable |
 |---|---|---|---|
@@ -370,18 +370,18 @@ Quedan **17 historias y 57 puntos**, 28,5 por semana.
 
 **Acciones de proceso para la semana 6**
 
-1. Asignar las 7 historias sin responsable el lunes 9 y equilibrar la carga: hoy Leonel tiene 17 puntos pendientes y Maycol y Nicolás ninguno.
-2. Cerrar al menos una historia cada dos días, para no repetir el arranque plano de esta semana.
-3. Activar en `develop` del backend la aprobación obligatoria y el *squash*, y no integrar los PRs propios.
-4. Integrar los PRs de Dependabot del portal y adaptar al idioma las pruebas de interfaz de la app, para que las dos revisiones nocturnas vuelvan a verde.
+1. Repartir el lunes 9 las 7 historias sin responsable y equilibrar la carga: hoy Leonel tiene 17 puntos pendientes y Maycol y Nicolás ninguno.
+2. Cerrar al menos una historia cada dos días, para no volver a pasar cinco días en blanco.
+3. Activar en `develop` del backend la aprobación obligatoria y el *squash*, y no integrar nuestros propios PRs.
+4. Integrar los PRs de Dependabot del portal y ajustar las pruebas de interfaz de la app para que no dependan del idioma, y así volver a tener las dos nocturnas en verde.
 
 ---
 
 ## 5. Video con evidencias
 
-**Video de la semana:** [Sprint 3 · Semana 1](PEGAR-AQUÍ-EL-ENLACE-DEL-VIDEO)
+**Video de la semana:** [Sprint 3 · Semana 1](https://voicethread.com/myvoice/thread/34677153)
 
-El video recorre esta página en el mismo orden y muestra la demo de HA-L02 (la consulta del siniestro que sigue respondiendo con la base lenta o caída).
+En el video recorremos esta página en el mismo orden.
 
 [c-b]: https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pulls?q=is%3Apr+is%3Amerged+author%3ACarlosARios+merged%3A2026-11-02T00%3A00%3A00-05%3A00..2026-11-08T23%3A59%3A59-05%3A00
 [c-w]: https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pulls?q=is%3Apr+is%3Amerged+author%3ACarlosARios+merged%3A2026-11-02T00%3A00%3A00-05%3A00..2026-11-08T23%3A59%3A59-05%3A00
