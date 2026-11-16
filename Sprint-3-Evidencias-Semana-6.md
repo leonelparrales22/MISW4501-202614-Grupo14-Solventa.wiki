@@ -409,7 +409,8 @@ Nos quedan **5 historias y 17 puntos**, y el cierre del Sprint 3.
 
 ## 5. Video con evidencias
 
-**Video de la semana:** *pendiente de publicar*
+**Video de la semana:** https://voicethread.com/myvoice/thread/34704432
+https://youtu.be/xZB_wwa6xHA
 
 [c-b]: https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pulls?q=is%3Apr+is%3Amerged+author%3ACarlosARios+merged%3A2026-11-09T00%3A00%3A00-05%3A00..2026-11-15T23%3A59%3A59-05%3A00
 [c-w]: https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pulls?q=is%3Apr+is%3Amerged+author%3ACarlosARios+merged%3A2026-11-09T00%3A00%3A00-05%3A00..2026-11-15T23%3A59%3A59-05%3A00
