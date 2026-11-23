@@ -84,3 +84,6 @@ Integrantes:
 
 ## Proyecto Final 2 · Semana 6 (Sprint 3)
 - [[Evidencias Sprint 3 · Semana 6 (burndown, velocidad, valor y DevOps)|Sprint-3-Evidencias-Semana-6]]
+
+## Proyecto Final 2 · Semana 7 (cierre del Sprint 3)
+- [[Evidencias de cierre del Sprint 3 (release burndown, cobertura, retrospectiva y demo)|Sprint-3-Evidencias-Semana-7]]
