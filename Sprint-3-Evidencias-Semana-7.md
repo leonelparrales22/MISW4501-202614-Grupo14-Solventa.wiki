@@ -28,6 +28,7 @@ Una historia está terminada cuando todos sus cambios (backend, portal o app) es
 | Tablero del proyecto | 3 |
 | Retrospectiva | 4 |
 | Demo y video | 5 |
+| Documentación del producto final | 6 |
 
 ---
 
@@ -270,7 +271,7 @@ xychart-beta
     line [0, 23.2, 42.3, 62.7, 80.0, 84.3, 95.4, 100]
 ```
 
-**Qué muestra.** El proyecto entregó **100 de 100**: las 27 historias *Must* (80,0) en los sprints 1 y 2, y las 21 *Should* (20,0) en este sprint. Solo en la semana 5 el valor real quedó por debajo del planeado.
+**Qué muestra.** El proyecto entregó **100 de 100**: todas las *Must* quedaron en los sprints 1 y 2 (80,0 acumulado) y las 21 *Should* restantes, en este sprint (20,0). Solo en la semana 5 el valor real quedó por debajo del planeado.
 
 ### 2.4 Release burndown
 
@@ -423,6 +424,15 @@ El video recorre las secciones 1 a 2 de esta página: tablero, DevOps y gráfica
 | Operaciones | Cola por prioridad · asignar el prestador más cercano · atender una asistencia · seguir la intervención y cerrar el caso · aplicar un endoso · cancelación por impago | HU-W2.2-02 · HU-W2.3-01 · HU-W2.3-03 · HU-W2.3-02 · HU-W1.4-02 · HU-W1.6-02 |
 | Socio | Tablero de integración y desempeño técnico de la API | HU-W3.2-01 · HU-W3.2-03 |
 | App móvil | Mis siniestros con línea de tiempo y sin conexión · borrador sin red · solicitud de asistencia · *push* por etapa · alertas de vencimiento | HA-L02 · HU-M2.2-02 · HU-M2.4-01 · HU-M2.3-01 · HU-M3.3-01 · HU-M3.2-01 |
+
+---
+
+## 6. Documentación del producto final
+
+| Documento | Qué tiene |
+|---|---|
+| [Documentación técnica del producto](Documentación-técnica-del-producto) | Qué construimos, la arquitectura en una vista, los cinco microservicios, las tecnologías, dónde están los contratos y la documentación de cada repositorio, cómo ejecutarlo en local y en AWS, CI/CD, pruebas y seguridad |
+| [Instructivo de usuario](Instructivo-de-usuario) | Cómo usar Solventa según el rol: compra en el canal del aliado, asegurado en el portal y en la app, asesor comercial, analista de operaciones y socio, más preguntas frecuentes |
 
 [c-b]: https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/pulls?q=is%3Apr+is%3Amerged+author%3ACarlosARios+merged%3A2026-11-16T00%3A00%3A00-05%3A00..2026-11-22T23%3A59%3A59-05%3A00
 [c-w]: https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/pulls?q=is%3Apr+is%3Amerged+author%3ACarlosARios+merged%3A2026-11-16T00%3A00%3A00-05%3A00..2026-11-22T23%3A59%3A59-05%3A00

@@ -87,3 +87,5 @@ Integrantes:
 
 ## Proyecto Final 2 · Semana 7 (cierre del Sprint 3)
 - [[Evidencias de cierre del Sprint 3 (release burndown, cobertura, retrospectiva y demo)|Sprint-3-Evidencias-Semana-7]]
+- [[Documentación técnica del producto|Documentación-técnica-del-producto]]
+- [[Instructivo de usuario|Instructivo-de-usuario]]
