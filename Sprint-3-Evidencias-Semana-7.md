@@ -410,7 +410,7 @@ La armamos con lo que muestran los datos del sprint y lo que acordamos en las se
 
 ## 5. Demo y video
 
-**Video del cierre del sprint:** [Sprint 3 · Cierre](PEGAR-AQUÍ-EL-ENLACE-DEL-VIDEO)
+**Video del cierre del sprint:** https://voicethread.com/myvoice/thread/34796686
 
 El video recorre las secciones 1 a 2 de esta página: tablero, DevOps y gráficas del cierre. La demo del producto y la retrospectiva se presentan en la sesión en vivo con el tutor.
 
