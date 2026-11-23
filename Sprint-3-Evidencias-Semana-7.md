@@ -327,7 +327,7 @@ Series: 1 = umbral de 70 % · 2 = backend · 3 = web · 4 = móvil.
 | Web | **97,7 %** de líneas | 89,7 % de ramas · 96,2 % de funciones |
 | Móvil | **84,0 %** de líneas | Subió desde 80,9 % al cierre del Sprint 2 |
 
-**Qué muestra.** Los tres repositorios terminan por encima del 70 % y subieron frente al cierre del Sprint 2. El backend recuperó 0,8 puntos mientras seguía creciendo, y el móvil pasó de 80,9 % a 84,0 %.
+**Qué muestra.** Los tres repositorios terminan por encima del 70 %. El backend recuperó 0,8 puntos mientras seguía creciendo, el móvil pasó de 80,9 % a 84,0 % y la web se mantiene en 97,7 %.
 
 ---
 
