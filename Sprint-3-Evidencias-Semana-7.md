@@ -412,7 +412,7 @@ La armamos con lo que muestran los datos del sprint y lo que acordamos en las se
 
 **Video del cierre del sprint:** https://voicethread.com/myvoice/thread/34796686
 
-El video recorre las secciones 1 a 2 de esta página: tablero, DevOps y gráficas del cierre. La demo del producto y la retrospectiva se presentan en la sesión en vivo con el tutor.
+El video recorre las secciones 1 y 2 de esta página (tablero, DevOps y gráficas del cierre) y termina con el producto funcionando: los recorridos del portal de las cinco historias de la semana, cada uno con su título. La retrospectiva se presenta en la sesión en vivo con el tutor.
 
 **Demo en vivo con el tutor.** Se hace en staging, una vez integrados los PRs de release. Estos son los recorridos del sprint:
 
