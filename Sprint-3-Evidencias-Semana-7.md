@@ -411,7 +411,7 @@ La armamos con lo que muestran los datos del sprint y lo que acordamos en las se
 
 **Video del cierre del sprint:** [Sprint 3 · Cierre](PEGAR-AQUÍ-EL-ENLACE-DEL-VIDEO)
 
-El video sigue el orden de esta página y termina con el producto funcionando. Muestra en el portal las historias que cerraron el Sprint 3.
+El video recorre las secciones 1 a 2 de esta página: tablero, DevOps y gráficas del cierre. La demo del producto y la retrospectiva se presentan en la sesión en vivo con el tutor.
 
 **Demo en vivo con el tutor.** Se hace en staging, una vez integrados los PRs de release. Estos son los recorridos del sprint:
 
