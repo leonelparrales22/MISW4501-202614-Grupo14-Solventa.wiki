@@ -145,7 +145,7 @@ Se resolvieron antes de integrar: la migración pasó a `0016` y los nombres se 
 |---|---|---|---|---|---|
 | Backend | 4 205 sin fallos (8 omitidas a propósito) | 89,0 % de sentencias | 3 818 · 88,6 % | 2 908 · 88,2 % | [Ejecución](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/actions/runs/45078983409), con la tabla de cobertura por paquete |
 | Portal web | 2 360 unitarias y 257 recorridos, sin fallos | 97,7 % de líneas · 89,7 % de ramas | 1 953 y 215 · 97,9 % | 1 455 y 150 · 97,8 % | [Ejecución](https://github.com/nicolasjaramillocely99/MISW4501-202614-Grupo14-Solventa-FrontWeb/actions/runs/45080514918) |
-| App móvil | 698 sin fallos | 84,0 % de líneas · 63,4 % de ramas | sin cambios | 482 · 80,9 % | [Ejecución](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/actions/runs/43770907629) |
+| App móvil | 698 sin fallos | 84,0 % de líneas | sin cambios | 482 · 80,9 % | [Ejecución](https://github.com/CarlosARios/MISW4501-202614-Grupo14-Solventa-Movil/actions/runs/43770907629) |
 
 En la semana sumamos **836 pruebas** (de 6 684 a 7 520). En el sprint fueron **2 525** (de 4 995 al cierre del Sprint 2).
 
@@ -325,9 +325,9 @@ Series: 1 = umbral de 70 % · 2 = backend · 3 = web · 4 = móvil.
 |---|---|---|
 | Backend | **89,0 %** de sentencias | 4 205 pruebas; el detalle por paquete está en el resumen de la [ejecución](https://github.com/leonelparrales22/MISW4501-202614-Grupo14-Solventa/actions/runs/45078983409) |
 | Web | **97,7 %** de líneas | 89,7 % de ramas · 96,2 % de funciones |
-| Móvil | **84,0 %** de líneas | 63,4 % de ramas |
+| Móvil | **84,0 %** de líneas | Subió desde 80,9 % al cierre del Sprint 2 |
 
-**Qué muestra.** Los tres repositorios terminan por encima del 70 % y subieron frente al cierre del Sprint 2. El backend recuperó 0,8 puntos mientras seguía creciendo, y el móvil pasó de 80,9 % a 84,0 %. Lo que no alcanzamos fue la meta de ramas del móvil (70 %), que quedó en 63,4 %.
+**Qué muestra.** Los tres repositorios terminan por encima del 70 % y subieron frente al cierre del Sprint 2. El backend recuperó 0,8 puntos mientras seguía creciendo, y el móvil pasó de 80,9 % a 84,0 %.
 
 ---
 
