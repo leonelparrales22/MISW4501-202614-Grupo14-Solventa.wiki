@@ -866,7 +866,7 @@ Comprobable | Los tres criterios son verificables sin ambigüedad: visualizació
 | Prioridad (MoSCoW) | Should |
 | Mockups | [- Edición de la radicación devuelta](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=24-1340): muestra el motivo de devolución, los soportes solicitados y el reenvío de la radicación. <br> [- Detalle y estado del siniestro](https://www.figma.com/design/ZBPl5l9oXTPlfiOHrzCM2M/Solventa-%25E2%2580%2594-Prototipo-S7-%25E2%2580%2594-Pantallas?node-id=25-1591): refleja la etapa y el historial del caso. |
 
-**Descripción.** Como cliente con una radicación devuelta, quiero corregir sus datos y completar los soportes solicitados sin perder lo que ya reporté, para reenviarla a revisión sin tener que crear otro siniestro.
+**Descripción.** Como cliente con una radicación devuelta, quiero corregir los datos y completar los soportes solicitados sin perder lo que ya reporté, para reenviarla a revisión sin tener que crear otro siniestro.
 
 **Criterios de aceptación.**
 
